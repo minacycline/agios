@@ -1,0 +1,109 @@
+/* Agios listener: phrase matcher + sequence tracker.
+   Takes heard text (from Whisper) and decides whether the liturgy has moved
+   to a new section. One file, used both in the browser and on the church
+   computer (Node).
+
+   Rules (BUILD.md, hard rule 3: never guess):
+   - Only moves FORWARD, and only a few sections ahead at most.
+   - Only moves when confidence is at or above the threshold (start 0.85).
+   - Skipping more than one section needs higher confidence.
+   - During the sermon it holds steady for a minimum time.
+   - If unsure, it stays where it is. Every decision is logged. */
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.AgiosTracker = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+
+  function tokens(text) {
+    return String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean);
+  }
+
+  // Longest common subsequence length (order kept, small gaps allowed)
+  function lcs(a, b) {
+    const m = a.length, n = b.length;
+    let prev = new Array(n + 1).fill(0), cur = new Array(n + 1).fill(0);
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+      [prev, cur] = [cur, prev];
+    }
+    return prev[n];
+  }
+
+  // How well a cue phrase appears somewhere in the recent words: 0..1
+  function cueScore(cue, heard) {
+    const L = cue.length;
+    if (!L || heard.length < Math.min(L, 2)) return 0;
+    const span = L + 2; // allow up to two extra words inside the phrase
+    let best = 0;
+    for (let s = 0; s <= Math.max(0, heard.length - Math.min(L, heard.length)); s++) {
+      const r = lcs(cue, heard.slice(s, s + span)) / L;
+      if (r > best) best = r;
+      if (best === 1) break;
+    }
+    if (L <= 3 && best < 1) return 0;          // short phrases must match exactly
+    const lengthFactor = L >= 4 ? 1 : L === 3 ? 0.9 : 0.88; // short phrases are weaker proof
+    return best * lengthFactor;
+  }
+
+  function create(opts) {
+    const order = opts.order;                  // section ids in liturgy order
+    const cues = {};
+    for (const id of order) cues[id] = (opts.cues[id] || []).map(tokens).filter(c => c.length >= 2);
+    const cfg = Object.assign({
+      threshold: 0.85,        // move only at or above this
+      skipThreshold: 0.92,    // needed to skip over a section
+      maxAhead: 3,            // never look further ahead than this
+      windowWords: 60,        // how many recent words are kept
+      holdSections: { sermon: 300 }, // seconds to hold steady before leaving
+      startIndex: -1          // -1 = liturgy not started yet
+    }, opts.config || {});
+
+    let index = cfg.startIndex, heard = [], enteredAt = 0, seq = 0;
+    const log = [];
+
+    function feed(text, t) {
+      t = typeof t === 'number' ? t : Date.now() / 1000;
+      heard = heard.concat(tokens(text)).slice(-cfg.windowWords);
+      const curId = index >= 0 ? order[index] : null;
+      const hold = curId && cfg.holdSections[curId];
+      const holding = !!hold && (t - enteredAt) < hold;
+
+      let best = null;
+      for (let step = 1; step <= cfg.maxAhead && index + step < order.length; step++) {
+        const id = order[index + step];
+        let top = 0, second = 0, topCue = '';
+        for (const c of cues[id]) {
+          const s = cueScore(c, heard);
+          if (s > top) { second = top; top = s; topCue = c.join(' '); } else if (s > second) second = s;
+        }
+        let conf = top;
+        if (top >= 0.7 && second >= 0.7) conf = Math.min(1, top + 0.1); // two phrases agree
+        if (!best || conf > best.confidence) best = { id, step, confidence: conf, cue: topCue };
+      }
+
+      let decision = 'stay', reason = 'nothing matched';
+      if (best && best.confidence > 0) {
+        const need = best.step > 1 ? cfg.skipThreshold : cfg.threshold;
+        if (holding) reason = 'holding steady in ' + curId;
+        else if (best.confidence < need) reason = 'not sure enough (' + best.confidence.toFixed(2) + ' < ' + need + ')';
+        else { decision = 'move'; reason = 'heard "' + best.cue + '"'; }
+      }
+      const entry = { t, text, decision, reason, from: curId, to: decision === 'move' ? best.id : curId,
+                      confidence: best ? +best.confidence.toFixed(2) : 0 };
+      log.push(entry);
+      if (decision === 'move') {
+        index += best.step; enteredAt = t; heard = []; seq++;
+        return { moved: true, section: best.id, index, seq, confidence: entry.confidence, time: t, reason };
+      }
+      return { moved: false, section: curId, index, seq, confidence: entry.confidence, time: t, reason };
+    }
+
+    // Servant override (manual control always wins)
+    function jump(i, t) { index = Math.max(-1, Math.min(order.length - 1, i)); heard = []; enteredAt = typeof t === 'number' ? t : Date.now() / 1000; seq++; return index; }
+
+    return { feed, jump, log, get index() { return index; }, get section() { return index >= 0 ? order[index] : null; } };
+  }
+
+  return { create, tokens, cueScore };
+});
