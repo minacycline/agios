@@ -1,0 +1,595 @@
+{
+ "note": "DRAFT kid lines. Nothing here is approved by Abouna yet. Only APPROVED lines may ship.",
+ "sections": [
+  {
+   "id": "offering",
+   "path_stop": "Offering of the Lamb",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "point",
+   "kiro_line": "Abouna chooses the best bread, the Lamb, to offer to God for us.",
+   "demi_line": "Abouna picks one perfect bread and carries it around the altar with joy.",
+   "look_up": "Look at Abouna choosing the bread.",
+   "your_turn": "Stand and sing along.",
+   "say_it_with_me": {
+    "text": "Kyrie eleison",
+    "sound": "KEE-ree-eh eh-LAY-ee-son",
+    "meaning": "Lord, have mercy"
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 1,
+   "audio": {
+    "kiro": "offering_kiro.m4a",
+    "demi": "offering_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "thanksgiving",
+   "path_stop": "Thanksgiving Prayer",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "pray",
+   "kiro_line": "We thank God for keeping us safe and bringing us to church today.",
+   "demi_line": "Before anything else, we say thank You to God for everything He gives.",
+   "look_up": "Look at Abouna praying at the altar.",
+   "your_turn": "Stand and bow your head.",
+   "say_it_with_me": {
+    "text": "Amen",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 2,
+   "audio": {
+    "kiro": "thanksgiving_kiro.m4a",
+    "demi": "thanksgiving_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "pauline",
+   "path_stop": "Pauline Epistle",
+   "who_speaks": [
+    "reader"
+   ],
+   "posture": "sit",
+   "pose": "listen",
+   "kiro_line": "Now we hear a letter Saint Paul wrote to teach the first Christians.",
+   "demi_line": "Saint Paul wrote letters to churches long ago, and we still read them.",
+   "look_up": "Look at the reader.",
+   "your_turn": "Sit and listen.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 3,
+   "audio": {
+    "kiro": "pauline_kiro.m4a",
+    "demi": "pauline_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "catholic",
+   "path_stop": "Catholic Epistle",
+   "who_speaks": [
+    "reader"
+   ],
+   "posture": "sit",
+   "pose": "listen",
+   "kiro_line": "This letter comes from another apostle who walked and talked with Jesus.",
+   "demi_line": "Jesus' friends wrote letters too, to help everyone love God and each other.",
+   "look_up": "Look at the reader.",
+   "your_turn": "Sit and listen.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 4,
+   "audio": {
+    "kiro": "catholic_kiro.m4a",
+    "demi": "catholic_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "acts",
+   "path_stop": "Acts of the Apostles",
+   "who_speaks": [
+    "reader"
+   ],
+   "posture": "sit",
+   "pose": "listen",
+   "kiro_line": "The Acts tells how the apostles shared the good news about Jesus everywhere.",
+   "demi_line": "This reading shows how the Church grew when the apostles taught about Jesus.",
+   "look_up": "Look at the reader.",
+   "your_turn": "Sit and listen.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 5,
+   "audio": {
+    "kiro": "acts_kiro.m4a",
+    "demi": "acts_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "synaxarion",
+   "path_stop": "Synaxarion",
+   "who_speaks": [
+    "reader"
+   ],
+   "posture": "sit",
+   "pose": "listen",
+   "kiro_line": "The Synaxarion tells the story of a saint we remember on this day.",
+   "demi_line": "Every day the Church remembers heroes of faith, and today we hear one.",
+   "look_up": "Look at the reader.",
+   "your_turn": "Sit and listen.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 6,
+   "audio": {
+    "kiro": "synaxarion_kiro.m4a",
+    "demi": "synaxarion_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "trisagion",
+   "path_stop": "Agios",
+   "who_speaks": [
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "wave",
+   "kiro_line": "We sing Agios, which means holy, because God is holy, strong and lives forever.",
+   "demi_line": "Agios means holy, and we sing it to God three times together.",
+   "look_up": "Look toward the altar.",
+   "your_turn": "Stand and sing.",
+   "say_it_with_me": {
+    "text": "Agios O Theos",
+    "sound": "AH-gee-os oh THEH-os",
+    "meaning": "Holy God"
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 7,
+   "audio": {
+    "kiro": "trisagion_kiro.m4a",
+    "demi": "trisagion_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "gospel",
+   "path_stop": "Gospel",
+   "who_speaks": [
+    "deacon",
+    "priest",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "listen",
+   "kiro_line": "The Gospel tells what Jesus said and did, so we stand to listen.",
+   "demi_line": "We stand up tall now because we are hearing the words of Jesus.",
+   "look_up": "Look at the Gospel book.",
+   "your_turn": "Stand still and listen.",
+   "say_it_with_me": {
+    "text": "Glory to You, O Lord",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": true,
+   "order": 8,
+   "audio": {
+    "kiro": "gospel_kiro.m4a",
+    "demi": "gospel_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "sermon",
+   "path_stop": "Sermon",
+   "who_speaks": [
+    "priest"
+   ],
+   "posture": "sit",
+   "pose": "listen",
+   "kiro_line": "Abouna is teaching us now. Listen closely!",
+   "demi_line": "Abouna is teaching us now. Listen closely!",
+   "look_up": "Look at Abouna.",
+   "your_turn": "Sit and listen.",
+   "say_it_with_me": null,
+   "think_about": "What is one thing Abouna said that you can do this week?",
+   "keep_still": false,
+   "order": 9,
+   "audio": {
+    "kiro": "sermon_kiro.m4a",
+    "demi": "sermon_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "litanies",
+   "path_stop": "Prayers for Everyone",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "pray",
+   "kiro_line": "We pray for peace, for our Church leaders, and for everyone gathered here.",
+   "demi_line": "Now we ask God to take good care of the whole Church everywhere.",
+   "look_up": "Look at Abouna at the altar.",
+   "your_turn": "Stand and pray along.",
+   "say_it_with_me": {
+    "text": "Lord, have mercy",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 10,
+   "audio": {
+    "kiro": "litanies_kiro.m4a",
+    "demi": "litanies_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "creed",
+   "path_stop": "The Creed",
+   "who_speaks": [
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "point",
+   "kiro_line": "In the Creed we say out loud what we believe about God.",
+   "demi_line": "Christians everywhere say these same words to share what we all believe.",
+   "look_up": "Look toward the altar.",
+   "your_turn": "Stand and say it.",
+   "say_it_with_me": {
+    "text": "We believe in one God",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 11,
+   "audio": {
+    "kiro": "creed_kiro.m4a",
+    "demi": "creed_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "reconciliation",
+   "path_stop": "Prayer of Peace",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "wave",
+   "kiro_line": "Jesus made peace between us and God, so we share peace too.",
+   "demi_line": "We greet each other kindly because God wants us to love one another.",
+   "look_up": "Look at the people near you.",
+   "your_turn": "Greet your neighbors gently.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 12,
+   "audio": {
+    "kiro": "reconciliation_kiro.m4a",
+    "demi": "reconciliation_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "anaphora",
+   "path_stop": "Lift Up Your Hearts",
+   "who_speaks": [
+    "priest",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "point",
+   "kiro_line": "Now the most special part begins, so we lift our hearts to God.",
+   "demi_line": "We join the angels in heaven and sing that God is holy.",
+   "look_up": "Look at the altar.",
+   "your_turn": "Stand and sing.",
+   "say_it_with_me": {
+    "text": "Holy, Holy, Holy",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 13,
+   "audio": {
+    "kiro": "anaphora_kiro.m4a",
+    "demi": "anaphora_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "institution",
+   "path_stop": "Words of the Last Supper",
+   "who_speaks": [
+    "priest",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "pray",
+   "kiro_line": "Abouna says the words Jesus said at the Last Supper with His disciples.",
+   "demi_line": "Jesus gave bread and wine to His friends and said to remember Him.",
+   "look_up": "Look at the altar.",
+   "your_turn": "Stand very still.",
+   "say_it_with_me": {
+    "text": "Amen. We believe.",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": true,
+   "order": 14,
+   "audio": {
+    "kiro": "institution_kiro.m4a",
+    "demi": "institution_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "epiclesis",
+   "path_stop": "The Holy Spirit Comes",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "bow",
+   "pose": "pray",
+   "kiro_line": "Abouna asks the Holy Spirit to come upon the bread and the wine.",
+   "demi_line": "This is a very holy moment, so we bow and pray quietly.",
+   "look_up": "Bow your head toward the altar.",
+   "your_turn": "Bow your head and pray.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": true,
+   "order": 15,
+   "audio": {
+    "kiro": "epiclesis_kiro.m4a",
+    "demi": "epiclesis_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "commemoration",
+   "path_stop": "Remembering Everyone",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "pray",
+   "kiro_line": "We ask God to remember the sick, travelers, and people who need help.",
+   "demi_line": "We also remember the saints, who loved God with all their hearts.",
+   "look_up": "Look at the altar.",
+   "your_turn": "Pray for someone you love.",
+   "say_it_with_me": {
+    "text": "Lord, have mercy",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 16,
+   "audio": {
+    "kiro": "commemoration_kiro.m4a",
+    "demi": "commemoration_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "fraction",
+   "path_stop": "The Fraction and Our Father",
+   "who_speaks": [
+    "priest",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "pray",
+   "kiro_line": "Abouna carefully breaks the holy Bread, then we pray the Our Father together.",
+   "demi_line": "We pray the prayer Jesus taught us, and we call God our Father.",
+   "look_up": "Look at Abouna's hands.",
+   "your_turn": "Stand and pray out loud.",
+   "say_it_with_me": {
+    "text": "Our Father who art in heaven",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 17,
+   "audio": {
+    "kiro": "fraction_kiro.m4a",
+    "demi": "fraction_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "confession",
+   "path_stop": "I Believe",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "bow",
+   "pose": "pray",
+   "kiro_line": "Abouna says he believes this is truly the Body and Blood of Jesus.",
+   "demi_line": "We answer with our whole hearts that we believe it too.",
+   "look_up": "Bow your head toward the altar.",
+   "your_turn": "Bow your head.",
+   "say_it_with_me": {
+    "text": "Amen. I believe.",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": true,
+   "order": 18,
+   "audio": {
+    "kiro": "confession_kiro.m4a",
+    "demi": "confession_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "communion",
+   "path_stop": "Holy Communion",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "pray",
+   "kiro_line": "People go quietly to receive Holy Communion while we sing praises to God.",
+   "demi_line": "This is a holy and quiet time, so we wait and sing softly.",
+   "look_up": "Look at the people singing.",
+   "your_turn": "Stay close to your family.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": true,
+   "order": 19,
+   "audio": {
+    "kiro": "communion_kiro.m4a",
+    "demi": "communion_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  },
+  {
+   "id": "dismissal",
+   "path_stop": "Go in Peace",
+   "who_speaks": [
+    "priest",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "wave",
+   "kiro_line": "Abouna blesses us, and we carry God's love home with us today.",
+   "demi_line": "The Liturgy is finishing, and we thank God for being with us.",
+   "look_up": "Look at Abouna giving the blessing.",
+   "your_turn": "Bow for the blessing.",
+   "say_it_with_me": {
+    "text": "Amen",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 20,
+   "audio": {
+    "kiro": "dismissal_kiro.m4a",
+    "demi": "dismissal_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+   ]
+  }
+ ]
+}
