@@ -1,0 +1,69 @@
+# Secrets: passwords, keys, tokens
+.env
+.env.*
+*.env
+secrets/
+*.pem
+*.key
+*.p12
+*.p8
+*.mobileprovision
+*.cer
+*.keystore
+*token*
+*password*
+*secret*
+.dev.vars
+wrangler.toml.local
+
+# Audio and liturgy recordings (never commit)
+recordings/
+**/recordings/
+test_recordings/
+*.wav
+*.mp3
+*.flac
+*.aiff
+*.aif
+*.ogg
+*.opus
+*.webm
+*.caf
+# Final app voice files (M4A) are allowed only inside web/audio/ and ios/; any other M4A is blocked
+*.m4a
+!web/audio/**/*.m4a
+!ios/**/*.m4a
+
+# Xcode and Swift build folders
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+.build/
+.swiftpm/
+Pods/
+
+# Python (listener)
+__pycache__/
+*.pyc
+.venv/
+venv/
+models/
+*.bin
+*.gguf
+
+# Node and Cloudflare (relay)
+node_modules/
+.wrangler/
+
+# Listener logs (may hold heard words)
+listener/logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
