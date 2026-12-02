@@ -70,7 +70,7 @@
       threshold: 0.85,        // move only at or above this
       skipThreshold: 0.92,    // needed to skip over a section
       maxAhead: 3,            // never look further ahead than this
-      windowWords: 60,        // how many recent words are kept
+      windowWords: 90,        // how many recent words are kept (pieces overlap, so words repeat)
       holdSections: { sermon: 300 }, // seconds to hold steady before leaving
       startIndex: -1,         // -1 = liturgy not started yet
       locate: false,          // true: before the first match, look at EVERY section (joining mid-liturgy)
