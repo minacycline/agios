@@ -1,6 +1,6 @@
 /* Offline: keep every app file on the device after the first open. */
 const CACHE = 'agios-web-0.1';
-const FILES = ['./', 'index.html', 'characters.js', 'manifest.webmanifest', 'fonts/nunito.css'];
+const FILES = ['./', 'index.html', 'characters.js', 'manifest.webmanifest', 'fonts/nunito.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
