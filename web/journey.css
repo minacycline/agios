@@ -1,0 +1,66 @@
+/* Journey screen: one stop at a time, calm, big words. */
+.journey { position: fixed; inset: 0; background: var(--navy); color: var(--white);
+  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: 1fr; gap: 10px; }
+.j-top { text-align: center; }
+.j-name { margin: 0; font-size: clamp(24px, 4.4vmin, 40px); font-weight: 900; color: var(--gold); line-height: 1.1; text-wrap: balance; }
+.j-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+.j-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--path); }
+.j-dots i.done { background: #8E9BC9; }
+.j-dots i.now { background: var(--gold); transform: scale(1.35); }
+
+.j-stage { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: 0; padding-bottom: 8px; }
+.j-stage::before { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 16px; border-radius: 8px; background: var(--path); }
+.j-stop { position: absolute; bottom: -2px; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); border: 5px solid #8E9BC9; }
+.j-stop.prev { left: 6%; } .j-stop.next { right: 6%; border-color: var(--path); background: var(--navy-2); }
+.j-stop.now { left: 50%; margin-left: -15px; width: 30px; height: 30px; bottom: -5px; background: var(--gold); border-color: var(--white); }
+.j-guide { position: relative; z-index: 1; height: 100%; max-height: 46vh; aspect-ratio: 2 / 3; }
+.j-guide .guide { width: 100%; height: 100%; display: block; overflow: visible; }
+.j-guide.walk { animation: walkin 1.7s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes walkin { from { transform: translateX(-70%); opacity: 0; } 35% { opacity: 1; } to { transform: none; opacity: 1; } }
+.j-guide.still .eyes { animation: none; }
+
+.j-words { display: grid; gap: 10px; align-content: start; }
+.bubble { position: relative; background: var(--white); color: var(--ink); border-radius: 24px; padding: 14px 18px; }
+.bubble::before { content: ""; position: absolute; top: -10px; left: 50%; margin-left: -11px; border: 11px solid transparent; border-top: 0; border-bottom-color: var(--white); }
+.bubble .who { display: block; font-size: 15px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; color: #5A668F; }
+.bubble p { margin: 2px 0 0; font-size: clamp(22px, 3.3vmin, 30px); font-weight: 800; line-height: 1.28; }
+.bubble.pop { animation: pop .45s .9s cubic-bezier(.3, 1.2, .5, 1) both; }
+@keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+.j-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.card { border-radius: 20px; padding: 10px 14px; font-size: clamp(20px, 3vmin, 26px); font-weight: 800; line-height: 1.25; }
+.card b { display: block; font-size: 14px; font-weight: 900; letter-spacing: .6px; text-transform: uppercase; margin-bottom: 2px; }
+.look { background: var(--navy-2); border: 2px solid var(--path); } .look b { color: var(--soft); }
+.turn { background: var(--gold); color: var(--ink); } .turn b { color: #6B5210; }
+.say { background: #F3E9D2; color: var(--ink); text-align: center; }
+.say b { color: #7A5B14; } .say .big { display: block; font-size: clamp(26px, 4.6vmin, 42px); font-weight: 900; line-height: 1.15; }
+.say .sound { display: block; font-size: clamp(18px, 2.6vmin, 22px); font-weight: 800; color: #5A4A1E; }
+[hidden] { display: none !important; }
+
+/* Temporary test controls (the PIN servant screen will replace these) */
+.j-test { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.j-test button { min-height: 60px; min-width: 60px; padding: 0 16px; border: 2px solid var(--path); border-radius: 18px; background: var(--navy-2); color: var(--white); font: 800 18px var(--font); touch-action: manipulation; }
+.j-test button:disabled { opacity: .35; }
+.j-test .mid { display: grid; gap: 4px; }
+.j-test .mid button { width: 100%; min-height: 44px; font-size: 16px; }
+.j-note { font-size: 12.5px; font-weight: 700; color: #A9B4DA; text-align: center; line-height: 1.25; min-height: 2.5em; }
+
+@media (orientation: landscape) {
+  .journey { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 22px; }
+  .j-top { grid-column: 1 / -1; }
+  .j-stage { grid-column: 1; grid-row: 2 / span 2; }
+  .j-guide { max-height: 62vh; }
+  .j-words { grid-column: 2; grid-row: 2; align-content: center; }
+  .j-test { grid-column: 2; grid-row: 3; }
+  .bubble::before { top: 50%; left: -10px; margin: -11px 0 0; border: 11px solid transparent; border-left: 0; border-right-color: var(--white); }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .journey { gap: 6px; } .j-dots { display: none; } .j-name { font-size: 22px; }
+  .bubble { padding: 8px 14px; } .bubble p { font-size: 20px; } .card { padding: 6px 12px; font-size: 18px; }
+  .say .big { font-size: 22px; } .say .sound { font-size: 15px; display: inline; margin-left: 8px; }
+  .j-test button { min-height: 44px; } .j-test .mid button { min-height: 36px; } .j-note { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .j-guide.walk { animation: fadein .6s both; } .bubble.pop { animation: fadein .4s both; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+}
