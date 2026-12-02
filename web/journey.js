@@ -46,23 +46,46 @@
 
   // Pretend liturgy: plays a made-up transcript through the real listener logic.
   async function demo() {
-    if (demoTimer) { clearInterval(demoTimer); demoTimer = null; $('jDemo').textContent = 'Play pretend liturgy'; note(baseNote); return; }
+    if (demoTimer) { clearInterval(demoTimer); demoTimer = null; $('jDemo').textContent = 'Pretend'; note(baseNote); return; }
     const [cues, lines] = await Promise.all([fetch('../listener/cues.json').then(r => r.json()), fetch('../listener/demo_transcript.json').then(r => r.json())]);
     tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues });
-    idx = 0; render(true); let k = 0; $('jDemo').textContent = 'Stop pretend liturgy';
+    idx = 0; render(true); let k = 0; $('jDemo').textContent = 'Stop pretend';
     demoTimer = setInterval(() => {
-      const l = lines.lines[k++]; if (!l) { clearInterval(demoTimer); demoTimer = null; $('jDemo').textContent = 'Play pretend liturgy'; note('Pretend liturgy finished.'); return; }
+      const l = lines.lines[k++]; if (!l) { clearInterval(demoTimer); demoTimer = null; $('jDemo').textContent = 'Pretend'; note('Pretend liturgy finished.'); return; }
       const r = tracker.feed(l.text, l.t);
       note('Pretend hearing: "' + l.text + '"' + (r.moved ? '' : '  (staying)'));
       if (r.moved) setStop(r.index);
     }, 2600);
   }
 
-  window.AgiosJourney = { load, setStop };
+  // Listen (test): this device hears the liturgy and the journey goes to that part.
+  async function listen() {
+    const L = window.AgiosListen;
+    if (L.on) { L.stop(); $('jListen').textContent = 'Listen (test)'; note(baseNote); return; }
+    if (demoTimer) demo();
+    const cues = await fetch('../listener/cues.json').then(r => r.json());
+    tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues, config: { locate: true, notForLocating: cues.not_for_locating || [] } });
+    $('jListen').textContent = 'Stop listening';
+    try {
+      await L.start({
+        status: note,
+        quiet: () => note('Listening... (quiet right now)'),
+        text: (text, t, ms) => {
+          const r = tracker.feed(text, t);
+          note('Heard: "' + text + '"' + (r.moved ? '' : '  (staying)') + '  [' + (ms / 1000).toFixed(1) + ' s]');
+          if (r.moved) setStop(r.index);
+        }
+      });
+    } catch (e) { L.stop(); $('jListen').textContent = 'Listen (test)'; note('Could not listen: ' + (e.message || e)); }
+  }
+  function manual(i) { setStop(i); if (tracker && window.AgiosListen.on) tracker.jump(idx); }
+
+  window.AgiosJourney = { load, setStop, get sections() { return sections; } };
   document.addEventListener('DOMContentLoaded', () => {
-    $('jBack').addEventListener('click', () => setStop(idx - 1));
-    $('jNext').addEventListener('click', () => setStop(idx + 1));
+    $('jBack').addEventListener('click', () => manual(idx - 1));
+    $('jNext').addEventListener('click', () => manual(idx + 1));
     $('jDemo').addEventListener('click', demo);
+    $('jListen').addEventListener('click', listen);
     note(baseNote); load();
   });
 })();
