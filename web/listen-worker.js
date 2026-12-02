@@ -13,7 +13,8 @@ self.onmessage = async e => {
       self.postMessage({ type: 'ready' });
     } else if (m.type === 'audio') {
       const t0 = performance.now();
-      const out = await asr(m.samples);
+      // A short limit on words per piece: long sung notes can make it loop and stall for many seconds.
+      const out = await asr(m.samples, { max_new_tokens: 40 });
       self.postMessage({ type: 'text', text: String(out.text || '').trim(), t: m.t, ms: Math.round(performance.now() - t0) });
     }
   } catch (err) { self.postMessage({ type: 'error', message: String((err && err.message) || err) }); }
