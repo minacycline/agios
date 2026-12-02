@@ -11,4 +11,12 @@ console.log('\nvisited', visited.length, 'of', order.length, 'in order:', ok);
 // Never backward, never more than maxAhead
 let prev = -1, wrong = 0; for (const v of visited) { const i = order.indexOf(v); if (i <= prev) wrong++; prev = i; }
 console.log('backward moves:', wrong);
-process.exit(ok && !wrong ? 0 : 1);
+// Locate mode: joining in the middle
+const nl = JSON.parse(fs.readFileSync(path.join(__dirname, 'cues.json'))).not_for_locating;
+const a = T.create({ order, cues, config: { locate: true, notForLocating: nl } });
+const r1 = a.feed('our father who art in heaven hallowed be thy name', 0);      // said in many places: must NOT locate
+const r2 = a.feed('greet one another with a holy kiss', 10);                     // clear: must locate
+const r3 = a.feed('lift up your hearts we have them with the lord', 60);
+const locOk = !r1.moved && r2.moved && r2.section === 'reconciliation' && r3.section === 'anaphora';
+console.log('locate mode: our father ignored:', !r1.moved, '| found', r2.section, '| then', r3.section);
+process.exit(ok && !wrong && locOk ? 0 : 1);
