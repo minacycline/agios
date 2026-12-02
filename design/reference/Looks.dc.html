@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hair and eye looks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1500px; height: 560px; box-sizing: border-box; background: #F4F1EC; color: #1F1A17; font-family: Nunito, system-ui, sans-serif; padding: 40px 50px">
+  <div style="font-size: 34px; font-weight: 800">More looks: hair and eyes</div>
+  <div style="margin-top: 6px; font-size: 17px; font-weight: 600; color: #5C524B">Kids mix hair, eyes and skin tone freely, so many families can see themselves in Kiro and Demi.</div>
+  <div style="margin-top: 22px; background: #1B2340; border-radius: 24px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: flex-end">
+    <sc-for list="{{looks}}" as="t" hint-placeholder-count="6">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+        <sc-if value="{{t.boy}}" hint-placeholder-val="{{true}}">
+          <dc-import name="Boy" pose="wave" outfit="sunday" skin="{{t.skin}}" hair="{{t.hair}}" eyes="{{t.eyes}}" size="270" hint-size="180px,270px"></dc-import>
+        </sc-if>
+        <sc-if value="{{t.girl}}" hint-placeholder-val="{{false}}">
+          <dc-import name="Girl" pose="wave" outfit="dress" skin="{{t.skin}}" hair="{{t.hair}}" eyes="{{t.eyes}}" size="270" hint-size="180px,270px"></dc-import>
+        </sc-if>
+        <div style="font-size: 14px; font-weight: 700; color: #C9D2EE">{{t.label}}</div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1500,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const m = (boy, skin, hair, eyes, label) => ({ boy: boy, girl: !boy, skin: skin, hair: hair, eyes: eyes, label: label });
+    return { looks: [
+      m(true, 'medium', 'curly', 'round', 'Curly, round eyes'),
+      m(true, 'light', 'straight', 'almond', 'Straight, almond eyes'),
+      m(true, 'brown', 'straight', 'round', 'Straight, round eyes'),
+      m(false, 'medium', 'curly', 'round', 'Wavy, round eyes'),
+      m(false, 'light', 'straight', 'almond', 'Straight, almond eyes'),
+      m(false, 'deep', 'curly', 'almond', 'Wavy, almond eyes')
+    ] };
+  }
+}
+</script>
+</body>
+</html>
