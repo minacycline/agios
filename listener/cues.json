@@ -1,0 +1,82 @@
+{
+ "note": "Starter cue phrases for the listener: short, widely used words (Scripture, the Creed, the Lord's Prayer, common responses). They are NOT copied from the Diocese's text. They will be replaced by the phrases Whisper actually hears in St. George recordings. Untested on real audio.",
+ "cues": {
+  "offering": [
+   "alleluia this is the day the lord has made",
+   "glory and honor to the holy trinity"
+  ],
+  "thanksgiving": [
+   "let us give thanks to the merciful god"
+  ],
+  "pauline": [
+   "the epistle of our teacher paul",
+   "paul a servant of jesus christ",
+   "the grace of god the father be with you"
+  ],
+  "catholic": [
+   "the catholic epistle",
+   "do not love the world nor the things in the world"
+  ],
+  "acts": [
+   "the acts of our fathers the apostles",
+   "the word of the lord shall grow"
+  ],
+  "synaxarion": [
+   "the synaxarion"
+  ],
+  "trisagion": [
+   "holy god holy mighty holy immortal"
+  ],
+  "gospel": [
+   "stand in the fear of god",
+   "let us hear the holy gospel",
+   "glory to you o lord"
+  ],
+  "sermon": [
+   "in the name of the father and the son and the holy spirit one god amen"
+  ],
+  "litanies": [
+   "pray for the peace of the one holy catholic and apostolic church"
+  ],
+  "creed": [
+   "we believe in one god god the father",
+   "in the wisdom of god let us attend"
+  ],
+  "reconciliation": [
+   "greet one another with a holy kiss"
+  ],
+  "anaphora": [
+   "lift up your hearts",
+   "we have them with the lord",
+   "it is meet and right",
+   "holy holy holy lord of hosts"
+  ],
+  "institution": [
+   "take eat of it all of you",
+   "this is my body",
+   "do this in remembrance of me"
+  ],
+  "epiclesis": [
+   "we praise you we bless you we serve you we worship you"
+  ],
+  "commemoration": [
+   "may their holy blessings be with us"
+  ],
+  "fraction": [
+   "our father who art in heaven",
+   "hallowed be thy name"
+  ],
+  "confession": [
+   "i believe i believe i believe and confess to the last breath",
+   "one is the holy father"
+  ],
+  "communion": [
+   "praise god in all his saints",
+   "praise him with the sound of the trumpet"
+  ],
+  "dismissal": [
+   "go in peace",
+   "the love of god the father and the grace of the only begotten son"
+  ]
+ }
+}
