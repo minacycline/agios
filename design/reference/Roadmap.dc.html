@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liturgy roadmap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#D4A955}a:hover{color:#E8C47A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #15110F; color: #F3EDE4; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 20px 20px 16px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="Main.dc.html" aria-label="Back to live" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #4A3F38; color: #F3EDE4; text-decoration: none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="font-size: 13px; color: #B9AFA3">Liturgy of St. Basil</div>
+    <div style="width: 44px"></div>
+  </div>
+  <h1 style="margin: 18px 0 4px; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600">The journey</h1>
+  <div style="font-size: 14px; color: #B9AFA3">Tap any part to read about it.</div>
+  <div style="display: flex; flex-direction: column; margin-top: 16px">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="14">
+      <a href="Explore.dc.html" style="{{s.row}}">
+        <span style="{{s.dot}}"></span>
+        <span style="flex-grow: 1">{{s.name}}</span>
+        <sc-if value="{{s.live}}" hint-placeholder-val="{{false}}">
+          <span style="font-size: 11px; font-weight: 600; color: #15110F; background: #D4A955; border-radius: 999px; padding: 3px 8px">LIVE</span>
+        </sc-if>
+      </a>
+    </sc-for>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <div style="font-size: 11px; color: #9C9187; text-align: center">Order shown for design only. Final order to be checked by Abouna.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const names = ['Offering of the Lamb','Liturgy of the Word','Holy Gospel','Sermon','Orthodox Creed','Prayer of Reconciliation','Anaphora','Institution Narrative','Epiclesis','Intercessions','Fraction','Lord’s Prayer','Holy Communion','Dismissal'];
+    const cur = 5;
+    return {
+      steps: names.map((n, i) => {
+        const done = i < cur, live = i === cur;
+        return {
+          name: n,
+          live: live,
+          row: 'display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: 15px;' + (live ? 'background: #221C19; color: #F3EDE4; font-weight: 600;' : done ? 'color: #9C9187;' : 'color: #E6DED3;'),
+          dot: 'width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;' + (live ? 'background: #D4A955;' : done ? 'background: #5A4F47;' : 'border: 1.5px solid #6A5E55;')
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
