@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.5">
+<meta name="build" content="agios-web-0.6">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -126,7 +126,7 @@ button { font-family: inherit; }
   </div>
   <div class="j-words" aria-live="polite">
     <div class="bubble" id="jBubble"><span class="who" id="jWho"></span><p id="jLine"></p></div>
-    <div class="j-row">
+    <div class="j-row" id="jRow">
       <div class="card look"><b>Look up!</b><span id="jLook"></span></div>
       <div class="card turn"><b id="jTurnLabel">Your turn</b><span id="jTurn"></span></div>
     </div>
@@ -134,7 +134,7 @@ button { font-family: inherit; }
   </div>
   <footer class="j-test">
     <button type="button" id="jBack" aria-label="Back one stop">Back</button>
-    <div class="mid"><div class="pair"><button type="button" id="jListen">Listen (test)</button><button type="button" id="jDemo">Pretend</button></div><div class="j-note" id="jNote"></div></div>
+    <div class="mid"><div class="pair"><button type="button" id="jListen">Start listening</button><button type="button" id="jDemo">Pretend</button></div><div class="j-note" id="jNote"></div></div>
     <button type="button" id="jNext" aria-label="Next stop">Next</button>
   </footer>
 </section>
@@ -153,12 +153,12 @@ button { font-family: inherit; }
   function show(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   }
-  document.getElementById('go').addEventListener('click', () => { location.hash = 'guide'; });
+  document.getElementById('go').addEventListener('click', () => { window.AgiosListen.prime(); location.hash = 'guide'; });
     function route() {
     const id = ['guide', 'journey', 'end'].indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'start';
     if (id !== 'journey' && window.AgiosListen && window.AgiosListen.on) window.AgiosJourney.stopListening();
     if (id === 'guide') window.AgiosGuide.render();
-    if (id === 'journey') window.AgiosJourney.refresh();
+    if (id === 'journey') window.AgiosJourney.refresh(true);
     if (id === 'end') window.AgiosGuide.showEnd();
     show(id);
   }
