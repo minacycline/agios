@@ -6,7 +6,7 @@
    Demi options:  outfit dress | white | burgundy
                   coverStyle scarf | lace | tied | cross   (always worn)
                   coverColor white | cream | blue | pink
-   Both:          pose wave | point | pray | listen
+   Both:          pose wave | point | pray | listen | hear
                   skin light | medium | brown | deep
                   hair curly | straight,  eyes round | almond
                   glasses true | false,   wheelchair true | false (later phase) */
@@ -61,6 +61,10 @@
       s += `<path d="M136 138L148 66" stroke="${sleeve}" stroke-width="${sw}" stroke-linecap="round"/>
         <circle cx="149" cy="58" r="11" fill="${skin}"/>
         <rect x="146" y="30" width="7" height="26" rx="3.5" fill="${skin}"/>`;
+    } else if (p === 'hear') { // trying to hear: hand cupped beside the ear
+      s += `<g class="hear-arm"><path d="M136 138L163 150L168 122" fill="none" stroke="${sleeve}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="169" cy="108" r="11.5" fill="${skin}"/>
+        <path d="M164 101l-2-9M170 97l0-10M176 100l2-9" stroke="${skin}" stroke-width="5" stroke-linecap="round"/></g>`;
     } else { // listen: right arm down too, hand near the ear is too busy; calm and still
       s += `<path d="M136 138L148 212" stroke="${sleeve}" stroke-width="${sw}" stroke-linecap="round"/>
         <circle cx="150" cy="222" r="11" fill="${skin}"/>`;
