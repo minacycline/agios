@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How content shows up during the liturgy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 2000px; height: 1060px; box-sizing: border-box; background: #F4F1EC; color: #1F1A17; font-family: Inter, system-ui, sans-serif; padding: 48px 60px">
+  <div style="font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600">What the iPad shows as the liturgy moves</div>
+  <div style="margin-top: 6px; font-size: 17px; color: #5C524B">Top: what happens in church. Bottom: what the iPad shows. Nobody touches anything; it moves by itself.</div>
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px; margin-top: 36px">
+    <sc-for list="{{moments}}" as="m" hint-placeholder-count="5">
+      <div style="display: flex; flex-direction: column">
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; color: #8A5A1E">{{m.step}}</div>
+        <div style="margin-top: 8px; background: #FFFFFF; border: 1px solid #E2DBD2; border-radius: 12px; padding: 14px 16px; min-height: 120px; box-sizing: border-box">
+          <div style="font-size: 12px; font-weight: 600; color: #5C524B">IN CHURCH</div>
+          <div style="margin-top: 4px; font-size: 15px; line-height: 1.45">{{m.church}}</div>
+          <div style="margin-top: 8px; font-size: 13px; line-height: 1.4; color: #5C524B">{{m.heard}}</div>
+        </div>
+        <svg width="20" height="28" viewBox="0 0 20 28" style="align-self: center; margin: 8px 0" aria-hidden="true"><path d="M10 2v22M3 17l7 8 7-8" fill="none" stroke="#8A5A1E" stroke-width="2"></path></svg>
+        <div style="background: #15110F; color: #F3EDE4; border-radius: 22px; padding: 22px 20px; height: 340px; box-sizing: border-box; border: 8px solid #2B2522; display: flex; flex-direction: column">
+          <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: #B9AFA3">
+            <span>{{m.now}}</span><span style="{{m.tagStyle}}">{{m.tag}}</span>
+          </div>
+          <div style="margin-top: 14px; font-family: 'Cormorant Garamond', serif; font-size: 27px; line-height: 1.1; font-weight: 600">{{m.title}}</div>
+          <div style="margin-top: 12px; font-size: 14px; line-height: 1.55; color: #E6DED3">{{m.text}}</div>
+          <div style="margin-top: 14px; background: #221C19; border-radius: 12px; padding: 12px 14px">
+            <div style="font-size: 10px; font-weight: 600; letter-spacing: 1px; color: #D4A955">HOW TO TAKE PART</div>
+            <div style="margin-top: 4px; font-size: 14px; line-height: 1.45">{{m.part}}</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; font-size: 13px; line-height: 1.45; color: #5C524B">{{m.why}}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="margin-top: 22px; font-size: 13px; color: #7A6F66">Example only. Explanations are placeholders awaiting Abouna's approval; "heard" lines show the kind of words the listener picks up.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2000,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const live = 'color: #D4A955;';
+    const hold = 'color: #B9AFA3;';
+    return {
+      moments: [
+        { step: '1 · EPISTLE', church: 'A reader begins the reading from St. Paul.', heard: 'Heard: "...from the epistle of our teacher Paul..."', now: 'NOW', tag: 'LIVE', tagStyle: live, title: 'A letter from St. Paul', text: 'Letters to the first Christians, read to us today.', part: 'Sit and listen.', why: 'A clear opening phrase plus the expected order: the screen changes within seconds.' },
+        { step: '2 · HOLY GOSPEL', church: 'The deacon calls everyone to stand. Abouna reads the Gospel.', heard: 'Heard: "Stand in the fear of God..."', now: 'NOW', tag: 'LIVE', tagStyle: live, title: 'The words of Christ', text: 'We stand because Christ is speaking.', part: 'Stand.', why: 'The deacon’s call is one of the most distinctive moments, so it switches with confidence.' },
+        { step: '3 · SERMON', church: 'Abouna gives the sermon.', heard: 'Long free speech, no liturgy phrases.', now: 'NOW', tag: 'SERMON', tagStyle: hold, title: 'Abouna is teaching', text: 'The screen rests until the sermon ends.', part: 'Listen.', why: 'Sermon mode: quotes from other prayers inside the sermon cannot move the screen.' },
+        { step: '4 · THE CREED', church: 'Everyone says the Creed together.', heard: 'Heard: "We believe in one God..."', now: 'NOW', tag: 'LIVE', tagStyle: live, title: 'What we believe', text: 'Together we say what the Church believes.', part: 'Say it with everyone.', why: 'Many voices at once is hard to hear, but the opening words and the order are enough.' },
+        { step: '5 · LONG HYMN', church: 'The deacons chant a long hymn in Coptic.', heard: 'Coptic chanting, no clear match.', now: 'STILL HERE', tag: 'LISTENING', tagStyle: hold, title: 'What we believe', text: 'Waiting for the next prayer.', part: 'Enjoy the hymn.', why: 'When unsure, it waits instead of guessing a wrong prayer.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
