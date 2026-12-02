@@ -1,7 +1,7 @@
 AGIOS FULL BUILD INSTRUCTIONS
 ======================================
 Owner: Mina Yacoub. GitHub: minacycline. Repo: agios.
-Church: St. George Coptic Orthodox Church, Norristown, PA.
+Church: Coptic Orthodox Church (2026-12-02: Mina said not to name a specific church anywhere).
 Read all of this before writing any code.
 
 CHANGES DECIDED BY MINA (these override the text below where they differ)
@@ -158,7 +158,7 @@ Example (DRAFT only, write all real lines fresh):
 - Write docs/PRIVACY.md in plain words for parents.
 
 11. TESTING
-- Recognition: Mina will provide 2 or 3 full St. Basil liturgy recordings from St. George. Build a test runner that plays a recording through the listener and reports for each section: correct move, late move (how late), wrong move, missed move. Target before church use: zero wrong moves, and moves within 20 seconds for main sections. Report real measured numbers only.
+- Recognition: Mina will provide 2 or 3 full St. Basil liturgy recordings from church. Build a test runner that plays a recording through the listener and reports for each section: correct move, late move (how late), wrong move, missed move. Target before church use: zero wrong moves, and moves within 20 seconds for main sections. Report real measured numbers only.
 - App: UI tests for every screen, every character setting, Reduce Motion, VoiceOver, largest text, offline, connection loss, both devices and both orientations.
 - Kids test: before launch, 3 to 5 children try it at Sunday school with parents present. Watch, do not explain. Fix anything they get stuck on.
 
@@ -180,7 +180,7 @@ Ship in this order so kids can use a manual-control version early.
 - An Apple Developer account (only later, if a native app is built).
 - Abouna's approval of every kid line, the sash question and icon use.
 - The Diocese's permission for official text.
-- 2 or 3 liturgy recordings from St. George.
+- 2 or 3 liturgy recordings from church.
 - The kid voice service choice, after listening to trials.
 - Access to the church iPads and the listener laptop.
 Ask for these all at once at the start of each phase, not one question at a time.
