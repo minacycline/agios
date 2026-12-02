@@ -1,0 +1,90 @@
+/* Listen (test): this device's microphone -> Whisper in the browser -> heard text.
+   TEST ONLY for now. Nothing is recorded or sent anywhere; sound is turned into
+   text on the device and then thrown away. */
+(function () {
+  const MODEL = 'Xenova/whisper-tiny.en', RATE = 16000, CHUNK = 6, OVERLAP = 1;
+  let worker = null, ready = false, loading = null, busy = false, ctx = null, stream = null, node = null, buf = [], bufLen = 0, t0 = 0, on = false, cb = {}, wake = null;
+  const say = t => cb.status && cb.status(t);
+
+  function resample(input, inRate) {
+    if (inRate === RATE) return input;
+    const ratio = inRate / RATE, n = Math.floor(input.length / ratio), out = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const a = Math.floor(i * ratio), b = Math.min(input.length, Math.floor((i + 1) * ratio)); let s = 0; for (let j = a; j < b; j++) s += input[j]; out[i] = s / Math.max(1, b - a); }
+    return out;
+  }
+
+  function ensureWorker() {
+    if (ready) return Promise.resolve();
+    if (loading) return loading;
+    loading = new Promise((res, rej) => {
+      worker = new Worker('listen-worker.js', { type: 'module' });
+      worker.onmessage = e => {
+        const m = e.data;
+        if (m.type === 'progress') say('Getting the hearing model (one time): ' + m.pct + '%');
+        else if (m.type === 'ready') { ready = true; res(); }
+        else if (m.type === 'text') { busy = false; cb.text && cb.text(m.text, m.t, m.ms); }
+        else if (m.type === 'error') { busy = false; say('Hearing problem: ' + m.message); if (!ready) { loading = null; rej(new Error(m.message)); } }
+      };
+      worker.onerror = e => { loading = null; rej(new Error(e.message || 'the hearing part could not start')); };
+      worker.postMessage({ type: 'load', model: MODEL });
+    });
+    return loading;
+  }
+
+  function send(samples, t) {
+    let e = 0, n = 0; for (let i = 0; i < samples.length; i += 4) { e += samples[i] * samples[i]; n++; }
+    if (Math.sqrt(e / n) < 0.006) { cb.quiet && cb.quiet(); return false; }
+    if (busy) { say('Still working on the last sound; skipped a piece.'); return false; }
+    busy = true; worker.postMessage({ type: 'audio', samples, t }, [samples.buffer]); return true;
+  }
+
+  async function start(callbacks) {
+    cb = callbacks || {};
+    say('Asking for the microphone...');
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream), mute = ctx.createGain(); mute.gain.value = 0;
+    node = ctx.createScriptProcessor(4096, 1, 1); src.connect(node); node.connect(mute); mute.connect(ctx.destination);
+    say('Getting the hearing model (one time)...');
+    await ensureWorker();
+    on = true; t0 = performance.now(); buf = []; bufLen = 0;
+    const need = ctx.sampleRate * CHUNK, keepN = Math.floor(ctx.sampleRate * OVERLAP), rate = ctx.sampleRate;
+    node.onaudioprocess = e => {
+      if (!on) return;
+      const d = new Float32Array(e.inputBuffer.getChannelData(0)); buf.push(d); bufLen += d.length;
+      if (bufLen < need) return;
+      const all = new Float32Array(bufLen); let o = 0; for (const b of buf) { all.set(b, o); o += b.length; }
+      const keep = all.slice(all.length - keepN); buf = [keep]; bufLen = keep.length;
+      send(resample(all, rate), (performance.now() - t0) / 1000);
+    };
+    try { wake = await navigator.wakeLock.request('screen'); } catch (e) { /* screen may sleep on this device */ }
+    say('Listening...');
+  }
+
+  function stop() {
+    on = false;
+    if (node) { node.onaudioprocess = null; node.disconnect(); }
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    if (ctx) ctx.close();
+    if (wake) { try { wake.release(); } catch (e) {} }
+    node = stream = ctx = wake = null;
+  }
+
+  // For checking the hearing with a sound file instead of the microphone.
+  async function testUrl(url, callbacks) {
+    cb = callbacks || {}; await ensureWorker();
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const audio = await ac.decodeAudioData(await (await fetch(url)).arrayBuffer());
+    const mono = resample(audio.getChannelData(0), audio.sampleRate); ac.close();
+    const out = [], step = RATE * CHUNK, userText = cb.text;
+    for (let i = 0; i < mono.length; i += step) {
+      await new Promise(res => {
+        cb.text = (x, t, ms) => { out.push({ t, text: x, ms }); userText && userText(x, t, ms); res(); };
+        busy = false; if (!send(mono.slice(i, i + step + RATE), i / RATE)) res();
+      });
+    }
+    cb.text = userText; return out;
+  }
+
+  window.AgiosListen = { start, stop, testUrl, get on() { return on; } };
+})();
