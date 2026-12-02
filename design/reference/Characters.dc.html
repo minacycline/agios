@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meet Kiro and Demi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1800px; height: 900px; box-sizing: border-box; background: #F4F1EC; color: #1F1A17; font-family: Nunito, system-ui, sans-serif; padding: 44px 56px">
+  <div style="font-size: 38px; font-weight: 800">Meet Kiro and Demi</div>
+  <div style="margin-top: 6px; font-size: 18px; font-weight: 600; color: #5C524B">Pick one: Kiro, Demi, or both together. Each has three poses: waving, pointing up, praying.</div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 30px">
+    <div style="background: #1B2340; border-radius: 26px; padding: 22px; color: #FFFFFF">
+      <div style="font-size: 22px; font-weight: 800">Option 1 · Kiro</div>
+      <div style="font-size: 15px; font-weight: 600; color: #C9D2EE">White deacon tonia with crosses (outfit options below)</div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px">
+        <dc-import name="Boy" pose="wave" size="250" hint-size="167px,250px"></dc-import>
+        <dc-import name="Boy" pose="point" size="250" hint-size="167px,250px"></dc-import>
+        <dc-import name="Boy" pose="pray" size="250" hint-size="167px,250px"></dc-import>
+      </div>
+    </div>
+    <div style="background: #1B2340; border-radius: 26px; padding: 22px; color: #FFFFFF">
+      <div style="font-size: 22px; font-weight: 800">Option 2 · Demi</div>
+      <div style="font-size: 15px; font-weight: 600; color: #C9D2EE">Sunday dress with a gold bow</div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px">
+        <dc-import name="Girl" pose="wave" size="250" hint-size="167px,250px"></dc-import>
+        <dc-import name="Girl" pose="point" size="250" hint-size="167px,250px"></dc-import>
+        <dc-import name="Girl" pose="pray" size="250" hint-size="167px,250px"></dc-import>
+      </div>
+    </div>
+    <div style="background: #1B2340; border-radius: 26px; padding: 22px; color: #FFFFFF">
+      <div style="font-size: 22px; font-weight: 800">Option 3 · Kiro and Demi</div>
+      <div style="font-size: 15px; font-weight: 600; color: #C9D2EE">They walk the path side by side</div>
+      <div style="display: flex; justify-content: center; gap: 10px; align-items: flex-end; margin-top: 14px">
+        <dc-import name="Boy" pose="wave" size="250" hint-size="167px,250px"></dc-import>
+        <dc-import name="Girl" pose="point" size="250" hint-size="167px,250px"></dc-import>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top: 28px; font-size: 20px; font-weight: 800">How they look small, standing on a stop of the journey path</div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 12px">
+    <div style="background: #1B2340; border-radius: 20px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 18px; box-sizing: border-box">
+      <dc-import name="Boy" pose="wave" size="110" hint-size="73px,110px"></dc-import>
+      <div style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; border: 5px solid #FFD166; margin-top: -14px"></div>
+    </div>
+    <div style="background: #1B2340; border-radius: 20px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 18px; box-sizing: border-box">
+      <dc-import name="Girl" pose="wave" size="110" hint-size="73px,110px"></dc-import>
+      <div style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; border: 5px solid #FFD166; margin-top: -14px"></div>
+    </div>
+    <div style="background: #1B2340; border-radius: 20px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 18px; box-sizing: border-box">
+      <div style="display: flex; gap: 2px; align-items: flex-end">
+        <dc-import name="Boy" pose="wave" size="110" hint-size="73px,110px"></dc-import>
+        <dc-import name="Girl" pose="wave" size="110" hint-size="73px,110px"></dc-import>
+      </div>
+      <div style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; border: 5px solid #FFD166; margin-top: -14px"></div>
+    </div>
+  </div>
+  <div style="margin-top: 16px; font-size: 14px; font-weight: 600; color: #7A6F66">Drawn as a direction for your animator. Names, skin tone, hair and clothes can all change.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1800,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
