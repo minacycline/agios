@@ -8,11 +8,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.1">
+<meta name="build" content="agios-web-0.2">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/nunito.css">
+<link rel="stylesheet" href="journey.css">
 <style>
-@font-face { font-family: "Nunito Agios"; src: url("fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: block; }
 :root {
   --navy: #1B2340; --navy-2: #232D52; --path: #3C4876; --gold: #FFD166; --gold-deep: #E9B949;
   --ink: #1B2340; --soft: #C9D2EE; --white: #FFFFFF;
@@ -75,16 +76,8 @@ button { font-family: inherit; }
   .go { transition: none; }
 }
 
-/* ---------- Next screen placeholder (designed, not plain grey) ---------- */
 .screen { display: none; }
 .screen.on { display: grid; }
-.next {
-  position: fixed; inset: 0; place-items: center; text-align: center; padding: 32px; background: var(--navy);
-}
-.next .card { background: var(--white); color: var(--ink); border-radius: 28px; padding: 28px 32px; max-width: 520px; }
-.next h2 { margin: 0; font-size: 30px; font-weight: 900; }
-.next p { margin: 10px 0 22px; font-size: 22px; font-weight: 700; line-height: 1.35; }
-.back { min-height: 64px; min-width: 200px; border: 0; border-radius: 32px; background: var(--navy); color: var(--white); font-size: 22px; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -103,15 +96,35 @@ button { font-family: inherit; }
   </div>
 </main>
 
-<section id="guide" class="screen next" aria-label="Pick your guide">
-  <div class="card">
-    <h2>Pick your guide!</h2>
-    <p>This screen comes next.</p>
-    <button class="back" type="button" id="back">Back</button>
+<section id="journey" class="screen journey" aria-label="Journey">
+  <header class="j-top">
+    <h2 class="j-name" id="jName"></h2>
+    <div class="j-dots" id="jDots" aria-hidden="true"></div>
+  </header>
+  <div class="j-stage">
+    <span class="j-stop prev" id="jPrevStop" aria-hidden="true"></span>
+    <span class="j-stop now" aria-hidden="true"></span>
+    <span class="j-stop next" id="jNextStop" aria-hidden="true"></span>
+    <div class="j-guide" id="jGuide"></div>
   </div>
+  <div class="j-words" aria-live="polite">
+    <div class="bubble" id="jBubble"><span class="who" id="jWho"></span><p id="jLine"></p></div>
+    <div class="j-row">
+      <div class="card look"><b>Look up!</b><span id="jLook"></span></div>
+      <div class="card turn"><b id="jTurnLabel">Your turn</b><span id="jTurn"></span></div>
+    </div>
+    <div class="card say" id="jSayBox"><b>Say it with me</b><span class="big" id="jSay"></span><span class="sound" id="jSound"></span></div>
+  </div>
+  <footer class="j-test">
+    <button type="button" id="jBack" aria-label="Back one stop">Back</button>
+    <div class="mid"><button type="button" id="jDemo">Play pretend liturgy</button><div class="j-note" id="jNote"></div></div>
+    <button type="button" id="jNext" aria-label="Next stop">Next</button>
+  </footer>
 </section>
 
 <script src="characters.js"></script>
+<script src="../listener/tracker.js"></script>
+<script src="journey.js"></script>
 <script>
 (function () {
   const G = window.AgiosGuides;
@@ -123,9 +136,8 @@ button { font-family: inherit; }
     const f = document.querySelector('#' + id + ' button');
     if (f) f.focus({ preventScroll: true });
   }
-  document.getElementById('go').addEventListener('click', () => { location.hash = 'guide'; });
-  document.getElementById('back').addEventListener('click', () => { location.hash = ''; });
-  function route() { show(location.hash === '#guide' ? 'guide' : 'start'); }
+  document.getElementById('go').addEventListener('click', () => { location.hash = 'journey'; });
+    function route() { show(location.hash === '#journey' ? 'journey' : 'start'); }
   window.addEventListener('hashchange', route);
   route();
 
