@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boy guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="{{box}}">
+  <svg viewBox="0 0 200 300" width="100%" height="100%" role="img" aria-label="{{label}}">
+    <ellipse cx="100" cy="292" rx="56" ry="6" fill="#000000" opacity="0.12"></ellipse>
+    <sc-if value="{{robe}}" hint-placeholder-val="{{true}}">
+      <rect x="76" y="236" width="20" height="48" rx="8" fill="#2E3A59"></rect>
+      <rect x="104" y="236" width="20" height="48" rx="8" fill="#2E3A59"></rect>
+      <ellipse cx="84" cy="288" rx="15" ry="7" fill="#1F1A17"></ellipse>
+      <ellipse cx="116" cy="288" rx="15" ry="7" fill="#1F1A17"></ellipse>
+      <path d="M64 130Q100 114 136 130L156 248Q100 260 44 248Z" fill="#FBFAF5" stroke="#DED7CB" stroke-width="2"></path>
+    </sc-if>
+    <sc-if value="{{bigCross}}" hint-placeholder-val="{{true}}">
+      <path d="M47 236Q100 248 153 236" fill="none" stroke="#C0392B" stroke-width="5"></path>
+      <path d="M70 246v-8M66 242h8M100 251v-8M96 247h8M130 246v-8M126 242h8" stroke="#D4A955" stroke-width="2"></path>
+      <path d="M100 146v36M86 160h28" stroke="#D4A955" stroke-width="9" stroke-linecap="round"></path>
+      <path d="M100 146v36M86 160h28" stroke="#C0392B" stroke-width="5" stroke-linecap="round"></path>
+    </sc-if>
+    <sc-if value="{{gold}}" hint-placeholder-val="{{false}}">
+      <path d="M84 126L100 146L116 126" fill="none" stroke="#D4A955" stroke-width="6" stroke-linejoin="round"></path>
+      <rect x="94" y="146" width="12" height="106" fill="#D4A955"></rect>
+      <path d="M100 160v10M95 165h10M100 190v10M95 195h10M100 220v10M95 225h10" stroke="#FBFAF5" stroke-width="2.5"></path>
+      <path d="M46 240Q100 252 154 240" fill="none" stroke="#D4A955" stroke-width="7"></path>
+    </sc-if>
+    <sc-if value="{{classic}}" hint-placeholder-val="{{false}}">
+      <path d="M82 126Q100 140 118 126" fill="none" stroke="#C0392B" stroke-width="5"></path>
+      <path d="M100 152v16M92 160h16M100 184v16M92 192h16M100 216v16M92 224h16" stroke="#C0392B" stroke-width="4"></path>
+      <path d="M46 238Q100 250 154 238M45 245Q100 257 155 245" fill="none" stroke="#C0392B" stroke-width="3"></path>
+    </sc-if>
+    <sc-if value="{{sash}}" hint-placeholder-val="{{false}}">
+      <path d="M68 132L84 126L148 236L132 246Z" fill="#C0392B" stroke="#D4A955" stroke-width="1.5"></path>
+      <path d="M95 166v10M90 171h10M115 200v10M110 205h10" stroke="#FFD166" stroke-width="2.5"></path>
+    </sc-if>
+    <sc-if value="{{sunday}}" hint-placeholder-val="{{false}}">
+      <rect x="76" y="196" width="22" height="88" rx="9" fill="#2E3A59"></rect>
+      <rect x="102" y="196" width="22" height="88" rx="9" fill="#2E3A59"></rect>
+      <ellipse cx="86" cy="288" rx="15" ry="7" fill="#1F1A17"></ellipse>
+      <ellipse cx="114" cy="288" rx="15" ry="7" fill="#1F1A17"></ellipse>
+      <path d="M64 130Q100 116 136 130L142 206Q100 214 58 206Z" fill="#3E7CB1"></path>
+      <rect x="60" y="198" width="80" height="9" rx="3" fill="#5B3A22"></rect>
+      <path d="M86 124L100 140L114 124L106 122L100 130L94 122Z" fill="#FFFFFF"></path>
+      <path d="M100 140v56" stroke="#2F6896" stroke-width="2"></path>
+      <circle cx="100" cy="154" r="2.2" fill="#FFFFFF"></circle><circle cx="100" cy="170" r="2.2" fill="#FFFFFF"></circle><circle cx="100" cy="186" r="2.2" fill="#FFFFFF"></circle>
+    </sc-if>
+    <sc-if value="{{down}}" hint-placeholder-val="{{true}}">
+      <path d="M64 138L52 212" stroke="{{sleeve}}" stroke-width="{{sw}}" stroke-linecap="round"></path>
+      <path d="M53 204l-2 8" stroke="{{cuff}}" stroke-width="{{sw}}"></path>
+      <circle cx="50" cy="222" r="11" fill="{{skin}}"></circle>
+    </sc-if>
+    <sc-if value="{{pray}}" hint-placeholder-val="{{false}}">
+      <path d="M64 140L90 170" stroke="{{sleeve}}" stroke-width="20" stroke-linecap="round"></path>
+      <path d="M136 140L110 170" stroke="{{sleeve}}" stroke-width="20" stroke-linecap="round"></path>
+      <path d="M100 150c-9 6-11 22-6 30h12c5-8 3-24-6-30z" fill="{{skin}}" stroke="{{line}}" stroke-width="1.5"></path>
+    </sc-if>
+    <sc-if value="{{wave}}" hint-placeholder-val="{{true}}">
+      <path d="M136 138L168 86" stroke="{{sleeve}}" stroke-width="{{sw}}" stroke-linecap="round"></path>
+      <circle cx="172" cy="74" r="12" fill="{{skin}}"></circle>
+      <path d="M164 66l-3-8M171 62l-1-9M178 64l2-8" stroke="{{skin}}" stroke-width="5" stroke-linecap="round"></path>
+    </sc-if>
+    <sc-if value="{{point}}" hint-placeholder-val="{{false}}">
+      <path d="M136 138L148 66" stroke="{{sleeve}}" stroke-width="{{sw}}" stroke-linecap="round"></path>
+      <circle cx="149" cy="58" r="11" fill="{{skin}}"></circle>
+      <rect x="146" y="30" width="7" height="26" rx="3.5" fill="{{skin}}"></rect>
+    </sc-if>
+    <rect x="91" y="112" width="18" height="18" rx="6" fill="{{neck}}"></rect>
+    <circle cx="48" cy="80" r="10" fill="{{skin}}"></circle>
+    <circle cx="152" cy="80" r="10" fill="{{skin}}"></circle>
+    <ellipse cx="100" cy="74" rx="50" ry="48" fill="{{skin}}"></ellipse>
+    <sc-if value="{{curly}}" hint-placeholder-val="{{true}}">
+    <path d="M50 66C46 30 70 18 100 20C132 18 156 32 150 66C144 52 132 44 120 42C112 50 96 52 82 48C72 54 60 58 50 66Z" fill="#2B1B12"></path>
+    <path d="M60 46c4-8 12-12 18-10M94 26c8-4 18-2 24 4M124 32c8 2 14 8 16 16" stroke="#46301F" stroke-width="3" fill="none" stroke-linecap="round"></path>
+    </sc-if>
+    <sc-if value="{{straight}}" hint-placeholder-val="{{false}}">
+      <path d="M50 70C44 30 70 18 100 18C132 18 158 30 150 70L146 54L140 60L134 50L126 57L118 48L109 56L100 47L91 56L82 48L74 57L66 50L60 60L54 54Z" fill="#14100E"></path>
+      <path d="M70 30q30-12 60 0" stroke="#3A3330" stroke-width="3" fill="none" stroke-linecap="round"></path>
+    </sc-if>
+    <path d="M70 60q10-6 20-1M110 59q10-5 20 1" stroke="#2B1B12" stroke-width="4" fill="none" stroke-linecap="round"></path>
+    <ellipse cx="80" cy="77" rx="{{eyeRx}}" ry="{{eyeRy}}" fill="#FFFFFF"></ellipse>
+    <ellipse cx="120" cy="77" rx="{{eyeRx}}" ry="{{eyeRy}}" fill="#FFFFFF"></ellipse>
+    <circle cx="81" cy="78" r="{{pupR}}" fill="#2A1A10"></circle>
+    <circle cx="121" cy="78" r="{{pupR}}" fill="#2A1A10"></circle>
+    <circle cx="83" cy="75" r="2" fill="#FFFFFF"></circle>
+    <circle cx="123" cy="75" r="2" fill="#FFFFFF"></circle>
+    <path d="M97 86q3 4 6 0" stroke="{{line}}" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+    <circle cx="68" cy="94" r="8" fill="#E8826A" opacity="0.35"></circle>
+    <circle cx="132" cy="94" r="8" fill="#E8826A" opacity="0.35"></circle>
+    <path d="M86 98q14 14 28 0q-14 6-28 0z" fill="#7A2E2E" stroke="#7A2E2E" stroke-width="3" stroke-linejoin="round"></path>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pose":{"editor":"enum","options":["wave","point","pray"],"default":"wave"},"outfit":{"editor":"enum","options":["tonia","tonia-sash","sunday"],"default":"tonia"},"skin":{"editor":"enum","options":["light","medium","brown","deep"],"default":"medium"},"hair":{"editor":"enum","options":["curly","straight"],"default":"curly"},"eyes":{"editor":"enum","options":["round","almond"],"default":"round"},"size":{"editor":"int","default":300,"min":60,"max":600},"$preview":{"width":200,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pose = this.props.pose ?? 'wave';
+    const outfit = this.props.outfit ?? 'tonia';
+    const size = Number(this.props.size ?? 300);
+    const sunday = outfit === 'sunday';
+    const tones = { light: ['#EBC09E', '#D9A988', '#B9856A'], medium: ['#C68A5E', '#B57B52', '#A86E46'], brown: ['#A0673F', '#8E5A36', '#7A4A2A'], deep: ['#6E4429', '#5E3922', '#4A2C18'] };
+    const tone = tones[this.props.skin ?? 'medium'] || tones.medium;
+    return {
+      skin: tone[0], neck: tone[1], line: tone[2],
+      curly: (this.props.hair ?? 'curly') !== 'straight', straight: (this.props.hair ?? 'curly') === 'straight',
+      eyeRx: (this.props.eyes ?? 'round') === 'almond' ? 9 : 8, eyeRy: (this.props.eyes ?? 'round') === 'almond' ? 7 : 10, pupR: (this.props.eyes ?? 'round') === 'almond' ? 5 : 5.5,
+      box: 'width: ' + Math.round(size * 2 / 3) + 'px; height: ' + size + 'px;',
+      label: 'Boy guide, ' + pose + ', ' + outfit,
+      robe: !sunday, sash: outfit === 'tonia-sash', sunday: sunday,
+      bigCross: outfit === 'tonia' || outfit === 'tonia-sash',
+      gold: outfit === 'tonia-gold', classic: outfit === 'tonia-classic',
+      sleeve: sunday ? '#3E7CB1' : '#FBFAF5',
+      cuff: sunday ? '#2F6896' : outfit === 'tonia-gold' ? '#D4A955' : '#C0392B',
+      sw: outfit === 'tonia-classic' ? 28 : 22,
+      wave: pose === 'wave', point: pose === 'point', pray: pose === 'pray', down: pose !== 'pray'
+    };
+  }
+}
+</script>
+</body>
+</html>
