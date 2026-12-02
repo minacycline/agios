@@ -4,6 +4,8 @@ Written 2026-12-02 by Claude, before any app code. Updated the same day after Mi
 
 **Correction:** the first version of this file assumed a native SwiftUI app. Its biggest risk (no Mac to build on), the Apple Developer account and TestFlight steps no longer apply to version 1. They are removed below.
 
+**Update 2026-12-02 (later):** Mina changed the order. The journey screen and the listener now come first, and voice comes last. The hour ranges per phase below are unchanged; only the order changed. Built so far: Start screen, journey screen (draft words), listener logic tested on a pretend transcript only. The repo is public and the app is live at https://minacycline.github.io/agios/ .
+
 ## How to read these numbers
 
 - **Working time** = hours of my own work in chat sessions. These are my judgment, not measurements, so each is a range.
