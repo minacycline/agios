@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boy outfit options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1300px; height: 620px; box-sizing: border-box; background: #F4F1EC; color: #1F1A17; font-family: Nunito, system-ui, sans-serif; padding: 40px 50px">
+  <div style="font-size: 34px; font-weight: 800">Kiro: three outfit options</div>
+  <div style="margin-top: 6px; font-size: 17px; font-weight: 600; color: #5C524B">Ask Abouna which one fits how the young deacons dress at St. George.</div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 26px">
+    <div style="background: #1B2340; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; align-items: center">
+      <div style="align-self: stretch; font-size: 21px; font-weight: 800">A. Tonia, no sash</div>
+      <div style="align-self: stretch; font-size: 14px; font-weight: 600; color: #C9D2EE">Safest choice. White robe with crosses.</div>
+      <div style="margin-top: 12px"><dc-import name="Boy" pose="wave" outfit="tonia" size="330" hint-size="220px,330px"></dc-import></div>
+    </div>
+    <div style="background: #1B2340; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; align-items: center">
+      <div style="align-self: stretch; font-size: 21px; font-weight: 800">B. Tonia with sash</div>
+      <div style="align-self: stretch; font-size: 14px; font-weight: 600; color: #C9D2EE">Only if kids at St. George wear it this way.</div>
+      <div style="margin-top: 12px"><dc-import name="Boy" pose="wave" outfit="tonia-sash" size="330" hint-size="220px,330px"></dc-import></div>
+    </div>
+    <div style="background: #1B2340; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; align-items: center">
+      <div style="align-self: stretch; font-size: 21px; font-weight: 800">C. Sunday clothes</div>
+      <div style="align-self: stretch; font-size: 14px; font-weight: 600; color: #C9D2EE">Avoids the rank question completely.</div>
+      <div style="margin-top: 12px"><dc-import name="Boy" pose="wave" outfit="sunday" size="330" hint-size="220px,330px"></dc-import></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1300,"height":620}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
