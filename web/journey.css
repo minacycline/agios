@@ -43,7 +43,8 @@
 .j-test button:disabled { opacity: .35; }
 .j-test .mid { display: grid; gap: 4px; }
 .j-test .mid button { width: 100%; min-height: 44px; font-size: 16px; }
-.j-note { font-size: 12.5px; font-weight: 700; color: #A9B4DA; text-align: center; line-height: 1.25; min-height: 2.5em; }
+.j-test .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.j-note { font-size: 12.5px; font-weight: 700; color: #A9B4DA; text-align: center; line-height: 1.25; height: 3.75em; overflow: hidden; }
 
 @media (orientation: landscape) {
   .journey { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 22px; }
@@ -58,7 +59,7 @@
   .journey { gap: 6px; } .j-dots { display: none; } .j-name { font-size: 22px; }
   .bubble { padding: 8px 14px; } .bubble p { font-size: 20px; } .card { padding: 6px 12px; font-size: 18px; }
   .say .big { font-size: 22px; } .say .sound { font-size: 15px; display: inline; margin-left: 8px; }
-  .j-test button { min-height: 44px; } .j-test .mid button { min-height: 36px; } .j-note { min-height: 0; }
+  .j-test button { min-height: 44px; } .j-test .mid button { min-height: 36px; } .j-note { height: 2.5em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .j-guide.walk { animation: fadein .6s both; } .bubble.pop { animation: fadein .4s both; }
