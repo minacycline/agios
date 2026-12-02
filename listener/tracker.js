@@ -8,7 +8,9 @@
    - Only moves when confidence is at or above the threshold (start 0.85).
    - Skipping more than one section needs higher confidence.
    - During the sermon it holds steady for a minimum time.
-   - If unsure, it stays where it is. Every decision is logged. */
+   - If unsure, it stays where it is. Every decision is logged.
+   - Optional "locate" mode: until the first match it may land on any section,
+     except sections whose words are also said in other places. */
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -56,7 +58,9 @@
       maxAhead: 3,            // never look further ahead than this
       windowWords: 60,        // how many recent words are kept
       holdSections: { sermon: 300 }, // seconds to hold steady before leaving
-      startIndex: -1          // -1 = liturgy not started yet
+      startIndex: -1,         // -1 = liturgy not started yet
+      locate: false,          // true: before the first match, look at EVERY section (joining mid-liturgy)
+      notForLocating: []      // sections whose words are also said elsewhere; never used to find our place
     }, opts.config || {});
 
     let index = cfg.startIndex, heard = [], enteredAt = 0, seq = 0;
@@ -70,8 +74,11 @@
       const holding = !!hold && (t - enteredAt) < hold;
 
       let best = null;
-      for (let step = 1; step <= cfg.maxAhead && index + step < order.length; step++) {
+      const locating = cfg.locate && index < 0;
+      const ahead = locating ? order.length : cfg.maxAhead;
+      for (let step = 1; step <= ahead && index + step < order.length; step++) {
         const id = order[index + step];
+        if (locating && cfg.notForLocating.indexOf(id) >= 0) continue;
         let top = 0, second = 0, topCue = '';
         for (const c of cues[id]) {
           const s = cueScore(c, heard);
