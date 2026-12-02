@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Idea B: Journey path</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 480px; height: 800px; box-sizing: border-box; background: #1B2340; color: #FFFFFF; font-family: Nunito, system-ui, sans-serif; display: flex; flex-direction: column; padding: 22px 22px 20px">
+  <div style="font-size: 15px; font-weight: 800; color: #FFD166">Our liturgy journey</div>
+  <svg viewBox="0 0 436 300" width="436" height="300" style="margin-top: 8px" role="img" aria-label="A winding path of liturgy stops, with a child on the Gospel stop">
+    <path d="M30 40H380q40 0 40 40t-40 40H60q-40 0-40 40t40 40H380q40 0 40 40t-40 40H40" fill="none" stroke="#3C4876" stroke-width="16" stroke-linecap="round"></path>
+    <path d="M30 40H380q40 0 40 40t-40 40H230" fill="none" stroke="#FFD166" stroke-width="16" stroke-linecap="round"></path>
+    <circle cx="40" cy="40" r="12" fill="#FFD166"></circle>
+    <circle cx="200" cy="40" r="12" fill="#FFD166"></circle>
+    <circle cx="360" cy="40" r="12" fill="#FFD166"></circle>
+    <circle cx="230" cy="120" r="16" fill="#FFFFFF" stroke="#FFD166" stroke-width="5"></circle>
+    <circle cx="80" cy="120" r="12" fill="#5A6797"></circle>
+    <circle cx="120" cy="200" r="12" fill="#5A6797"></circle>
+    <circle cx="300" cy="200" r="12" fill="#5A6797"></circle>
+    <circle cx="300" cy="280" r="12" fill="#5A6797"></circle>
+    <circle cx="80" cy="280" r="12" fill="#5A6797"></circle>
+    <circle cx="230" cy="84" r="13" fill="#E0A97E"></circle><circle cx="225" cy="83" r="2" fill="#1B2340"></circle><circle cx="235" cy="83" r="2" fill="#1B2340"></circle>
+    <path d="M216 108c0-10 6-14 14-14s14 4 14 14z" fill="#EF476F"></path>
+    <text x="40" y="18" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Lamb</text>
+    <text x="200" y="18" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Readings</text>
+    <text x="360" y="18" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Psalm</text>
+    <text x="230" y="152" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Nunito" text-anchor="middle">Gospel</text>
+    <text x="80" y="150" fill="#8F9BC4" font-size="12" font-family="Nunito" text-anchor="middle">Sermon</text>
+    <text x="120" y="230" fill="#8F9BC4" font-size="12" font-family="Nunito" text-anchor="middle">Creed</text>
+    <text x="300" y="230" fill="#8F9BC4" font-size="12" font-family="Nunito" text-anchor="middle">Peace</text>
+    <text x="300" y="310" fill="#8F9BC4" font-size="12" font-family="Nunito" text-anchor="middle">Fraction</text>
+    <text x="80" y="310" fill="#8F9BC4" font-size="12" font-family="Nunito" text-anchor="middle">Communion</text>
+  </svg>
+  <div style="margin-top: 22px; background: #263056; border-radius: 22px; padding: 18px 20px">
+    <div style="font-size: 28px; line-height: 1.1; font-weight: 800">Jesus is speaking!</div>
+    <div style="margin-top: 8px; font-size: 18px; line-height: 1.45; font-weight: 600; color: #DCE3F5">We stand up to listen to the words of Jesus.</div>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <div style="background: #FFD166; color: #1B2340; border-radius: 18px; padding: 14px 18px">
+    <div style="font-size: 12px; font-weight: 800">YOUR TURN</div>
+    <div style="margin-top: 2px; font-size: 20px; font-weight: 800">Stand up tall</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
