@@ -3,7 +3,7 @@
    manual backup. */
 (function () {
   const G = window.AgiosGuides, $ = id => document.getElementById(id);
-  let sections = [], idx = 0, tracker = null, demoTimer = null, waiting = false, starting = false, pendingAuto = false;
+  let sections = [], idx = 0, tracker = null, demoTimer = null, waiting = false, starting = false, pendingAuto = false, quietCount = 0;
   const TEST_NO_MIC = /[?&]nomic=1/.test(location.search);   // for screenshots and tests
 
   async function load() {
@@ -56,6 +56,23 @@
     idx = i; waiting = false; render(true); if (why) note(why);
   }
   function note(t) { $('jNote').textContent = t; }
+
+  // Test report: everything it heard and decided, so Mina can send it after a test. Kept only until the page closes.
+  const report = [];
+  const clock = () => new Date().toTimeString().slice(0, 8);
+  function logLine(t) { report.push(clock() + '  ' + t); if (report.length > 3000) report.shift(); }
+  function reportText() {
+    const build = (document.querySelector('meta[name=build]') || {}).content;
+    return ['AGIOS TEST REPORT', 'Version: ' + build, 'Date: ' + new Date().toString(), 'Device: ' + navigator.userAgent,
+      'Screen: ' + innerWidth + ' x ' + innerHeight, 'Lines: ' + report.length, ''].concat(report).join('\n');
+  }
+  function openReport() { $('rText').value = reportText(); $('report').hidden = false; }
+  async function copyReport() {
+    const t = $('rText').value;
+    try { await navigator.clipboard.writeText(t); $('rCopy').textContent = 'Copied'; }
+    catch (e) { $('rText').focus(); $('rText').select(); try { document.execCommand('copy'); $('rCopy').textContent = 'Copied'; } catch (e2) { $('rCopy').textContent = 'Select all and copy'; } }
+    setTimeout(() => { $('rCopy').textContent = 'Copy report'; }, 2500);
+  }
   const baseNote = 'Test version. Words are drafts, not yet approved by Abouna.';
 
   // Pretend liturgy: plays a made-up transcript through the real listener logic.
@@ -85,17 +102,20 @@
       tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues, config: { locate: true, farSkip: true, notForLocating: cues.not_for_locating || [] } });
       waiting = true; render(false); $('jListen').textContent = 'Stop listening';
       await L.start({
-        status: note,
-        quiet: () => note('Listening... (quiet right now)'),
+        status: t => { note(t); if (!/%$/.test(t)) logLine('STATUS  ' + t); },
+        quiet: () => { note('Listening... (quiet right now)'); quietCount++; },
         text: (text, t, ms) => {
+          if (quietCount) { logLine('(quiet for ' + quietCount + ' pieces)'); quietCount = 0; }
           const r = tracker.feed(text, t);
+          logLine('HEARD   "' + text + '"  [' + (ms / 1000).toFixed(1) + ' s]');
+          logLine(r.moved ? '  MOVED to ' + r.section + ' (sure ' + r.confidence + ')' : '  stayed at ' + (r.section || 'waiting') + ': ' + r.reason);
           note('Heard: "' + text + '"' + (r.moved ? '' : '  (staying)') + '  [' + (ms / 1000).toFixed(1) + ' s]');
           if (r.moved) setStop(r.index);
         }
       });
     } catch (e) {
       L.stop(); waiting = false; render(false); $('jListen').textContent = 'Start listening';
-      note('Could not listen: ' + (e.message || e) + '. Use Back and Next.');
+      note('Could not listen: ' + (e.message || e) + '. Use Back and Next.'); logLine('PROBLEM could not listen: ' + (e.message || e));
     }
     starting = false;
   }
@@ -106,7 +126,7 @@
     if (waiting) { waiting = false; render(false); }
     note(baseNote);
   }
-  function manual(i) { const was = waiting; setStop(was ? 0 : i); if (tracker && window.AgiosListen.on) tracker.jump(idx); }
+  function manual(i) { const was = waiting; setStop(was ? 0 : i); logLine('BY HAND to ' + sections[idx].id); if (tracker && window.AgiosListen.on) tracker.jump(idx); }
 
   function refresh(autoListen) {
     if (!sections.length) { pendingAuto = !!autoListen; return; }
@@ -117,7 +137,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     $('jBack').addEventListener('click', () => manual(idx - 1));
     $('jNext').addEventListener('click', () => { if (idx === sections.length - 1) location.hash = 'end'; else manual(idx + 1); });
-    $('jDemo').addEventListener('click', demo);
+    $('jDemo').addEventListener('click', demo); $('jDemo').hidden = !/[?&]test=1/.test(location.search);
+    $('jReport').addEventListener('click', openReport); $('rCopy').addEventListener('click', copyReport); $('rClose').addEventListener('click', () => { $('report').hidden = true; });
     $('jListen').addEventListener('click', () => { if (window.AgiosListen.on || starting) stopListening(); else { window.AgiosListen.prime(); startListening(); } });
     note(baseNote); load();
   });
