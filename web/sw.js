@@ -1,6 +1,6 @@
 /* Offline: keep every app file on the device after the first open.
    Online: always take the newest files, so updates show up right away. */
-const CACHE = 'agios-web-0.9';
+const CACHE = 'agios-web-0.10';
 const FILES = ['./', 'index.html', 'characters.js', 'manifest.webmanifest', 'fonts/nunito.css', 'journey.css', 'journey.js', 'guide.js', 'screens.css', 'listen.js', 'listen-worker.js', '../listener/tracker.js', '../listener/cues.json', '../listener/demo_transcript.json', '../content/sections.json'];
 
 self.addEventListener('install', e => {
