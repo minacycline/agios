@@ -42,7 +42,7 @@
     cb = callbacks || {};
     say('Asking for the microphone...');
     stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    prime(); if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) {} }
     const src = ctx.createMediaStreamSource(stream), mute = ctx.createGain(); mute.gain.value = 0;
     node = ctx.createScriptProcessor(4096, 1, 1); src.connect(node); node.connect(mute); mute.connect(ctx.destination);
     say('Getting the hearing model (one time)...');
@@ -58,8 +58,12 @@
       send(resample(all, rate), (performance.now() - t0) / 1000);
     };
     try { wake = await navigator.wakeLock.request('screen'); } catch (e) { /* screen may sleep on this device */ }
-    say('Listening...');
+    say(ctx.state === 'suspended' ? 'Tap the screen once so I can listen.' : 'Listening...');
   }
+
+  // Call inside a tap, so phones let the sound engine start.
+  function prime() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume().catch(() => {}); }
+  document.addEventListener('pointerdown', () => { if (on && ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); });
 
   function stop() {
     on = false;
@@ -86,5 +90,5 @@
     cb.text = userText; return out;
   }
 
-  window.AgiosListen = { start, stop, testUrl, get on() { return on; } };
+  window.AgiosListen = { start, stop, prime, testUrl, get on() { return on; } };
 })();
