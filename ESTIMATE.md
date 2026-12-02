@@ -49,7 +49,7 @@ Written 2026-12-02 by Claude, before any app code. Updated the same day after Mi
 | 3 | Look at character rounds and say yes or what to change (about 3 rounds). | as each round arrives |
 | 4 | How many church iPads and iPhones, and 30 minutes to test at church. | Dec 20 |
 | 5 | Give the approval sheet to Abouna; bring back his answers, plus the sash question and icon use. | Jan 2027 (his pace) |
-| 6 | 2 or 3 full St. Basil liturgy recordings from St. George, and the listener laptop. | early Jan 2027 |
+| 6 | 2 or 3 full St. Basil liturgy recordings from church, and the listener laptop. | early Jan 2027 |
 | 7 | A Sunday test on church Wi-Fi. | when phase 7 is ready |
 | 8 | Listen to kid voice trials and pick one. Confirm each name's pronunciation. | after Abouna approves lines |
 | 10 | Set up one Sunday school test with 3 to 5 kids and parents. | when phase 10 is ready |
@@ -75,7 +75,7 @@ Note (2026-12-02): Mina said build the app itself first. Nothing in version 1 ne
 
 1. **Device link for the web app.** BUILD.md's first choice (laptop serves the devices over local Wi-Fi, found with Bonjour) is hard for a web app: a secure web page is not allowed to connect to a plain local address, and web pages cannot use Bonjour. I suggest: the Cloudflare server is the first choice for version 1, and a local-only option is tested in phase 7. Servant control needs this link already in phase 4.
 2. **Hosting a private repo as a link.** GitHub Pages (what your translator app uses) only works for public repos on a free GitHub account. Options: keep the repo private and host the link on Cloudflare Pages (free, from a private repo), or make the repo public. I recommend Cloudflare Pages.
-3. **Speech-matching phrases and copyright.** Build the listener's phrase list from what Whisper hears in your own St. George recordings instead of the Diocese's text.
+3. **Speech-matching phrases and copyright.** Build the listener's phrase list from what Whisper hears in your own church recordings instead of the Diocese's text.
 4. **One source of truth for approval.** Make approval_sheet.csv from sections.json for Abouna and copy his answers back with a script, so the two never drift.
 5. **Animation tool.** Draw Kiro and Demi as web vector art (SVG) built from layers, so skin tone, outfit, hair, glasses and wheelchair swap live from one drawing. No Lottie or Rive needed. The same art can be reused if a native app comes later.
 6. **The fractions app has only one fraction so far** (the Standard Basilian Fraction, marked as a sample). The Fraction stop can use one general kid line that fits any fraction.
