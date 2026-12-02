@@ -43,7 +43,7 @@
 .j-test button:disabled { opacity: .35; }
 .j-test .mid { display: grid; gap: 4px; }
 .j-test .mid button { width: 100%; min-height: 44px; font-size: 16px; }
-.j-test .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.j-test .pair { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .j-note { font-size: 12.5px; font-weight: 700; color: #A9B4DA; text-align: center; line-height: 1.25; height: 3.75em; overflow: hidden; }
 
 @media (orientation: landscape) {
