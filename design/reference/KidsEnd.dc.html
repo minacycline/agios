@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Idea D: End of liturgy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 480px; height: 800px; box-sizing: border-box; background: #1B2340; color: #FFFFFF; font-family: Nunito, system-ui, sans-serif; display: flex; flex-direction: column; padding: 30px 24px 22px">
+  <svg viewBox="0 0 120 120" width="110" height="110" style="align-self: center" role="img" aria-label="A gold cross with rays">
+    <circle cx="60" cy="60" r="56" fill="#263056"></circle>
+    <path d="M60 28v64M40 50h40" stroke="#FFD166" stroke-width="12" stroke-linecap="round"></path>
+  </svg>
+  <div style="margin-top: 16px; text-align: center; font-size: 32px; line-height: 1.1; font-weight: 800">Glory be to God!</div>
+  <div style="margin-top: 8px; text-align: center; font-size: 18px; font-weight: 600; color: #DCE3F5">You took part in the whole liturgy today.</div>
+  <div style="margin-top: 24px; font-size: 13px; font-weight: 800; color: #FFD166">TODAY YOU...</div>
+  <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px">
+    <sc-for list="{{done}}" as="d" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 12px; background: #263056; border-radius: 14px; padding: 12px 14px; font-size: 17px; font-weight: 700">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{d}}
+      </div>
+    </sc-for>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <div style="background: #FFD166; color: #1B2340; border-radius: 18px; padding: 16px 18px">
+    <div style="font-size: 12px; font-weight: 800">ON THE WAY HOME, ASK EACH OTHER</div>
+    <div style="margin-top: 4px; font-size: 19px; font-weight: 800">What was one thing Abouna taught us today?</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { done: ['Stood for the Gospel', 'Said the Creed with everyone', 'Made peace with others'] };
+  }
+}
+</script>
+</body>
+</html>
