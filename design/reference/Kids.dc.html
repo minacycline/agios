@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kids version, ages 7 to 12</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 2000px; height: 980px; box-sizing: border-box; background: #F4F1EC; color: #1F1A17; font-family: Nunito, system-ui, sans-serif; padding: 44px 60px">
+  <div style="font-size: 38px; font-weight: 800">Kids version (ages 7 to 12)</div>
+  <div style="margin-top: 6px; font-size: 18px; font-weight: 600; color: #5C524B">Cartoon picture, kid words, and every screen sends them back to the liturgy. Drawings are rough placeholders.</div>
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px; margin-top: 30px">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="5">
+      <div style="background: #1B2340; color: #FFFFFF; border-radius: 30px; border: 8px solid #2C3558; padding: 20px 18px; height: 700px; box-sizing: border-box; display: flex; flex-direction: column">
+        <div style="align-self: flex-start; font-size: 13px; font-weight: 800; color: #1B2340; background: #FFD166; border-radius: 999px; padding: 4px 12px">{{c.tag}}</div>
+        <div style="margin-top: 12px; background: #263056; border-radius: 20px; height: 190px; display: flex; align-items: center; justify-content: center">
+          <sc-if value="{{c.p1}}" hint-placeholder-val="{{false}}">
+            <svg viewBox="0 0 280 190" width="100%" height="190" role="img" aria-label="St. Paul writing a letter">
+              <circle cx="95" cy="70" r="26" fill="#E0A97E"></circle>
+              <path d="M73 78c4 26 40 26 44 0v12c-6 20-38 20-44 0z" fill="#E8E1D6"></path>
+              <circle cx="86" cy="66" r="3" fill="#1B2340"></circle><circle cx="104" cy="66" r="3" fill="#1B2340"></circle>
+              <path d="M60 175c0-50 14-70 35-70s35 20 35 70z" fill="#3E7CB1"></path>
+              <rect x="150" y="70" width="90" height="100" rx="8" fill="#FFF8EC"></rect>
+              <path d="M163 92h64M163 108h56M163 124h64M163 140h40" stroke="#C9BCAB" stroke-width="5" stroke-linecap="round"></path>
+              <path d="M128 140l40-36" stroke="#FFD166" stroke-width="7" stroke-linecap="round"></path>
+            </svg>
+          </sc-if>
+          <sc-if value="{{c.p2}}" hint-placeholder-val="{{false}}">
+            <svg viewBox="0 0 280 190" width="100%" height="190" role="img" aria-label="Children standing next to the Gospel book and candles">
+              <rect x="112" y="54" width="56" height="70" rx="6" fill="#C0392B"></rect>
+              <path d="M140 66v46M126 86h28" stroke="#FFD166" stroke-width="6"></path>
+              <rect x="88" y="74" width="10" height="50" rx="3" fill="#FFF8EC"></rect><path d="M93 54c7 9 5 16 0 18c-5-2-7-9 0-18z" fill="#FFB347"></path>
+              <rect x="182" y="74" width="10" height="50" rx="3" fill="#FFF8EC"></rect><path d="M187 54c7 9 5 16 0 18c-5-2-7-9 0-18z" fill="#FFB347"></path>
+              <circle cx="50" cy="118" r="18" fill="#E0A97E"></circle><circle cx="44" cy="116" r="2.5" fill="#1B2340"></circle><circle cx="56" cy="116" r="2.5" fill="#1B2340"></circle><path d="M44 124q6 5 12 0" stroke="#1B2340" stroke-width="2" fill="none"></path>
+              <path d="M30 190c0-36 9-52 20-52s20 16 20 52z" fill="#06A77D"></path>
+              <circle cx="230" cy="118" r="18" fill="#A8734F"></circle><circle cx="224" cy="116" r="2.5" fill="#1B2340"></circle><circle cx="236" cy="116" r="2.5" fill="#1B2340"></circle><path d="M224 124q6 5 12 0" stroke="#1B2340" stroke-width="2" fill="none"></path>
+              <path d="M210 190c0-36 9-52 20-52s20 16 20 52z" fill="#F18F01"></path>
+            </svg>
+          </sc-if>
+          <sc-if value="{{c.p3}}" hint-placeholder-val="{{false}}">
+            <svg viewBox="0 0 280 190" width="100%" height="190" role="img" aria-label="Abouna smiling and teaching">
+              <circle cx="140" cy="62" r="26" fill="#E0A97E"></circle>
+              <path d="M118 68c4 26 40 26 44 0v12c-6 20-38 20-44 0z" fill="#3A2F2A"></path>
+              <path d="M114 52c0-24 52-24 52 0z" fill="#0E0B0A"></path>
+              <circle cx="131" cy="62" r="3" fill="#1B2340"></circle><circle cx="149" cy="62" r="3" fill="#1B2340"></circle>
+              <path d="M100 185c0-56 16-80 40-80s40 24 40 80z" fill="#0E0B0A" stroke="#4A5578" stroke-width="2"></path>
+              <path d="M140 120v22M131 129h18" stroke="#FFD166" stroke-width="4"></path>
+              <path d="M200 50q14-10 24 4M206 32q20-12 32 6" stroke="#FFD166" stroke-width="4" fill="none" stroke-linecap="round"></path>
+            </svg>
+          </sc-if>
+          <sc-if value="{{c.p4}}" hint-placeholder-val="{{false}}">
+            <svg viewBox="0 0 280 190" width="100%" height="190" role="img" aria-label="A family speaking together">
+              <rect x="86" y="14" width="108" height="42" rx="16" fill="#FFF8EC"></rect>
+              <path d="M132 54l8 10l8-10z" fill="#FFF8EC"></path>
+              <path d="M140 22v26M127 33h26" stroke="#C0392B" stroke-width="5"></path>
+              <circle cx="80" cy="100" r="20" fill="#E0A97E"></circle><circle cx="73" cy="98" r="2.5" fill="#1B2340"></circle><circle cx="87" cy="98" r="2.5" fill="#1B2340"></circle><ellipse cx="80" cy="108" rx="5" ry="4" fill="#1B2340"></ellipse>
+              <path d="M54 190c0-44 12-64 26-64s26 20 26 64z" fill="#3E7CB1"></path>
+              <circle cx="140" cy="112" r="16" fill="#A8734F"></circle><circle cx="134" cy="110" r="2.5" fill="#1B2340"></circle><circle cx="146" cy="110" r="2.5" fill="#1B2340"></circle><ellipse cx="140" cy="118" rx="4" ry="3.5" fill="#1B2340"></ellipse>
+              <path d="M120 190c0-36 9-50 20-50s20 14 20 50z" fill="#F18F01"></path>
+              <circle cx="200" cy="100" r="20" fill="#D9A47E"></circle><circle cx="193" cy="98" r="2.5" fill="#1B2340"></circle><circle cx="207" cy="98" r="2.5" fill="#1B2340"></circle><ellipse cx="200" cy="108" rx="5" ry="4" fill="#1B2340"></ellipse>
+              <path d="M174 190c0-44 12-64 26-64s26 20 26 64z" fill="#C0392B"></path>
+            </svg>
+          </sc-if>
+          <sc-if value="{{c.p5}}" hint-placeholder-val="{{false}}">
+            <svg viewBox="0 0 280 190" width="100%" height="190" role="img" aria-label="Two children making peace, with a heart above them">
+              <path d="M140 30c-10-16-32-6-22 10l22 20l22-20c10-16-12-26-22-10z" fill="#EF476F"></path>
+              <circle cx="92" cy="92" r="20" fill="#E0A97E"></circle><circle cx="86" cy="90" r="2.5" fill="#1B2340"></circle><circle cx="99" cy="90" r="2.5" fill="#1B2340"></circle><path d="M85 99q7 6 14 0" stroke="#1B2340" stroke-width="2" fill="none"></path>
+              <path d="M64 190c0-50 13-72 28-72s28 22 28 72z" fill="#06A77D"></path>
+              <circle cx="188" cy="92" r="20" fill="#A8734F"></circle><circle cx="181" cy="90" r="2.5" fill="#1B2340"></circle><circle cx="194" cy="90" r="2.5" fill="#1B2340"></circle><path d="M181 99q7 6 14 0" stroke="#1B2340" stroke-width="2" fill="none"></path>
+              <path d="M160 190c0-50 13-72 28-72s28 22 28 72z" fill="#3E7CB1"></path>
+              <path d="M116 146h48" stroke="#E0A97E" stroke-width="12" stroke-linecap="round"></path>
+            </svg>
+          </sc-if>
+        </div>
+        <div style="margin-top: 16px; font-size: 26px; line-height: 1.15; font-weight: 800">{{c.title}}</div>
+        <div style="margin-top: 8px; font-size: 17px; line-height: 1.45; font-weight: 600; color: #DCE3F5">{{c.text}}</div>
+        <div style="flex-grow: 1"></div>
+        <div style="background: #263056; border-radius: 16px; padding: 12px 14px">
+          <div style="font-size: 12px; font-weight: 800; color: #FFD166">LOOK UP!</div>
+          <div style="margin-top: 2px; font-size: 16px; font-weight: 700">{{c.look}}</div>
+        </div>
+        <div style="margin-top: 10px; background: #FFD166; color: #1B2340; border-radius: 16px; padding: 12px 14px">
+          <div style="font-size: 12px; font-weight: 800">YOUR TURN</div>
+          <div style="margin-top: 2px; font-size: 18px; font-weight: 800">{{c.turn}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="margin-top: 20px; font-size: 14px; font-weight: 600; color: #7A6F66">Sample wording, awaiting Abouna's approval.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2000,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = (i, tag, title, text, look, turn) => ({ tag, title, text, look, turn, p1: i === 1, p2: i === 2, p3: i === 3, p4: i === 4, p5: i === 5 });
+    return {
+      cards: [
+        c(1, 'EPISTLE', 'A letter from St. Paul', 'St. Paul wrote letters to the first Christians. We still read them today!', 'Find the reader at the front.', 'Sit and listen'),
+        c(2, 'HOLY GOSPEL', 'Jesus is speaking!', 'We stand up to listen to the words of Jesus.', 'Can you see the candles?', 'Stand up tall'),
+        c(3, 'SERMON', 'Abouna is teaching us', 'Try to remember one thing he says today.', 'Watch Abouna.', 'Listen carefully'),
+        c(4, 'THE CREED', 'What we believe', 'Everyone says together what we believe about God.', 'Hear everyone saying it at once?', 'Say it with everyone'),
+        c(5, 'RECONCILIATION', 'Making peace', 'We ask God to help us forgive and be friends.', 'Watch people greet each other.', 'Forgive someone in your heart')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
