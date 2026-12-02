@@ -39,7 +39,7 @@ The order of the app's stops matched the sources. Two kid lines were corrected a
 
 ## Flagged for Abouna (not decided by Claude)
 
-1. Epiclesis posture. S2 says everyone kneels and worships at the consecration. The app now says "Kneel and pray quietly." Should children kneel or bow on Sundays?
+1. DECIDED: Epiclesis posture is kneel. Mina confirmed on 2026-12-02; S2 says everyone kneels and worships at the consecration. The app says "Kneel and pray quietly."
 2. Fraction. S2 says the people kneel to worship just before the Fraction, then all say the Lord's Prayer. The app says "Stand and pray out loud" for the Our Father. Is that right?
 3. S2 says that at "Bow your heads" people bow the head only, and full kneeling is kept for worship. The app says "Bow your head" at stop 18.
 4. The Trisagion and the sermon are placed from general knowledge only.
