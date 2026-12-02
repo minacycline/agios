@@ -1,5 +1,5 @@
 {
- "note": "Starter cue phrases for the listener: short, widely used words (Scripture, the Creed, the Lord's Prayer, common responses). They are NOT copied from the Diocese's text. They will be replaced by the phrases Whisper actually hears in real church recordings. Untested on real audio.",
+ "note": "Starter cue phrases for the listener: short, widely used words (Scripture, the Creed, the Lord's Prayer, common responses). They are NOT copied from the Diocese's text. They will be replaced by the phrases Whisper actually hears in real church recordings. Written from Claude's general knowledge of the liturgy; wording in a real church may differ. Untested on real church audio.",
  "cues": {
   "offering": [
    "alleluia this is the day the lord has made",
@@ -11,15 +11,18 @@
   "pauline": [
    "the epistle of our teacher paul",
    "paul a servant of jesus christ",
-   "the grace of god the father be with you"
+   "the grace of god the father be with you",
+   "a chapter from the epistle of our teacher paul"
   ],
   "catholic": [
    "the catholic epistle",
-   "do not love the world nor the things in the world"
+   "do not love the world nor the things in the world",
+   "a chapter from the catholic epistle of our teacher"
   ],
   "acts": [
    "the acts of our fathers the apostles",
-   "the word of the lord shall grow"
+   "the word of the lord shall grow",
+   "a chapter from the acts of our fathers the apostles"
   ],
   "synaxarion": [
    "the synaxarion"
@@ -30,53 +33,69 @@
   "gospel": [
    "stand in the fear of god",
    "let us hear the holy gospel",
-   "glory to you o lord"
+   "glory to you o lord",
+   "a chapter from the holy gospel according to",
+   "blessed is he who comes in the name of the lord"
   ],
   "sermon": [
    "in the name of the father and the son and the holy spirit one god amen"
   ],
   "litanies": [
-   "pray for the peace of the one holy catholic and apostolic church"
+   "pray for the peace of the one holy catholic and apostolic church",
+   "pray for our high priest pope",
+   "pray for this holy church and for our congregations"
   ],
   "creed": [
    "we believe in one god god the father",
    "in the wisdom of god let us attend"
   ],
   "reconciliation": [
-   "greet one another with a holy kiss"
+   "greet one another with a holy kiss",
+   "pray for perfect peace and love and the holy apostolic kisses"
   ],
   "anaphora": [
    "lift up your hearts",
    "we have them with the lord",
    "it is meet and right",
-   "holy holy holy lord of hosts"
+   "holy holy holy lord of hosts",
+   "the cherubim worship you and the seraphim glorify you"
   ],
   "institution": [
    "take eat of it all of you",
    "this is my body",
-   "do this in remembrance of me"
+   "do this in remembrance of me",
+   "he took bread into his holy hands",
+   "this is my blood of the new covenant",
+   "your death o lord we proclaim"
   ],
   "epiclesis": [
-   "we praise you we bless you we serve you we worship you"
+   "we praise you we bless you we serve you we worship you",
+   "worship god in fear and trembling"
   ],
   "commemoration": [
    "may their holy blessings be with us"
   ],
   "fraction": [
    "our father who art in heaven",
-   "hallowed be thy name"
+   "hallowed be thy name",
+   "we worship your holy body",
+   "and your precious blood"
   ],
   "confession": [
    "i believe i believe i believe and confess to the last breath",
-   "one is the holy father"
+   "one is the holy father",
+   "the holies are for the holy",
+   "this is the life giving flesh"
   ],
   "communion": [
    "praise god in all his saints",
-   "praise him with the sound of the trumpet"
+   "praise him with the sound of the trumpet",
+   "praise him with psaltery and harp"
   ],
   "dismissal": [
    "go in peace",
-   "the love of god the father and the grace of the only begotten son"
+   "the love of god the father and the grace of the only begotten son",
+   "may god have compassion on us and bless us"
   ]
  },
  "not_for_locating": [
