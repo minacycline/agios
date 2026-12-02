@@ -7,6 +7,8 @@ Read all of this before writing any code.
 CHANGES DECIDED BY MINA (these override the text below where they differ)
 - 2026-12-02: Version 1 is a web app, not a native app. Mina sends a link (like his church translator app); it opens in Safari or Chrome and can be added to the Home Screen like an app. If Agios succeeds, a native SwiftUI app comes later. Everything else in this plan still applies to the web app.
 - 2026-12-02: One PIN opens both the servant screen and the Parents' page.
+- 2026-12-02: The repo is public (not private), so the app has a free live link like the translator: https://minacycline.github.io/agios/ . Still never commit passwords, keys or liturgy recordings.
+- 2026-12-02: New order of work: journey screen and the listener (hear the liturgy, find the part, move the journey) come first. Voice comes last; no voice for now.
 
 STEP 0. BEFORE ANY CODE: WRITE YOUR TIME ESTIMATE
 Create ESTIMATE.md and stop. Mina reviews it first. Include:
