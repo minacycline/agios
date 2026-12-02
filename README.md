@@ -26,4 +26,4 @@ Agios is an iPad and iPhone app for children ages 7 to 12 at St. George Coptic O
 | relay/ | Local Wi-Fi relay and Cloudflare Worker backup |
 | docs/ | iPad setup, privacy, servant guide |
 
-This repository is private.
+Live test link: https://minacycline.github.io/agios/
