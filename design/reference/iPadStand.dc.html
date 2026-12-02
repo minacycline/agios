@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iPad on a stand, landscape</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#D4A955}a:hover{color:#E8C47A}
+button{font-family:Inter,system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; background: #15110F; color: #F3EDE4; font-family: Inter, system-ui, sans-serif; display: flex">
+  <div style="width: 300px; flex-shrink: 0; box-sizing: border-box; background: #1C1714; border-right: 1px solid #2E2622; padding: 32px 20px; display: flex; flex-direction: column">
+    <div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; padding: 0 12px">Liturgy Unveiled</div>
+    <div style="font-size: 13px; color: #B9AFA3; padding: 4px 12px 0">Liturgy of St. Basil</div>
+    <div style="display: flex; flex-direction: column; margin-top: 22px">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="12">
+        <div style="{{s.row}}"><span style="{{s.dot}}"></span><span>{{s.name}}</span></div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; padding: 36px 56px 28px; min-width: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #221C19; border-radius: 14px; padding: 5px; width: 470px">
+        <sc-for list="{{levels}}" as="lv" hint-placeholder-count="3">
+          <button type="button" onClick="{{lv.pick}}" style="{{lv.style}}">{{lv.name}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #D4A955; border: 1px solid #5A4628; border-radius: 999px; padding: 7px 13px">
+        <svg width="9" height="9" aria-hidden="true"><circle cx="4.5" cy="4.5" r="4.5" fill="#D4A955"></circle></svg>Live
+      </div>
+    </div>
+    <div style="margin-top: 44px; font-size: 14px; font-weight: 600; letter-spacing: 1.6px; color: #B9AFA3">NOW · PRAYER OF RECONCILIATION</div>
+    <h1 style="margin: 10px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 50px; line-height: 1.08; font-weight: 600">Making peace with God and one another</h1>
+    <p style="margin: 20px 0 0; font-size: 21px; line-height: 1.55; color: #E6DED3; max-width: 720px">{{text}}</p>
+    <div style="margin-top: 26px; background: #221C19; border-radius: 16px; padding: 18px 22px; max-width: 720px">
+      <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; color: #D4A955">HOW TO TAKE PART</div>
+      <div style="margin-top: 6px; font-size: 19px; line-height: 1.5">{{part}}</div>
+    </div>
+    <div style="flex-grow: 1"></div>
+    <div style="display: flex; justify-content: space-between; font-size: 13px; color: #9C9187">
+      <span>Coming next: The Anaphora</span>
+      <span>Sample text, awaiting Abouna's approval</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lvl = (this.state && this.state.lvl) || 0;
+    const names = ['Beginner', 'Intermediate', 'Advanced'];
+    const texts = [
+      'We ask God for peace with Him and with each other.',
+      'Christ came to restore our peace with God. That peace must reach each other too, so the holy kiss follows.',
+      'The whole story of salvation in one plea for peace: the fall, Christ\u2019s coming, and restored communion with God.'
+    ];
+    const parts = [
+      'Stand. Forgive someone in your heart.',
+      'Make peace with anyone you hold something against.',
+      'Pray along. Carry this peace into the greeting.'
+    ];
+    const base = 'height: 48px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer;';
+    const steps = ['Offering of the Lamb','Liturgy of the Word','Holy Gospel','Sermon','Orthodox Creed','Prayer of Reconciliation','Anaphora','Epiclesis','Intercessions','Fraction','Holy Communion','Dismissal'];
+    const cur = 5;
+    return {
+      text: texts[lvl],
+      part: parts[lvl],
+      levels: names.map((n, i) => ({
+        name: n,
+        pick: () => this.setState({ lvl: i }),
+        style: base + (i === lvl ? 'background: #F3EDE4; color: #15110F;' : 'background: transparent; color: #B9AFA3;')
+      })),
+      steps: steps.map((n, i) => ({
+        name: n,
+        row: 'display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 15px;' + (i === cur ? 'background: #2A221E; color: #F3EDE4; font-weight: 600;' : i < cur ? 'color: #8A7F76;' : 'color: #D8CFC4;'),
+        dot: 'width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;' + (i === cur ? 'background: #D4A955;' : i < cur ? 'background: #5A4F47;' : 'border: 1.5px solid #6A5E55;')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
