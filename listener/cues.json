@@ -1,5 +1,5 @@
 {
- "note": "Starter cue phrases for the listener: short, widely used words (Scripture, the Creed, the Lord's Prayer, common responses). They are NOT copied from the Diocese's text. They will be replaced by the phrases Whisper actually hears in St. George recordings. Untested on real audio.",
+ "note": "Starter cue phrases for the listener: short, widely used words (Scripture, the Creed, the Lord's Prayer, common responses). They are NOT copied from the Diocese's text. They will be replaced by the phrases Whisper actually hears in real church recordings. Untested on real audio.",
  "cues": {
   "offering": [
    "alleluia this is the day the lord has made",
