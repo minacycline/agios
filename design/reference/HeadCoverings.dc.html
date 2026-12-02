@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demi's head coverings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1500px; height: 640px; box-sizing: border-box; background: #F4F1EC; color: #1F1A17; font-family: Nunito, system-ui, sans-serif; padding: 40px 50px">
+  <div style="font-size: 34px; font-weight: 800">Demi's head covering: 4 looks, 4 colors</div>
+  <div style="margin-top: 6px; font-size: 17px; font-weight: 600; color: #5C524B">Always on during the liturgy. Kids pick the look and the color in settings.</div>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 24px">
+    <sc-for list="{{looks}}" as="t" hint-placeholder-count="4">
+      <div style="background: #1B2340; color: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; align-items: center">
+        <div style="align-self: stretch; font-size: 19px; font-weight: 800">{{t.name}}</div>
+        <div style="align-self: stretch; font-size: 14px; font-weight: 600; color: #C9D2EE">{{t.note}}</div>
+        <div style="margin-top: 10px"><dc-import name="Girl" pose="wave" outfit="{{t.outfit}}" cover-style="{{t.style}}" cover-color="{{t.color}}" size="330" hint-size="220px,330px"></dc-import></div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1500,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { looks: [
+      { style: 'scarf', color: 'white', outfit: 'dress', name: 'Scarf · white', note: 'Soft scarf over hair and shoulders' },
+      { style: 'lace', color: 'cream', outfit: 'white', name: 'Gold-trim veil · cream', note: 'Light veil with a thin gold edge' },
+      { style: 'tied', color: 'blue', outfit: 'burgundy', name: 'Tied scarf · light blue', note: 'Scarf knotted under the chin' },
+      { style: 'cross', color: 'pink', outfit: 'dress', name: 'Scarf with cross · pink', note: 'A small gold cross on top' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>
