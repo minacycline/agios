@@ -54,6 +54,7 @@
     node.onaudioprocess = e => {
       if (!on) return;
       const d = new Float32Array(e.inputBuffer.getChannelData(0)); buf.push(d); bufLen += d.length; fresh += d.length;
+      if (cb.level) { let q = 0; for (let i = 0; i < d.length; i += 8) q += d[i] * d[i]; cb.level(Math.sqrt(q / (d.length / 8))); }   // how loud right now, for the listening picture
       while (bufLen - buf[0].length >= winN) { bufLen -= buf[0].length; buf.shift(); }   // keep only the last few seconds
       if (fresh < stepN || busy) return;            // if still working on the last piece, send as soon as it is free
       fresh = 0;
@@ -93,5 +94,8 @@
     cb.text = userText; return out;
   }
 
-  window.AgiosListen = { start, stop, prime, testUrl, get on() { return on; } };
+  // Get the hearing model ready early, so listening can begin the moment the journey opens.
+  function preload() { return ensureWorker().catch(() => {}); }
+
+  window.AgiosListen = { start, stop, prime, preload, testUrl, get on() { return on; } };
 })();
