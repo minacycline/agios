@@ -2,7 +2,7 @@
 
 **Walk the Divine Liturgy with Kiro and Demi.**
 
-Agios is an iPad and iPhone app for children ages 7 to 12 at St. George Coptic Orthodox Church, Norristown, PA. It follows the Divine Liturgy of St. Basil live in church. Two cartoon guides, Kiro and Demi, walk a path through the liturgy, explain each part in one short sentence, and tell the child what to do.
+Agios is an iPad and iPhone app for children ages 7 to 12 in the Coptic Orthodox Church. It follows the Divine Liturgy of St. Basil live in church. Two cartoon guides, Kiro and Demi, walk a path through the liturgy, explain each part in one short sentence, and tell the child what to do.
 
 - Start button: "Hineni! Here I am"
 - Every line a child sees or hears is approved by Abouna first.
