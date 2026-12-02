@@ -17,8 +17,22 @@
   else root.AgiosTracker = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
 
+  // Old and new spellings count as the same word.
+  const SAME = { thy: 'your', thine: 'your', thee: 'you', thou: 'you', ye: 'you', art: 'are', hast: 'have', unto: 'to', oh: 'o', saviour: 'savior', hallelujah: 'alleluia', alleluja: 'alleluia', halleluja: 'alleluia' };
   function tokens(text) {
-    return String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean);
+    return String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean).map(w => SAME[w] || w);
+  }
+  // Whisper sometimes gets one letter wrong ("holly" for "holy"). Long words may differ by one letter.
+  function near(a, b) {
+    if (a === b) return true;
+    if (a.length < 4 || b.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, diff = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++diff > 1) return false;
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+    }
+    return diff + (a.length - i) + (b.length - j) <= 1;
   }
 
   // Longest common subsequence length (order kept, small gaps allowed)
@@ -26,7 +40,7 @@
     const m = a.length, n = b.length;
     let prev = new Array(n + 1).fill(0), cur = new Array(n + 1).fill(0);
     for (let i = 1; i <= m; i++) {
-      for (let j = 1; j <= n; j++) cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+      for (let j = 1; j <= n; j++) cur[j] = near(a[i - 1], b[j - 1]) ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
       [prev, cur] = [cur, prev];
     }
     return prev[n];
