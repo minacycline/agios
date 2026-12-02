@@ -60,6 +60,7 @@
       holdSections: { sermon: 300 }, // seconds to hold steady before leaving
       startIndex: -1,         // -1 = liturgy not started yet
       locate: false,          // true: before the first match, look at EVERY section (joining mid-liturgy)
+      farSkip: false,         // true: after that, may also jump over skipped parts to ANY later section it clearly hears
       notForLocating: []      // sections whose words are also said elsewhere; never used to find our place
     }, opts.config || {});
 
@@ -75,10 +76,10 @@
 
       let best = null;
       const locating = cfg.locate && index < 0;
-      const ahead = locating ? order.length : cfg.maxAhead;
+      const ahead = (locating || cfg.farSkip) ? order.length : cfg.maxAhead;
       for (let step = 1; step <= ahead && index + step < order.length; step++) {
         const id = order[index + step];
-        if (locating && cfg.notForLocating.indexOf(id) >= 0) continue;
+        if ((locating || step > cfg.maxAhead) && cfg.notForLocating.indexOf(id) >= 0) continue;
         let top = 0, second = 0, topCue = '';
         for (const c of cues[id]) {
           const s = cueScore(c, heard);
