@@ -19,4 +19,17 @@ const r2 = a.feed('greet one another with a holy kiss', 10);                    
 const r3 = a.feed('lift up your hearts we have them with the lord', 60);
 const locOk = !r1.moved && r2.moved && r2.section === 'reconciliation' && r3.section === 'anaphora';
 console.log('locate mode: our father ignored:', !r1.moved, '| found', r2.section, '| then', r3.section);
-process.exit(ok && !wrong && locOk ? 0 : 1);
+// Far skip: the priest skips parts; go straight to the part that is clearly heard
+const b = T.create({ order, cues, config: { locate: true, farSkip: true, notForLocating: nl } });
+b.feed('paul a servant of jesus christ called to be an apostle', 0);
+const s1 = b.feed('our father who art in heaven hallowed be thy name', 30);              // far away and said in many places: stay
+const s2 = b.feed('stand in the fear of god let us hear the holy gospel', 60);            // skips 4 parts
+const s3 = b.feed('take eat of it all of you for this is my body', 900);                  // skips again
+const skipOk = !s1.moved && s2.section === 'gospel' && s3.section === 'institution';
+console.log('far skip: stayed on our father:', !s1.moved, '| jumped to', s2.section, '| then', s3.section);
+// The pretend liturgy must still pass with far skip on
+const c2 = T.create({ order, cues, config: { locate: true, farSkip: true, notForLocating: nl } }); const v2 = [];
+for (const l of demo) { const r = c2.feed(l.text, l.t); if (r.moved) v2.push(r.section); }
+const demoOk = JSON.stringify(v2) === JSON.stringify(order);
+console.log('pretend liturgy with far skip on, all 20 in order:', demoOk);
+process.exit(ok && !wrong && locOk && skipOk && demoOk ? 0 : 1);
