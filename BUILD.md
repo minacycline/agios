@@ -1,0 +1,198 @@
+AGIOS FULL BUILD INSTRUCTIONS
+======================================
+Owner: Mina Yacoub. GitHub: minacycline. Repo: agios.
+Church: St. George Coptic Orthodox Church, Norristown, PA.
+Read all of this before writing any code.
+
+CHANGES DECIDED BY MINA (these override the text below where they differ)
+- 2026-12-02: Version 1 is a web app, not a native app. Mina sends a link (like his church translator app); it opens in Safari or Chrome and can be added to the Home Screen like an app. If Agios succeeds, a native SwiftUI app comes later. Everything else in this plan still applies to the web app.
+- 2026-12-02: One PIN opens both the servant screen and the Parents' page.
+
+STEP 0. BEFORE ANY CODE: WRITE YOUR TIME ESTIMATE
+Create ESTIMATE.md and stop. Mina reviews it first. Include:
+1. Every phase in Section 12 with an honest estimate in two forms: your own working time (hours), and calendar time (days or weeks) counting waits on Mina, Abouna and the Diocese.
+2. The total for a first version kids can use in church, and the total for the full version.
+3. What you need from Mina for each phase, and by what date.
+4. Your biggest risks, ranked, with what you will do if each happens.
+5. Anything in this plan you think is wrong, unclear or a bad idea. Say so plainly. Do not quietly change the plan.
+Do not inflate or shrink numbers. If unsure, give a range and say why.
+
+1. WHAT WE ARE BUILDING
+Agios is an iPad and iPhone app that walks children ages 7 to 12 through the Coptic Orthodox Divine Liturgy (St. Basil) live, while it is happening.
+- A computer in church listens to the liturgy and works out which part is happening now.
+- The church iPads and iPhones move to that part on their own.
+- Two cartoon guides, Kiro and Demi, walk a path through the liturgy and explain each part in one short, simple sentence, then tell the child what to do ("Stand up", "Make the sign of the cross", "Say: Amen!").
+Tagline: "Walk the Divine Liturgy with Kiro and Demi."
+Start button: "Hineni! Here I am" (Hebrew for "Here I am", the answer of Samuel, a child who served in the temple).
+Parents' page verse: Proverbs 22:6, "Train up a child in the way he should go: and when he is old, he will not depart from it." (King James Version, public domain.)
+
+HARD RULES (never break these)
+1. No AI subscriptions while the app runs. Everything kids see and hear is made ahead of time and stored in the app. The only live part is speech recognition (Whisper), which runs free on the church computer.
+2. Nothing reaches a child that a priest (Abouna) has not approved. No live AI text, ever.
+3. Never guess. If the listener is not sure where the liturgy is, the screen stays where it is. A wrong jump is worse than a late one.
+4. No cartoons of Christ, the Theotokos (St. Mary) or any saint. Only Kiro and Demi are cartoons. Holy figures appear only as real icons we have permission to use. If unsure, show no image.
+5. Holy Communion is never a reward, checkmark, badge, score or "level complete". No points, streaks, badges or leaderboards anywhere.
+6. No personal data on kids. No logins, names, accounts, tracking, analytics or ads.
+7. Calm in church. Motion only when the liturgy moves to a new part. Nothing flashes or beeps. No sound unless the voice setting allows it.
+
+2. RESEARCH FIRST: COPTIC ORTHODOX DIOCESE OF THE SOUTHERN UNITED STATES
+The liturgy content must come from the Coptic Orthodox Diocese of the Southern United States (suscopts.org). The Diocese publishes official English, Arabic and Coptic liturgy texts in its app Coptic Reader (also at copticreader.org). Contact: copticreader@suscopts.org.
+
+What to research: produce research/LITURGY_MAP.md and content/liturgy_structure.json for the Liturgy of St. Basil, in order:
+- Every section from the Offering of the Lamb to the Dismissal, including the Liturgy of the Word (Pauline, Catholic Epistle, Acts, Synaxarion, Psalm, Gospel), the sermon, the Liturgy of the Faithful (Prayer of Reconciliation, Anaphora, Institution, Epiclesis, Commemoration, Fraction, Confession, Communion) and the end.
+- For each section: who says it (priest, deacon, people), usual languages, roughly how long it lasts, whether people stand, sit, bow or respond, and the people's key responses.
+- Seasonal changes: Great Lent, Holy Fifty Days, Kiahk, Nativity, Theophany, the Apostles' Fast, St. Mary's Fast and feasts.
+- Parts that change every Sunday (readings, Synaxarion, Fraction). My fractions app (repo frminashaheid on minacycline) already has fractions; check it.
+- Words kids hear often (for example Amen, Kyrie eleison, Agios, Allelujah) with meaning and how to say them.
+Record the source of every fact. If sources disagree, record both and flag it for Abouna. Do not pick one.
+
+Copyright (very important): the Diocese's translations are its own work. Do not copy the Diocese's liturgy text into the app or repo without written permission.
+- Use the research for the structure (order, who speaks, when to stand) and to write new, original kid explanations in your own words.
+- Draft a short, polite permission email from Mina to copticreader@suscopts.org asking to use the official English text (and speech-matching phrases) in a free, non-commercial kids' app for church use. Save it in research/permission_request.md. Do not send it. Mina sends it himself.
+- Keep any official text in one separate file (content/official_text.json) to add later once permission arrives. The app must fully work without it.
+- Public-domain Bible verses (King James Version) are fine.
+
+Abouna's approval: every kid line goes into content/approval_sheet.csv (section, Kiro line, Demi line, action, status). Status starts as DRAFT. Only APPROVED lines can ship. Build a check that fails a release build if any shipped line is not approved.
+
+3. HOW THE WHOLE SYSTEM WORKS
+Church mic or sound board -> listener computer (Whisper + phrase matcher + sequence tracker) -> sends "current section = fraction, confidence 0.93" -> relay (local Wi-Fi first, free Cloudflare Worker as backup) -> iPads and iPhones running Agios, with all content and audio already inside the app.
+
+3.1 Listener (church computer)
+- Runs on a normal Mac or Windows laptop. No internet needed for recognition.
+- Audio from a USB mic or the sound board.
+- Whisper (free, local: whisper.cpp or faster-whisper) turns speech into text. English and Arabic work; Coptic is weak in Whisper, so do not rely on it.
+- The matcher compares text with known phrases per section (people's responses and well-known lines are the strongest signals).
+- The sequence tracker only allows moves that make sense (the Gospel cannot come before the Pauline). It holds steady during long Coptic hymns and the sermon ("sermon mode").
+- It only sends a move above a confidence threshold (start at 0.85, tune with recordings).
+- It logs every decision to a local file. No audio is saved unless Mina turns on "test recording" mode.
+
+3.2 Servant control (manual backup, required)
+A servant (teacher) screen on one iPad or phone, protected by a 4-digit PIN, with Back, Next and Jump to section buttons that override the listener, an Auto/Manual toggle, and a small confidence dot. Build this BEFORE the listener so the app is usable in church early.
+
+3.3 Relay
+- First choice: the listener computer serves the devices directly over church Wi-Fi (local WebSocket, found with Bonjour). Works with no internet.
+- Backup: a free Cloudflare Worker with a Durable Object.
+- Tiny message: section, sequence number, confidence, time.
+- If the connection drops, stay on the current screen and quietly reconnect. Never show errors to kids. A small grey dot is enough; the servant sees details.
+
+3.4 The app
+- Web app (installable from a link, works offline once opened) that runs fully on both iPad and iPhone. A native SwiftUI app may come later. Every screen and feature works on both, in church and at home. Design each screen for both sizes; do not stretch the iPad layout onto the iPhone.
+- Works fully offline. All text, pictures, animations and audio ship inside the app.
+- Uses Guided Access on church iPads so kids stay in the app. Write a one-page setup guide in docs/IPAD_SETUP.md.
+- Shared iPad mode: after the liturgy, or 2 minutes on the end screen, the app resets to the start screen and forgets the last child's choices.
+
+4. DESIGN QUALITY: BUILD IT LIKE A SENIOR APPLE DESIGNER AND DEVELOPER
+Follow the Apple Human Interface Guidelines closely.
+- One idea per screen. One clear main action.
+- Short words. Kid lines are one sentence of 10 to 15 words, plus an action of 2 to 5 words. No paragraphs anywhere a child sees.
+- Big targets: minimum 60 x 60 points for kids (Apple's minimum is 44; go bigger for small hands).
+- Type: SF Pro Rounded. Body text at least 22 pt on iPad. Support Dynamic Type.
+- Color: warm and calm, strong contrast (WCAG AA at least), never rely on color alone.
+- Layout: every screen works in both vertical and landscape, on every iPad and iPhone size. Turning the device mid-liturgy never loses the child's place. In landscape, use the extra width well (for example the path on one side and the guide's speech bubble on the other). Split View off in church.
+- Show Mina as you build: whenever a screen is ready, send screenshots in four views: iPhone vertical, iPhone landscape, iPad vertical, iPad landscape. A screen is not done until Mina has seen all four.
+- Haptics: one soft tap on a section change only.
+- A "Dim" look for evening and Kiahk services.
+- Accessibility: full VoiceOver labels, Reduce Motion, Reduce Transparency, Bold Text, Larger Text, Switch Control.
+- No settings maze. Kid settings are one screen. Grown-up settings hide behind a PIN.
+- Polish: no loading spinners in front of kids, no layout jumps, no clipped text, no plain system grey screens. Every empty or error state is designed.
+Test every screen against: "Would a 7-year-old who cannot read well still know what to do here?"
+
+5. ANIMATION: KID FRIENDLY AND CHURCH CALM
+- Soft, rounded, friendly. Gentle low-bounce springs. No fast motion, flashing, shaking or spinning.
+- Motion only when the liturgy moves to a new part: Kiro and/or Demi walk to the next stop (about 1.5 to 2 seconds), the speech bubble pops in softly, then everything is still.
+- Very subtle idle life only: a blink every few seconds, slow breathing.
+- Poses: wave, point, pray (hands together), and a quiet "listen" pose for the Gospel.
+- During the Gospel, the Consecration and Communion, animation is as still as possible.
+- Reduce Motion on: characters fade from stop to stop instead of walking.
+- End screen ("Glory be to God!") may have one gentle celebration (soft light rays). No confetti explosions, no trophies.
+- Vector art so it is sharp on every screen. Lottie or Rive is fine if lighter; explain your choice in ESTIMATE.md.
+
+6. THE CHARACTERS: KIRO AND DEMI
+Recreate the designs from my design canvas faithfully as vector art.
+Kiro (boy):
+- Introduces himself once: "Hi! I'm Kyrillos, but everyone calls me Kiro!" Everywhere else he is Kiro.
+- Outfits (child picks): Tonia with a big cross (no sash), Tonia with sash, Sunday clothes. No other tonia styles.
+- Ask Abouna: the sash (badrashil) is normally for the reader rank and above. Should the sash option stay?
+Demi (girl):
+- Introduces herself once: "Hi! I'm Demiana, but you can call me Demi!" Everywhere else she is Demi.
+- Dresses (child picks): Sunday dress (teal), White dress, Dress with cardigan (burgundy).
+- She ALWAYS wears a head covering during the liturgy. Not optional. The child picks the style (Scarf, Gold-trim veil with a solid gold line and no dots, Tied scarf, Scarf with cross) and color (white, cream, light blue, pink).
+Both:
+- 4 skin tones: light, medium, brown, deep.
+- Hair: curly/wavy or straight. Eyes: round or almond (so kids of Asian background see themselves too).
+- Options: glasses, and a wheelchair (it moves along the path smoothly, same speed and joy).
+- Guide mode: Kiro alone, Demi alone, or both. When both, they take turns, one comment per stop, alternating.
+
+7. SCREENS
+1. Start: app name Agios, Kiro and Demi waving, big button "Hineni! Here I am".
+2. Pick your guide! (one screen): guide mode, outfit, skin, hair, eyes, glasses, wheelchair, Demi's head covering style and color, voice setting, live preview. Button: "Let's go!"
+3. Journey (main, live): the path with a stop for each part of the liturgy and the guide(s) at the current stop; speech bubble with one sentence; "Look up!" line (what to look at now); "Your turn" box (what to do); "Say it with me" (the people's response shown big, with sound-it-out spelling for Coptic words).
+4. Sermon: "Abouna is teaching us now. Listen closely!" plus one simple question to think about.
+5. End: "Glory be to God!", a short "Today you..." list (listened to the Gospel, said Amen, prayed for others), and one car-ride question to talk about with parents. Communion is never on this list as an achievement.
+6. Parents' page (same PIN as the servant screen): what the app does, Proverbs 22:6, privacy promise, home practice tips.
+7. Servant screen (PIN): manual control, connection status, reset all devices.
+8. Home mode (no listening): Saturday preview of tomorrow's liturgy, practice walking the path at the child's own pace, short saints' stories (text plus voice, no cartoons of saints), and a season view (Kiahk, Lent and so on).
+
+8. VOICE
+- AI kid voices, American English, made ahead of time. One for Kiro, one for Demi.
+- Not ElevenLabs: its rules ban child-like voices. Test free trials of services that offer kid voices (for example Murf, Typecast, SpeechGen). Mina picks by ear. Before paying, confirm the plan allows use in an app and that files stay usable after cancelling.
+- Generate every line once after Abouna approves the words, check each file, store them in the app (M4A, even volume), then cancel the subscription.
+- Use sound-it-out spellings so names come out right, kept in content/pronunciation.json: Kiro = "KEE-roh", Demi = "DEH-mee", Kyrillos = "Kee-REE-los", Demiana = "Deh-mee-AH-nah", Agios = "AH-gee-os", Abouna = "AH-boo-nah", Kyrie eleison = "KEE-ree-eh eh-LAY-ee-son". Mina confirms each by listening.
+- Until final voices exist, use the free built-in Apple voice as a clearly marked placeholder.
+- Voice settings: Off (in church) as the default on church iPads, On with headphones, On (at home). In church mode without headphones, the app plays nothing.
+
+9. CONTENT FORMAT
+content/sections.json has one entry per section with these fields: id, order, path_stop, who_speaks, posture, kiro_line, demi_line, look_up, your_turn, say_it_with_me, audio (Kiro and Demi file names), season_variants, approval (starts DRAFT), sources.
+Example (DRAFT only, write all real lines fresh):
+- kiro_line: "Jesus is talking to us now, so we stand and listen with our hearts."
+- demi_line: "These are Jesus' own words, so we stand up straight and listen carefully."
+- look_up: "Look at the Gospel book."
+- your_turn: "Stand up and listen."
+
+10. PRIVACY AND SAFETY
+- No accounts, names, photos, microphone use on the devices, analytics, ads or trackers.
+- The listener keeps no audio unless Mina turns on test recording, and test recordings stay on the church computer.
+- Follow children's privacy law (COPPA) and Apple's Kids Category rules if it goes on the App Store.
+- Write docs/PRIVACY.md in plain words for parents.
+
+11. TESTING
+- Recognition: Mina will provide 2 or 3 full St. Basil liturgy recordings from St. George. Build a test runner that plays a recording through the listener and reports for each section: correct move, late move (how late), wrong move, missed move. Target before church use: zero wrong moves, and moves within 20 seconds for main sections. Report real measured numbers only.
+- App: UI tests for every screen, every character setting, Reduce Motion, VoiceOver, largest text, offline, connection loss, both devices and both orientations.
+- Kids test: before launch, 3 to 5 children try it at Sunday school with parents present. Watch, do not explain. Fix anything they get stuck on.
+
+12. PHASES (estimate each in ESTIMATE.md)
+1. Research: Diocese liturgy map, structure file, seasons, permission email draft.
+2. App skeleton and design system.
+3. Characters: Kiro and Demi with every option, poses and animations.
+4. Journey screen and manual servant control (usable in church by manual control).
+5. Kid content: all lines written, approval sheet ready for Abouna.
+6. Listener: Whisper, matcher, sequence tracker, tested with recordings.
+7. Relay: local Wi-Fi plus Cloudflare backup.
+8. Voice: placeholder, then final kid voices after approval.
+9. Home mode: Saturday preview, practice, saints' stories, seasons.
+10. Polish, accessibility, privacy, kids test.
+11. Release: publish the web app link and add it to the Home Screen on church devices (native app and App Store later, only if Mina wants).
+Ship in this order so kids can use a manual-control version early.
+
+13. WHAT ONLY MINA CAN GIVE YOU
+- An Apple Developer account (only later, if a native app is built).
+- Abouna's approval of every kid line, the sash question and icon use.
+- The Diocese's permission for official text.
+- 2 or 3 liturgy recordings from St. George.
+- The kid voice service choice, after listening to trials.
+- Access to the church iPads and the listener laptop.
+Ask for these all at once at the start of each phase, not one question at a time.
+
+14. REPOSITORY LAYOUT
+agios/
+  BUILD.md (this plan)
+  ESTIMATE.md (your estimate)
+  research/ (Diocese research, sources, permission email draft)
+  content/ (sections.json, pronunciation.json, approval_sheet.csv, official_text.json later)
+  design/ (character art and design references)
+  web/ (the web app, version 1)
+  ios/ (later native SwiftUI app, empty for now)
+  listener/ (Whisper listener, matcher, sequence tracker, test runner)
+  relay/ (local relay and Cloudflare Worker)
+  docs/ (IPAD_SETUP.md, PRIVACY.md, SERVANT_GUIDE.md)
+Keep the repo private. Short, clear commit messages. Never commit passwords, keys or liturgy recordings.
