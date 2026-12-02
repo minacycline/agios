@@ -30,7 +30,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -62,7 +63,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -88,7 +90,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -114,7 +117,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -140,7 +144,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -166,7 +171,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -196,7 +202,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -228,7 +235,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -254,7 +262,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -286,7 +295,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -316,7 +326,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -344,7 +355,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -375,7 +387,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -406,7 +419,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -417,12 +431,12 @@
     "deacon",
     "people"
    ],
-   "posture": "bow",
+   "posture": "kneel",
    "pose": "pray",
    "kiro_line": "Abouna asks the Holy Spirit to come upon the bread and the wine.",
-   "demi_line": "This is a very holy moment, so we bow and pray quietly.",
-   "look_up": "Bow your head toward the altar.",
-   "your_turn": "Bow your head and pray.",
+   "demi_line": "This is a very holy moment, so we kneel and pray quietly.",
+   "look_up": "Face the altar.",
+   "your_turn": "Kneel and pray quietly.",
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": true,
@@ -434,8 +448,10 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
-   ]
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+   ],
+   "ask_abouna": "The Diocese lesson says all kneel and worship here. Should children kneel or bow on Sundays?"
   },
   {
    "id": "commemoration",
@@ -447,7 +463,7 @@
    ],
    "posture": "stand",
    "pose": "pray",
-   "kiro_line": "We ask God to remember the sick, travelers, and people who need help.",
+   "kiro_line": "We pray for the Church, our priests, this place, and the rivers and plants.",
    "demi_line": "We also remember the saints, who loved God with all their hearts.",
    "look_up": "Look at the altar.",
    "your_turn": "Pray for someone you love.",
@@ -466,7 +482,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -497,8 +514,10 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
-   ]
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+   ],
+   "ask_abouna": "The Diocese lesson says people kneel to worship before the Fraction, then all say the Our Father. Is 'Stand and pray out loud' right for the Our Father?"
   },
   {
    "id": "confession",
@@ -529,7 +548,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -557,7 +577,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   },
   {
@@ -588,7 +609,8 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "DRAFT by Claude from general knowledge of the St. Basil liturgy order. Not yet checked against Diocese sources or by Abouna."
+    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ]
   }
  ]
