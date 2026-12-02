@@ -32,4 +32,11 @@ const c2 = T.create({ order, cues, config: { locate: true, farSkip: true, notFor
 for (const l of demo) { const r = c2.feed(l.text, l.t); if (r.moved) v2.push(r.section); }
 const demoOk = JSON.stringify(v2) === JSON.stringify(order);
 console.log('pretend liturgy with far skip on, all 20 in order:', demoOk);
-process.exit(ok && !wrong && locOk && skipOk && demoOk ? 0 : 1);
+// Small hearing mistakes and old spellings must still match
+const f = T.create({ order, cues, config: { locate: true, farSkip: true, notForLocating: nl } });
+const f1 = f.feed('great one another with a holly kiss', 0);
+const f2 = f.feed('lift up your heart we have them with the lord', 30);
+const f3 = f.feed('thank you for watching', 60);                                    // a common Whisper mistake on silence: must stay
+const fuzzOk = f1.section === 'reconciliation' && f2.section === 'anaphora' && !f3.moved;
+console.log('small mistakes:', f1.section, '|', f2.section, '| stays on nonsense:', !f3.moved);
+process.exit(ok && !wrong && locOk && skipOk && demoOk && fuzzOk ? 0 : 1);
