@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome and level</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#D4A955}a:hover{color:#E8C47A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #15110F; color: #F3EDE4; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 48px 24px 24px">
+  <div style="font-size: 12px; font-weight: 600; letter-spacing: 1.4px; color: #D4A955">ST. GEORGE COPTIC ORTHODOX CHURCH</div>
+  <h1 style="margin: 10px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 44px; line-height: 1.05; font-weight: 600">Liturgy Unveiled</h1>
+  <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #E6DED3">Understand each prayer at the moment it is prayed. No account, nothing to download.</p>
+  <div style="margin-top: 32px; font-size: 13px; font-weight: 600; color: #B9AFA3">How well do you know the liturgy?</div>
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+    <a href="Main.dc.html" style="display: block; text-decoration: none; color: #F3EDE4; background: #221C19; border: 1px solid #D4A955; border-radius: 14px; padding: 16px">
+      <div style="font-size: 17px; font-weight: 600">Beginner</div>
+      <div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #B9AFA3">New to the Orthodox Church, or visiting for the first time</div>
+    </a>
+    <a href="Main.dc.html" style="display: block; text-decoration: none; color: #F3EDE4; background: #221C19; border: 1px solid #2E2622; border-radius: 14px; padding: 16px">
+      <div style="font-size: 17px; font-weight: 600">Intermediate</div>
+      <div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #B9AFA3">You know the basics and want the meaning behind the prayers</div>
+    </a>
+    <a href="Main.dc.html" style="display: block; text-decoration: none; color: #F3EDE4; background: #221C19; border: 1px solid #2E2622; border-radius: 14px; padding: 16px">
+      <div style="font-size: 17px; font-weight: 600">Advanced</div>
+      <div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #B9AFA3">You want theology, history and deeper Bible connections</div>
+    </a>
+  </div>
+  <div style="margin-top: 20px; font-size: 13px; color: #B9AFA3">You can change this anytime.</div>
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; gap: 10px">
+    <button type="button" style="flex: 1; height: 48px; border-radius: 12px; border: 1px solid #4A3F38; background: transparent; color: #F3EDE4; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500">English</button>
+    <button type="button" style="flex: 1; height: 48px; border-radius: 12px; border: 1px solid #4A3F38; background: transparent; color: #F3EDE4; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500">عربي</button>
+  </div>
+  <a href="Main.dc.html" style="margin-top: 10px; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; background: #D4A955; color: #15110F; font-size: 16px; font-weight: 600; text-decoration: none">Follow the liturgy</a>
+  <div style="margin-top: 12px; text-align: center; font-size: 13px"><a href="#">First time here? Read this before the liturgy</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
