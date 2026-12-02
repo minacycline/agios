@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animated: the guides walk the liturgy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes inA{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.bob,.pulse{animation:none}}
+</style>
+</helmet>
+<div style="width: 480px; height: 900px; box-sizing: border-box; background: #1B2340; color: #FFFFFF; font-family: Nunito, system-ui, sans-serif; display: flex; flex-direction: column; padding: 20px 22px 20px">
+  <div style="display: flex; gap: 8px; align-items: center">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #263056; border-radius: 12px; padding: 4px; flex-grow: 1">
+      <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+        <button type="button" onClick="{{m.pick}}" style="{{m.style}}">{{m.name}}</button>
+      </sc-for>
+    </div>
+    <button type="button" onClick="{{next}}" style="height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid #4A5578; background: transparent; color: #DCE3F5; font-family: Nunito, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">Next prayer</button>
+  </div>
+  <div style="margin-top: 12px; font-size: 15px; font-weight: 800; color: #FFD166">Our liturgy journey</div>
+  <div style="position: relative; width: 436px; height: 230px; margin-top: 4px">
+    <svg viewBox="0 0 436 300" width="436" height="230" role="img" aria-label="{{aria}}">
+      <path d="M30 40H380q40 0 40 40t-40 40H60q-40 0-40 40t40 40H380q40 0 40 40t-40 40H40" fill="none" stroke="#3C4876" stroke-width="16" stroke-linecap="round"></path>
+      <circle cx="40" cy="40" r="12" fill="{{f0}}"></circle>
+      <circle cx="200" cy="40" r="12" fill="{{f1}}"></circle>
+      <circle cx="360" cy="40" r="12" fill="{{f2}}"></circle>
+      <circle cx="230" cy="120" r="12" fill="{{f3}}"></circle>
+      <circle cx="80" cy="120" r="12" fill="{{f4}}"></circle>
+      <circle cx="120" cy="200" r="12" fill="{{f5}}"></circle>
+      <circle cx="300" cy="200" r="12" fill="{{f6}}"></circle>
+      <circle cx="300" cy="280" r="12" fill="{{f7}}"></circle>
+      <circle cx="80" cy="280" r="12" fill="{{f8}}"></circle>
+      <circle class="pulse" cx="{{cx}}" cy="{{cy}}" r="20" fill="none" stroke="#FFD166" stroke-width="3"></circle>
+      <text x="40" y="18" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Lamb</text>
+      <text x="200" y="18" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Readings</text>
+      <text x="360" y="18" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Psalm</text>
+      <text x="230" y="152" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Gospel</text>
+      <text x="80" y="152" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Sermon</text>
+      <text x="120" y="232" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Creed</text>
+      <text x="300" y="232" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Peace</text>
+      <text x="300" y="300" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Fraction</text>
+      <text x="80" y="300" fill="#C9D2EE" font-size="12" font-family="Nunito" text-anchor="middle">Communion</text>
+    </svg>
+    <div style="{{walker}}">
+      <div class="bob" style="display: flex; gap: 0; align-items: flex-end">
+        <sc-if value="{{hasBoy}}" hint-placeholder-val="{{true}}">
+          <dc-import name="Boy" pose="wave" size="66" hint-size="44px,66px"></dc-import>
+        </sc-if>
+        <sc-if value="{{hasGirl}}" hint-placeholder-val="{{true}}">
+          <dc-import name="Girl" pose="wave" size="66" hint-size="44px,66px"></dc-import>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+  <div style="{{fade}}">
+    <div style="margin-top: 12px; background: #FFFFFF; color: #1B2340; border-radius: 22px; padding: 16px 20px">
+      <div style="font-size: 12px; font-weight: 800; color: #8A5A1E">{{who}}</div>
+      <div style="margin-top: 2px; font-size: 25px; line-height: 1.15; font-weight: 800">{{title}}</div>
+      <div style="margin-top: 6px; font-size: 18px; line-height: 1.45; font-weight: 600">{{text}}</div>
+    </div>
+  </div>
+  <svg viewBox="0 0 120 30" width="120" height="28" style="margin-left: 50px" aria-hidden="true"><path d="M10 0h44L20 28z" fill="#FFFFFF"></path></svg>
+  <div style="display: flex; align-items: flex-end; gap: 12px">
+    <div style="{{fade}}">
+      <sc-if value="{{boySpeaks}}" hint-placeholder-val="{{true}}">
+        <dc-import name="Boy" pose="point" size="170" hint-size="113px,170px"></dc-import>
+      </sc-if>
+      <sc-if value="{{girlSpeaks}}" hint-placeholder-val="{{false}}">
+        <dc-import name="Girl" pose="point" size="170" hint-size="113px,170px"></dc-import>
+      </sc-if>
+    </div>
+    <div style="flex-grow: 1; margin-bottom: 16px; {{fade}}">
+      <div style="font-size: 13px; font-weight: 800; color: #FFD166">LOOK UP!</div>
+      <div style="margin-top: 4px; font-size: 18px; font-weight: 700">{{look}}</div>
+    </div>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <div style="background: #FFD166; color: #1B2340; border-radius: 18px; padding: 14px 18px">
+    <div style="font-size: 12px; font-weight: 800">YOUR TURN</div>
+    <div style="margin-top: 2px; font-size: 20px; font-weight: 800; {{fade}}">{{turn}}</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => this.advance(), 6000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  advance() {
+    const s = (this.state && this.state.step) || 0;
+    this.setState({ step: (s + 1) % 9 });
+  }
+  renderVals() {
+    const st = this.state || {};
+    const step = st.step || 0;
+    const mode = st.mode || 'both';
+    const pts = [[40,40],[200,40],[360,40],[230,120],[80,120],[120,200],[300,200],[300,280],[80,280]];
+    const stops = [
+      ['Choosing the bread', 'Abouna chooses the best bread for the offering.', 'Watch Abouna at the altar.', 'Watch quietly'],
+      ['Readings from the Bible', 'We hear letters written to the first Christians.', 'Find the reader at the front.', 'Sit and listen'],
+      ['A song from King David', 'We hear a psalm, a song King David wrote.', 'Listen to the chanting.', 'Listen'],
+      ['Shh! Jesus is speaking!', 'Let’s stand up and listen to His words together.', 'Can you see the candles?', 'Stand up tall'],
+      ['Abouna is teaching us', 'Try to remember one thing he says today.', 'Watch Abouna.', 'Listen carefully'],
+      ['What we believe', 'Everyone says together what we believe about God.', 'Hear everyone saying it at once?', 'Say it with everyone'],
+      ['Making peace', 'We ask God to help us forgive and be friends.', 'Watch people greet each other.', 'Forgive someone in your heart'],
+      ['Abouna breaks the bread', 'Abouna prays as he breaks the Holy Bread.', 'Watch Abouna’s hands.', 'Pray quietly'],
+      ['Holy Communion', 'We receive Jesus’ Body and Blood.', 'Watch the line move forward.', 'Walk quietly with your family']
+    ];
+    const p = pts[step];
+    const t = stops[step];
+    const both = mode === 'both';
+    const boySpeaks = mode === 'boy' || (both && step % 2 === 0);
+    const s = 230 / 300;
+    const offX = (436 - 436 * s) / 2;
+    const w = both ? 88 : 44;
+    const left = Math.round(offX + p[0] * s - w / 2);
+    const top = Math.round(p[1] * s - 62);
+    const tab = 'height: 40px; border: 0; border-radius: 9px; font-family: Nunito, sans-serif; font-size: 15px; font-weight: 800; cursor: pointer;';
+    const vals = {
+      cx: p[0], cy: p[1],
+      walker: 'position: absolute; left: ' + left + 'px; top: ' + top + 'px; transition: left 1.4s ease-in-out, top 1.4s ease-in-out;',
+      fade: 'animation: ' + (step % 2 ? 'inA' : 'inB') + ' 0.6s ease-out both;',
+      hasBoy: mode !== 'girl', hasGirl: mode !== 'boy',
+      boySpeaks: boySpeaks, girlSpeaks: !boySpeaks,
+      who: both ? (boySpeaks ? 'KIRO SAYS' : 'DEMI SAYS') : 'YOUR GUIDE SAYS',
+      title: t[0], text: t[1], look: t[2], turn: t[3],
+      aria: 'The guides are on the ' + t[0] + ' stop',
+      modes: [['boy', 'Kiro'], ['girl', 'Demi'], ['both', 'Both']].map((m) => ({ name: m[1], pick: () => this.setState({ mode: m[0] }), style: tab + (m[0] === mode ? 'background: #FFD166; color: #1B2340;' : 'background: transparent; color: #C9D2EE;') })),
+      next: () => { clearInterval(this.timer); this.timer = setInterval(() => this.advance(), 6000); this.advance(); }
+    };
+    for (let i = 0; i < 9; i++) vals['f' + i] = i < step ? '#FFD166' : i === step ? '#FFFFFF' : '#5A6797';
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
