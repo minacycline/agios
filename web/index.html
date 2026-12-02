@@ -8,11 +8,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.4">
+<meta name="build" content="agios-web-0.5">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
 <link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="screens.css">
 <style>
 :root {
   --navy: #1B2340; --navy-2: #232D52; --path: #3C4876; --gold: #FFD166; --gold-deep: #E9B949;
@@ -96,6 +97,22 @@ button { font-family: inherit; }
   </div>
 </main>
 
+<section id="guide" class="screen pick" aria-label="Pick your guide">
+  <h2>Pick your guide!</h2>
+  <div class="g-preview" id="gPreview" aria-live="polite"></div>
+  <div class="g-options" id="gOptions"></div>
+  <button type="button" class="big-btn" id="gGo">Let's go!</button>
+</section>
+
+<section id="end" class="screen end" aria-label="The end">
+  <h2>Glory be to God!</h2>
+  <div class="e-guides" id="eGuides"></div>
+  <div class="e-card"><b>Today you</b><ul><li>Listened to the Gospel</li><li>Said Amen</li><li>Prayed for others</li></ul></div>
+  <div class="e-card ride"><b>For the ride home</b><p>What was your favorite part of the Liturgy today?</p></div>
+  <button type="button" class="big-btn" id="eAgain">Start again</button>
+  <div class="e-draft">Test version. Words are drafts, not yet approved by Abouna.</div>
+</section>
+
 <section id="journey" class="screen journey" aria-label="Journey">
   <header class="j-top">
     <h2 class="j-name" id="jName"></h2>
@@ -124,6 +141,7 @@ button { font-family: inherit; }
 
 <script src="characters.js"></script>
 <script src="../listener/tracker.js"></script>
+<script src="guide.js"></script>
 <script src="listen.js"></script>
 <script src="journey.js"></script>
 <script>
@@ -134,11 +152,16 @@ button { font-family: inherit; }
 
   function show(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-    const f = document.querySelector('#' + id + ' button');
-    if (f) f.focus({ preventScroll: true });
   }
-  document.getElementById('go').addEventListener('click', () => { location.hash = 'journey'; });
-    function route() { show(location.hash === '#journey' ? 'journey' : 'start'); }
+  document.getElementById('go').addEventListener('click', () => { location.hash = 'guide'; });
+    function route() {
+    const id = ['guide', 'journey', 'end'].indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'start';
+    if (id !== 'journey' && window.AgiosListen && window.AgiosListen.on) window.AgiosJourney.stopListening();
+    if (id === 'guide') window.AgiosGuide.render();
+    if (id === 'journey') window.AgiosJourney.refresh();
+    if (id === 'end') window.AgiosGuide.showEnd();
+    show(id);
+  }
   window.addEventListener('hashchange', route);
   route();
 
