@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skin tone options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1500px; height: 520px; box-sizing: border-box; background: #F4F1EC; color: #1F1A17; font-family: Nunito, system-ui, sans-serif; padding: 40px 50px">
+  <div style="font-size: 34px; font-weight: 800">Four skin tones</div>
+  <div style="margin-top: 6px; font-size: 17px; font-weight: 600; color: #5C524B">Light, medium, brown and deep, for both the boy and the girl.</div>
+  <div style="margin-top: 22px; background: #1B2340; border-radius: 24px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: flex-end">
+    <sc-for list="{{tones}}" as="t" hint-placeholder-count="4">
+      <div style="display: flex; gap: 4px; align-items: flex-end">
+        <dc-import name="Boy" pose="wave" outfit="tonia" skin="{{t}}" size="250" hint-size="167px,250px"></dc-import>
+        <dc-import name="Girl" pose="wave" outfit="dress" skin="{{t}}" size="250" hint-size="167px,250px"></dc-import>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1500,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() { return { tones: ['light', 'medium', 'brown', 'deep'] }; }
+}
+</script>
+</body>
+</html>
