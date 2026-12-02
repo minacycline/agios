@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.6">
+<meta name="build" content="agios-web-0.7">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -134,10 +134,17 @@ button { font-family: inherit; }
   </div>
   <footer class="j-test">
     <button type="button" id="jBack" aria-label="Back one stop">Back</button>
-    <div class="mid"><div class="pair"><button type="button" id="jListen">Start listening</button><button type="button" id="jDemo">Pretend</button></div><div class="j-note" id="jNote"></div></div>
+    <div class="mid"><div class="pair"><button type="button" id="jListen">Start listening</button><button type="button" id="jReport">Test report</button><button type="button" id="jDemo">Pretend</button></div><div class="j-note" id="jNote"></div></div>
     <button type="button" id="jNext" aria-label="Next stop">Next</button>
   </footer>
 </section>
+
+<div id="report" class="report" role="dialog" aria-label="Test report" hidden>
+  <h2>Test report</h2>
+  <p>This is what the app heard and what it decided. Tap Copy report, then paste it to Claude.</p>
+  <textarea id="rText" readonly aria-label="Report text"></textarea>
+  <div class="r-btns"><button type="button" class="big-btn" id="rCopy">Copy report</button><button type="button" class="r-close" id="rClose">Close</button></div>
+</div>
 
 <script src="characters.js"></script>
 <script src="../listener/tracker.js"></script>
