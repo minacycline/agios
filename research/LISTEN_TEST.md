@@ -24,3 +24,10 @@ Limits, plainly:
 - The new cues were chosen from this same recording, so these numbers are the best case. A different priest, wording or room will do worse until tested.
 - The readings (Pauline, Catholic, Acts, Synaxarion), sermon, long litanies, Communion and dismissal are not in the recording, so their cues are still untested guesses.
 - Not tested: a real microphone, a phone or iPad, a church room, Arabic or Coptic (the model is English only).
+
+## 2026-12-02, build 0.9 live, check after the fix (same mini PC, same recording)
+
+- Sung track (Hail to you Mary, first 70 seconds): slowest piece 2.1 seconds (was 9.5), average 1.7 seconds (was 4.3). Nothing recognized, as expected for a sung hymn.
+- Commemoration track, cold start: landed on the Commemoration stop at 20 seconds.
+- Reconciliation track, cold start: landed on the Prayer of Peace stop at 44 seconds.
+- Two files were downloaded to the mini PC by accident during this test (a small Apple lookup text file and the Creed mp3). They can be deleted from Downloads.
