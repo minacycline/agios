@@ -78,5 +78,14 @@
    "go in peace",
    "the love of god the father and the grace of the only begotten son"
   ]
- }
+ },
+ "not_for_locating": [
+  "thanksgiving",
+  "trisagion",
+  "sermon",
+  "creed",
+  "fraction",
+  "dismissal"
+ ],
+ "not_for_locating_note": "Words for these parts are also said at other times (for example the Our Father and the Creed in the prayers before the liturgy), so they are never used to find our place from nothing. They still work when the part just before them was already found."
 }
