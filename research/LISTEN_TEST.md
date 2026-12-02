@@ -1,0 +1,26 @@
+# Listening test log
+
+## 2026-12-02, build 0.8, run by Claude (not in a church)
+
+What was tested: the same hearing code the app uses (Whisper tiny English, in the browser, a 5 second piece every 2 seconds), on the mini PC's Chrome.
+Sound used: a public English recording of the St. Basil liturgy, "Unified English Version", Coptic Orthodox Diocese of London, on archive.org (item StBasilLiturgyUnifiedEnglishVer). 15 tracks. Only the first 100 seconds of each track were heard. The sound file was fed in directly. No microphone, no church room, no Arabic or Coptic.
+
+What was measured:
+- With the old cue phrases (written from general knowledge): 0 of 15 tracks were recognized. This is likely why it did not work for Mina.
+- Spoken words (priest, deacon, people saying the Creed) were heard well. Long sung hymns were mostly not understood.
+- Speed: about 1.5 to 1.7 seconds of work per piece on spoken parts. On long sung notes some pieces took about 9 seconds, because the model looped on one sound.
+
+What was changed (build 0.9):
+- Cue phrases rewritten from what the model actually heard in the spoken parts (listener/cues.json, version 2).
+- A limit on words per piece, so one piece should not stall for many seconds.
+- The Our Father was removed as a cue (said in many places). The Fraction is now found by its own opening prayer.
+
+Result with the new cues, same heard text:
+- Starting cold inside each part: 8 of the 9 parts that can be found from nothing were found, 0 wrong. Missed: the Confession (it was sung in the first 100 seconds).
+- Fed in order as one liturgy: 10 moves, all to the right stop, 0 wrong. The Trisagion and the Confession were missed (sung).
+- Time from the start of a track to landing: 2 to 80 seconds (it depends on when the first clear spoken phrase comes).
+
+Limits, plainly:
+- The new cues were chosen from this same recording, so these numbers are the best case. A different priest, wording or room will do worse until tested.
+- The readings (Pauline, Catholic, Acts, Synaxarion), sermon, long litanies, Communion and dismissal are not in the recording, so their cues are still untested guesses.
+- Not tested: a real microphone, a phone or iPad, a church room, Arabic or Coptic (the model is English only).
