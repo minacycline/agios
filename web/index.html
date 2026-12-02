@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agios">
+<meta name="theme-color" content="#1B2340">
+<meta name="build" content="agios-web-0.1">
+<title>Agios</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/nunito.css">
+<style>
+:root {
+  --navy: #1B2340; --navy-2: #232D52; --path: #3C4876; --gold: #FFD166; --gold-deep: #E9B949;
+  --ink: #1B2340; --soft: #C9D2EE; --white: #FFFFFF;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito Agios", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--navy); color: var(--white); font-family: var(--font); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+body { overflow: hidden; }
+button { font-family: inherit; }
+
+/* ---------- Start screen ---------- */
+.start {
+  position: fixed; inset: 0;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; text-align: center;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 62%, rgba(255, 209, 102, 0.10), transparent 70%),
+    var(--navy);
+}
+.title-block { margin-top: clamp(8px, 4vh, 48px); }
+.go-row { width: 100%; display: flex; justify-content: center; }
+.app-name { margin: 0; font-size: clamp(56px, 11vmin, 104px); font-weight: 900; letter-spacing: 1px; color: var(--gold); line-height: 1; }
+.tagline { margin: 12px auto 0; max-width: 20em; text-wrap: balance; font-size: clamp(20px, 3.4vmin, 30px); font-weight: 700; line-height: 1.3; color: var(--white); }
+
+.guides { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(0px, 2vw, 32px); width: 100%; align-self: center; padding-bottom: 6px; }
+.guides::before { /* the start of the path they will walk */
+  content: ""; position: absolute; left: 4%; right: 4%; bottom: 0; height: 18px; border-radius: 9px; background: var(--path);
+}
+.guide-wrap { position: relative; z-index: 1; height: min(50vh, calc((100vw - 96px) * 0.75)); aspect-ratio: 2 / 3; }
+.guide { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.go {
+  min-height: 76px; width: min(82vw, 380px); padding: 14px 40px; border: 0; border-radius: 36px;
+  background: var(--gold); color: var(--ink); font-size: clamp(24px, 3.6vmin, 32px); font-weight: 900; line-height: 1.1;
+  box-shadow: 0 6px 0 var(--gold-deep); cursor: pointer; touch-action: manipulation;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.go small { display: block; margin-top: 2px; font-size: 0.62em; font-weight: 800; opacity: 0.85; }
+.go:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--gold-deep); }
+.go:focus-visible { outline: 4px solid var(--white); outline-offset: 4px; }
+
+/* Landscape: guides on one side, words and button on the other */
+@media (orientation: landscape) {
+  .start { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; column-gap: 24px; }
+  .title-block { grid-column: 2; grid-row: 1; align-self: end; margin: 0; }
+  .guides { grid-column: 1; grid-row: 1 / span 2; }
+  .guide-wrap { height: min(74vh, calc((57vw - 120px) * 0.75)); }
+  .go-row { grid-column: 2; grid-row: 2; align-self: start; margin-top: 28px; }
+}
+
+/* ---------- Gentle idle life: blink and slow breathing only ---------- */
+.guide .eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
+.guide-wrap.demi .guide .eyes { animation-delay: 2.3s; }
+.guide-wrap { animation: breathe 5s ease-in-out infinite; transform-origin: 50% 100%; }
+.guide-wrap.demi { animation-delay: 1.4s; }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.012); } }
+@media (prefers-reduced-motion: reduce) {
+  .guide .eyes, .guide-wrap { animation: none; }
+  .go { transition: none; }
+}
+
+/* ---------- Next screen placeholder (designed, not plain grey) ---------- */
+.screen { display: none; }
+.screen.on { display: grid; }
+.next {
+  position: fixed; inset: 0; place-items: center; text-align: center; padding: 32px; background: var(--navy);
+}
+.next .card { background: var(--white); color: var(--ink); border-radius: 28px; padding: 28px 32px; max-width: 520px; }
+.next h2 { margin: 0; font-size: 30px; font-weight: 900; }
+.next p { margin: 10px 0 22px; font-size: 22px; font-weight: 700; line-height: 1.35; }
+.back { min-height: 64px; min-width: 200px; border: 0; border-radius: 32px; background: var(--navy); color: var(--white); font-size: 22px; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<main id="start" class="screen start on" aria-label="Start">
+  <div class="title-block">
+    <h1 class="app-name">Agios</h1>
+    <p class="tagline">Walk the Divine Liturgy with Kiro and Demi.</p>
+  </div>
+  <div class="guides" aria-hidden="false">
+    <div class="guide-wrap kiro" id="kiro"></div>
+    <div class="guide-wrap demi" id="demi"></div>
+  </div>
+  <div class="go-row">
+    <button class="go" id="go" type="button" aria-label="Hineni! Here I am. Start.">Hineni!<small>Here I am</small></button>
+  </div>
+</main>
+
+<section id="guide" class="screen next" aria-label="Pick your guide">
+  <div class="card">
+    <h2>Pick your guide!</h2>
+    <p>This screen comes next.</p>
+    <button class="back" type="button" id="back">Back</button>
+  </div>
+</section>
+
+<script src="characters.js"></script>
+<script>
+(function () {
+  const G = window.AgiosGuides;
+  document.getElementById('kiro').innerHTML = G.kiro({ pose: 'wave', outfit: 'tonia', skin: 'medium', label: 'Kiro waving hello' });
+  document.getElementById('demi').innerHTML = G.demi({ pose: 'wave', outfit: 'dress', skin: 'light', coverStyle: 'scarf', coverColor: 'white', label: 'Demi waving hello' });
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+    const f = document.querySelector('#' + id + ' button');
+    if (f) f.focus({ preventScroll: true });
+  }
+  document.getElementById('go').addEventListener('click', () => { location.hash = 'guide'; });
+  document.getElementById('back').addEventListener('click', () => { location.hash = ''; });
+  function route() { show(location.hash === '#guide' ? 'guide' : 'start'); }
+  window.addEventListener('hashchange', route);
+  route();
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
