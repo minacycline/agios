@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: pick your guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 480px; height: 1200px; box-sizing: border-box; background: #1B2340; color: #FFFFFF; font-family: Nunito, system-ui, sans-serif; display: flex; flex-direction: column; padding: 24px 22px 20px">
+  <div style="font-size: 28px; font-weight: 800">Pick your guide!</div>
+  <div style="margin-top: 2px; font-size: 16px; font-weight: 600; color: #C9D2EE">Kiro and Demi walk the liturgy with you.</div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #263056; border-radius: 16px; padding: 6px; margin-top: 16px">
+    <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+      <button type="button" onClick="{{m.pick}}" style="{{m.style}}">{{m.name}}</button>
+    </sc-for>
+  </div>
+  <div style="margin-top: 10px; height: 250px; background: #263056; border-radius: 22px; display: flex; align-items: flex-end; justify-content: center; gap: 6px; padding-bottom: 8px; box-sizing: border-box">
+    <sc-if value="{{showBoy}}" hint-placeholder-val="{{true}}">
+      <dc-import name="Boy" pose="wave" outfit="{{boyOutfit}}" skin="{{boySkin}}" hair="{{boyHair}}" eyes="{{boyEyes}}" size="{{figSize}}" hint-size="160px,240px"></dc-import>
+    </sc-if>
+    <sc-if value="{{showGirl}}" hint-placeholder-val="{{false}}">
+      <dc-import name="Girl" pose="wave" outfit="{{girlOutfit}}" skin="{{girlSkin}}" hair="{{girlHair}}" eyes="{{girlEyes}}" cover-style="{{coverStyle}}" cover-color="{{coverColor}}" size="{{figSize}}" hint-size="160px,240px"></dc-import>
+    </sc-if>
+  </div>
+  <sc-if value="{{showBoy}}" hint-placeholder-val="{{true}}">
+    <div style="margin-top: 14px; font-size: 13px; font-weight: 800; color: #FFD166">KIRO'S OUTFIT</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px">
+      <sc-for list="{{boyChips}}" as="c" hint-placeholder-count="3">
+        <button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px">
+      <span style="font-size: 13px; font-weight: 800; color: #FFD166; width: 70px">SKIN</span>
+      <sc-for list="{{boyTones}}" as="t" hint-placeholder-count="4">
+        <button type="button" aria-label="{{t.name}}" onClick="{{t.pick}}" style="{{t.style}}"></button>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+      <sc-for list="{{boyLooks}}" as="c" hint-placeholder-count="4">
+        <button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{showGirl}}" hint-placeholder-val="{{false}}">
+    <div style="margin-top: 14px; font-size: 13px; font-weight: 800; color: #FFD166">DEMI'S OUTFIT <span style="color: #C9D2EE; font-weight: 700">(she covers her head in church)</span></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px">
+      <sc-for list="{{girlChips}}" as="c" hint-placeholder-count="3">
+        <button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px">
+      <span style="font-size: 13px; font-weight: 800; color: #FFD166; width: 70px">SKIN</span>
+      <sc-for list="{{girlTones}}" as="t" hint-placeholder-count="4">
+        <button type="button" aria-label="{{t.name}}" onClick="{{t.pick}}" style="{{t.style}}"></button>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+      <sc-for list="{{girlLooks}}" as="c" hint-placeholder-count="4">
+        <button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button>
+      </sc-for>
+    </div>
+    <div style="margin-top: 10px; font-size: 13px; font-weight: 800; color: #FFD166">HEAD COVERING</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px">
+      <sc-for list="{{coverChips}}" as="c" hint-placeholder-count="4">
+        <button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px">
+      <span style="font-size: 13px; font-weight: 800; color: #FFD166; width: 70px">COLOR</span>
+      <sc-for list="{{coverColors}}" as="t" hint-placeholder-count="4">
+        <button type="button" aria-label="{{t.name}}" onClick="{{t.pick}}" style="{{t.style}}"></button>
+      </sc-for>
+    </div>
+  </sc-if>
+  <div style="margin-top: 16px; font-size: 13px; font-weight: 800; color: #FFD166">VOICE <span style="color: #C9D2EE; font-weight: 700">(Kiro and Demi read aloud)</span></div>
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px">
+    <sc-for list="{{voices}}" as="c" hint-placeholder-count="3">
+      <button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.name}}</button>
+    </sc-for>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <button type="button" style="height: 56px; border: 0; border-radius: 16px; background: #FFD166; color: #1B2340; font-family: Nunito, sans-serif; font-size: 20px; font-weight: 800">Let's go!</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const mode = st.mode || 'both';
+    const bo = st.bo || 0, bs = st.bs ?? 1, go = st.go || 0, gs = st.gs ?? 1, cs = st.cs || 0, cc = st.cc || 0;
+    const covS = [['scarf', 'Scarf'], ['lace', 'Gold-trim veil'], ['tied', 'Tied scarf'], ['cross', 'Scarf with cross']];
+    const covC = [['white', '#FFFFFF'], ['cream', '#F3E9D2'], ['blue', '#CFE3F4'], ['pink', '#F6D3DC']];
+    const boyO = [['tonia', 'Tonia'], ['tonia-sash', 'Tonia + sash'], ['sunday', 'Sunday clothes']];
+    const girlO = [['dress', 'Sunday dress'], ['white', 'White dress'], ['burgundy', 'Dress + cardigan']];
+    const tones = [['light', '#EBC09E'], ['medium', '#C68A5E'], ['brown', '#A0673F'], ['deep', '#6E4429']];
+    const chip = (on) => 'min-height: 44px; padding: 0 12px; border-radius: 999px; font-family: Nunito, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;' + (on ? 'background: #FFFFFF; color: #1B2340; border: 2px solid #FFFFFF;' : 'background: transparent; color: #FFFFFF; border: 2px solid #4A5578;');
+    const sw = (c, on) => 'width: 44px; height: 44px; border-radius: 50%; cursor: pointer; background: ' + c + ';' + (on ? 'border: 4px solid #FFD166;' : 'border: 4px solid #263056;');
+    const tab = 'height: 46px; border: 0; border-radius: 12px; font-family: Nunito, sans-serif; font-size: 17px; font-weight: 800; cursor: pointer;';
+    return {
+      showBoy: mode !== 'girl', showGirl: mode !== 'boy',
+      figSize: mode === 'both' ? 220 : 240,
+      boyHair: st.bh || 'curly', boyEyes: st.be || 'round', girlHair: st.gh || 'curly', girlEyes: st.ge || 'round',
+      boyLooks: [['bh', 'curly', 'Curly hair'], ['bh', 'straight', 'Straight hair'], ['be', 'round', 'Round eyes'], ['be', 'almond', 'Almond eyes']].map((o) => ({ name: o[2], pick: () => this.setState({ [o[0]]: o[1] }), style: chip((st[o[0]] || (o[0] === 'bh' ? 'curly' : 'round')) === o[1]) })),
+      girlLooks: [['gh', 'curly', 'Wavy hair'], ['gh', 'straight', 'Straight hair'], ['ge', 'round', 'Round eyes'], ['ge', 'almond', 'Almond eyes']].map((o) => ({ name: o[2], pick: () => this.setState({ [o[0]]: o[1] }), style: chip((st[o[0]] || (o[0] === 'gh' ? 'curly' : 'round')) === o[1]) })),
+      voices: [['off', 'Off (in church)'], ['phones', 'On with headphones'], ['home', 'On (at home)']].map((o) => ({ name: o[1], pick: () => this.setState({ v: o[0] }), style: chip((st.v || 'off') === o[0]) })),
+      coverStyle: covS[cs][0], coverColor: covC[cc][0],
+      coverChips: covS.map((o, i) => ({ name: o[1], pick: () => this.setState({ cs: i }), style: chip(i === cs) })),
+      coverColors: covC.map((t, i) => ({ name: t[0] + ' head covering', pick: () => this.setState({ cc: i }), style: sw(t[1], i === cc) })),
+      boyOutfit: boyO[bo][0], girlOutfit: girlO[go][0], boySkin: tones[bs][0], girlSkin: tones[gs][0],
+      modes: [['boy', 'Kiro'], ['girl', 'Demi'], ['both', 'Kiro & Demi']].map((m) => ({ name: m[1], pick: () => this.setState({ mode: m[0] }), style: tab + (m[0] === mode ? 'background: #FFD166; color: #1B2340;' : 'background: transparent; color: #C9D2EE;') })),
+      boyChips: boyO.map((o, i) => ({ name: o[1], pick: () => this.setState({ bo: i }), style: chip(i === bo) })),
+      girlChips: girlO.map((o, i) => ({ name: o[1], pick: () => this.setState({ go: i }), style: chip(i === go) })),
+      boyTones: tones.map((t, i) => ({ name: t[0] + ' skin', pick: () => this.setState({ bs: i }), style: sw(t[1], i === bs) })),
+      girlTones: tones.map((t, i) => ({ name: t[0] + ' skin', pick: () => this.setState({ gs: i }), style: sw(t[1], i === gs) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
