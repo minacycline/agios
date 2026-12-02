@@ -3,7 +3,7 @@
    manual backup. */
 (function () {
   const G = window.AgiosGuides, $ = id => document.getElementById(id);
-  let sections = [], idx = 0, tracker = null, demoTimer = null, waiting = false, starting = false, pendingAuto = false, quietCount = 0;
+  let sections = [], idx = 0, tracker = null, demoTimer = null, waiting = false, starting = false, pendingAuto = false, quietCount = 0, lvl = 0;
   const TEST_NO_MIC = /[?&]nomic=1/.test(location.search);   // for screenshots and tests
 
   async function load() {
@@ -15,20 +15,22 @@
   }
 
   function render(animate) {
-    const g = $('jGuide'), mode = window.AgiosGuide.get().mode;
+    const g = $('jGuide'), J = $('journey'), mode = window.AgiosGuide.get().mode;
     if (waiting) {                                       // listening, place not found yet: never guess
-      const who = mode === 'demi' ? 'demi' : 'kiro';
-      g.innerHTML = window.AgiosGuide.draw(who, 'listen'); g.classList.add('still');
+      const who = mode === 'both' ? ['kiro', 'demi'] : [mode === 'demi' ? 'demi' : 'kiro'];
+      g.innerHTML = who.map(w => window.AgiosGuide.draw(w, 'hear')).join('');
+      g.classList.remove('still'); g.classList.toggle('duo', who.length === 2); J.classList.add('waiting');
       $('jName').textContent = 'Listening for the Liturgy';
-      $('jWho').textContent = who === 'kiro' ? 'Kiro' : 'Demi';
-      $('jLine').textContent = 'I am listening to find where we are in the Liturgy.';
+      $('jWho').textContent = who.length === 2 ? 'Kiro and Demi' : who[0] === 'kiro' ? 'Kiro' : 'Demi';
+      $('jLine').textContent = (who.length === 2 ? 'We are' : 'I am') + ' listening to find where we are in the Liturgy.';
       $('jRow').hidden = true; $('jSayBox').hidden = true;
       [...$('jDots').children].forEach(d => d.className = '');
       $('jPrevStop').hidden = $('jNextStop').hidden = true;
       $('jBack').disabled = true; $('jNext').textContent = 'Next';
-      $('journey').setAttribute('aria-label', 'Listening for the Liturgy');
+      J.setAttribute('aria-label', 'Listening for the Liturgy');
       return;
     }
+    J.classList.remove('waiting'); g.classList.remove('duo');
     const s = sections[idx]; if (!s) return;
     $('jRow').hidden = false;
     const kiroTurn = mode === 'kiro' ? true : mode === 'demi' ? false : idx % 2 === 0;   // both: take turns, one comment per stop
@@ -47,14 +49,22 @@
     $('jPrevStop').hidden = idx === 0; $('jNextStop').hidden = idx === sections.length - 1;
     $('jBack').disabled = idx === 0; $('jNext').textContent = idx === sections.length - 1 ? 'Finish' : 'Next';
     $('journey').setAttribute('aria-label', 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + s.path_stop);
-    if (animate) { for (const [el, c] of [[g, 'walk'], [$('jBubble'), 'pop']]) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); } }
     sessionStorage.setItem('agiosStop', idx);
   }
 
-  function setStop(i, why) {
+  // Going to a stop. A short, calm travel picture shows the move: the dots fill up to the new stop,
+  // the path slides, and the guide steps in. "heard" adds a soft gold ring: the app heard this part.
+  const MOVE = ['mv', 'fwd', 'back', 'far', 'heard'];
+  function setStop(i, why, heard) {
     i = Math.max(0, Math.min(sections.length - 1, i)); if (i === idx && !waiting) return;
-    idx = i; waiting = false; render(true); if (why) note(why);
+    const from = waiting ? -1 : idx, J = $('journey'), far = from < 0 || Math.abs(i - from) > 1;
+    [...$('jDots').children].forEach((d, k) => { d.style.transitionDelay = (k > from && k <= i) ? Math.min(360, (k - from) * (far ? 28 : 45)) + 'ms' : '0ms'; });
+    idx = i; waiting = false; render(false);
+    J.classList.remove(...MOVE); void J.offsetWidth;
+    J.classList.add('mv', i < from ? 'back' : 'fwd'); if (far) J.classList.add('far'); if (heard) J.classList.add('heard');
+    if (why) note(why);
   }
+  function level(v) { const x = Math.min(1, v * 14); lvl += (x - lvl) * (x > lvl ? 0.6 : 0.2); $('journey').style.setProperty('--lvl', lvl.toFixed(2)); }
   function note(t) { $('jNote').textContent = t; }
 
   // Test report: everything it heard and decided, so Mina can send it after a test. Kept only until the page closes.
@@ -100,7 +110,7 @@
     try {
       const cues = await fetch('../listener/cues.json').then(r => r.json());
       tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues, config: { locate: true, farSkip: true, notForLocating: cues.not_for_locating || [] } });
-      waiting = true; render(false); $('jListen').textContent = 'Stop listening';
+      waiting = true; render(false); $('jListen').textContent = 'Stop listening'; $('journey').classList.add('mic');
       await L.start({
         status: t => { note(t); if (!/%$/.test(t)) logLine('STATUS  ' + t); },
         quiet: () => { note('Listening... (quiet right now)'); quietCount++; },
@@ -110,11 +120,13 @@
           logLine('HEARD   "' + text + '"  [' + (ms / 1000).toFixed(1) + ' s]');
           logLine(r.moved ? '  MOVED to ' + r.section + ' (sure ' + r.confidence + ')' : '  stayed at ' + (r.section || 'waiting') + ': ' + r.reason);
           note('Heard: "' + text + '"' + (r.moved ? '' : '  (staying)') + '  [' + (ms / 1000).toFixed(1) + ' s]');
-          if (r.moved) setStop(r.index);
-        }
+          if (r.moved) setStop(r.index, null, true);
+        },
+        level
       });
+      $('journey').classList.add('mic');
     } catch (e) {
-      L.stop(); waiting = false; render(false); $('jListen').textContent = 'Start listening';
+      L.stop(); waiting = false; render(false); $('jListen').textContent = 'Start listening'; $('journey').classList.remove('mic');
       note('Could not listen: ' + (e.message || e) + '. Use Back and Next.'); logLine('PROBLEM could not listen: ' + (e.message || e));
     }
     starting = false;
@@ -122,7 +134,7 @@
   function stopListening() {
     if (window.AgiosListen.on) window.AgiosListen.stop();
     if (demoTimer) demo();
-    $('jListen').textContent = 'Start listening';
+    $('jListen').textContent = 'Start listening'; $('journey').classList.remove('mic');
     if (waiting) { waiting = false; render(false); }
     note(baseNote);
   }
@@ -133,7 +145,9 @@
     idx = Math.min(sections.length - 1, Math.max(0, +(sessionStorage.getItem('agiosStop') || 0))); render(false);
     if (autoListen && !TEST_NO_MIC) startListening();
   }
-  window.AgiosJourney = { load, setStop, refresh, stopListening, get sections() { return sections; } };
+  // For screenshots and tests only: show the listening look without a microphone.
+  function preview(on) { waiting = !!on; $('journey').classList.toggle('mic', !!on); render(false); if (on) level(0.05); }
+  window.AgiosJourney = { load, setStop, refresh, stopListening, preview, get sections() { return sections; } };
   document.addEventListener('DOMContentLoaded', () => {
     $('jBack').addEventListener('click', () => manual(idx - 1));
     $('jNext').addEventListener('click', () => { if (idx === sections.length - 1) location.hash = 'end'; else manual(idx + 1); });
@@ -141,5 +155,6 @@
     $('jReport').addEventListener('click', openReport); $('rCopy').addEventListener('click', copyReport); $('rClose').addEventListener('click', () => { $('report').hidden = true; });
     $('jListen').addEventListener('click', () => { if (window.AgiosListen.on || starting) stopListening(); else { window.AgiosListen.prime(); startListening(); } });
     note(baseNote); load();
+    if (!TEST_NO_MIC) setTimeout(() => window.AgiosListen.preload(), 800);   // get the hearing ready early
   });
 })();
