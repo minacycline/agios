@@ -55,7 +55,7 @@
   window.AgiosGuide = { get, draw, render, showEnd, reset };
   document.addEventListener('DOMContentLoaded', () => {
     $('gOptions').addEventListener('click', onTap);
-    $('gGo').addEventListener('click', () => { sessionStorage.setItem('agiosStop', 0); location.hash = 'journey'; });
+    $('gGo').addEventListener('click', () => { window.AgiosListen.prime(); sessionStorage.setItem('agiosStop', 0); location.hash = 'journey'; });
     $('eAgain').addEventListener('click', reset);
   });
 })();
