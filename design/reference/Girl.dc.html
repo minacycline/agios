@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Girl guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="{{box}}">
+  <svg viewBox="0 0 200 300" width="100%" height="100%" role="img" aria-label="{{label}}">
+    <ellipse cx="100" cy="292" rx="56" ry="6" fill="#000000" opacity="0.12"></ellipse>
+    <sc-if value="{{longHair}}" hint-placeholder-val="{{true}}">
+      <path d="M48 70C44 120 52 150 66 160L134 160C148 150 156 120 152 70Z" fill="#2B1B12"></path>
+    </sc-if>
+    <rect x="78" y="232" width="16" height="50" rx="7" fill="{{skin}}"></rect>
+    <rect x="106" y="232" width="16" height="50" rx="7" fill="{{skin}}"></rect>
+    <rect x="77" y="262" width="18" height="20" rx="6" fill="#FFFFFF"></rect>
+    <rect x="105" y="262" width="18" height="20" rx="6" fill="#FFFFFF"></rect>
+    <ellipse cx="85" cy="288" rx="14" ry="7" fill="#7A3E2E"></ellipse>
+    <ellipse cx="115" cy="288" rx="14" ry="7" fill="#7A3E2E"></ellipse>
+    <path d="M66 130Q100 116 134 130L144 170L160 236Q130 248 100 246Q70 248 40 236L56 170Z" fill="{{dress}}"></path>
+    <path d="M40 236Q55 228 70 236Q85 228 100 236Q115 228 130 236Q145 228 160 236" fill="none" stroke="{{hem}}" stroke-width="4"></path>
+    <path d="M56 170Q100 180 144 170" fill="none" stroke="#FFD166" stroke-width="5"></path>
+    <sc-if value="{{cardigan}}" hint-placeholder-val="{{false}}">
+      <path d="M66 130Q78 124 88 126L84 206L56 202L58 170Z" fill="#F1E6D2"></path>
+      <path d="M134 130Q122 124 112 126L116 206L144 202L142 170Z" fill="#F1E6D2"></path>
+      <circle cx="85" cy="150" r="2.5" fill="#B08A5A"></circle><circle cx="84" cy="170" r="2.5" fill="#B08A5A"></circle><circle cx="84" cy="190" r="2.5" fill="#B08A5A"></circle>
+    </sc-if>
+    <path d="M84 124Q100 140 116 124L110 134Q100 142 90 134Z" fill="#FFFFFF"></path>
+    <sc-if value="{{down}}" hint-placeholder-val="{{true}}">
+      <path d="M66 138L54 210" stroke="{{sleeve}}" stroke-width="20" stroke-linecap="round"></path>
+      <circle cx="52" cy="220" r="10" fill="{{skin}}"></circle>
+    </sc-if>
+    <sc-if value="{{pray}}" hint-placeholder-val="{{false}}">
+      <path d="M66 140L90 170" stroke="{{sleeve}}" stroke-width="18" stroke-linecap="round"></path>
+      <path d="M134 140L110 170" stroke="{{sleeve}}" stroke-width="18" stroke-linecap="round"></path>
+      <path d="M100 150c-9 6-11 22-6 30h12c5-8 3-24-6-30z" fill="{{skin}}" stroke="{{line}}" stroke-width="1.5"></path>
+    </sc-if>
+    <sc-if value="{{down}}" hint-placeholder-val="{{true}}">
+      <sc-if value="{{wave}}" hint-placeholder-val="{{true}}">
+        <path d="M134 138L166 88" stroke="{{sleeve}}" stroke-width="20" stroke-linecap="round"></path>
+        <circle cx="170" cy="76" r="11" fill="{{skin}}"></circle>
+        <path d="M162 68l-3-8M169 64l-1-9M176 66l2-8" stroke="{{skin}}" stroke-width="5" stroke-linecap="round"></path>
+      </sc-if>
+      <sc-if value="{{point}}" hint-placeholder-val="{{false}}">
+        <path d="M134 138L146 68" stroke="{{sleeve}}" stroke-width="20" stroke-linecap="round"></path>
+        <circle cx="147" cy="60" r="10" fill="{{skin}}"></circle>
+        <rect x="144" y="33" width="7" height="25" rx="3.5" fill="{{skin}}"></rect>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{veil}}" hint-placeholder-val="{{true}}">
+      <path d="M44 70C40 30 70 14 100 14C130 14 160 30 156 70C160 100 166 130 164 158Q146 168 130 142C122 132 78 132 70 142Q54 168 36 158C34 130 40 100 44 70Z" fill="{{coverColor}}" opacity="{{coverOpacity}}" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></path>
+      <path d="M48 96C46 120 46 140 42 154M152 96C154 120 154 140 158 154" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="3" stroke-linecap="round"></path>
+    </sc-if>
+    <rect x="92" y="112" width="16" height="16" rx="6" fill="{{neck}}"></rect>
+    <ellipse cx="100" cy="74" rx="49" ry="47" fill="{{skin}}"></ellipse>
+    <sc-if value="{{curly}}" hint-placeholder-val="{{true}}">
+    <path d="M50 74C42 34 70 20 100 22C132 20 158 36 150 74C146 58 138 48 128 44C116 56 92 60 70 52C62 58 54 64 50 74Z" fill="#2B1B12"></path>
+    <path d="M64 42c6-8 16-12 26-12M110 30c12 0 24 6 30 16" stroke="#46301F" stroke-width="3" fill="none" stroke-linecap="round"></path>
+    </sc-if>
+    <sc-if value="{{straight}}" hint-placeholder-val="{{false}}">
+      <path d="M50 76C42 34 70 20 100 22C130 20 158 34 150 76L150 60Q100 52 50 60Z" fill="#14100E"></path>
+      <path d="M68 34q32-12 64 0" stroke="#3A3330" stroke-width="3" fill="none" stroke-linecap="round"></path>
+    </sc-if>
+    <path d="M138 34l14-6l-2 14z" fill="#FFD166"></path>
+    <path d="M138 34l-10-8l-2 14z" fill="#FFD166"></path>
+    <circle cx="138" cy="35" r="4" fill="#E9B949"></circle>
+    <sc-if value="{{veil}}" hint-placeholder-val="{{true}}">
+      <path d="M48 74C46 34 74 16 100 16C126 16 154 34 152 74C144 52 124 40 100 40C76 40 56 52 48 74Z" fill="{{coverColor}}" opacity="{{coverOpacity}}" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></path>
+      <sc-if value="{{lace}}" hint-placeholder-val="{{false}}">
+        <path d="M52 68C58 50 78 44 100 44C122 44 142 50 148 68" fill="none" stroke="#C9A24A" stroke-width="2.5" stroke-linecap="round"></path>
+        <path d="M56 58C64 40 82 32 100 32C118 32 136 40 144 58" fill="none" stroke="#C9A24A" stroke-opacity="0.6" stroke-width="1.5"></path>
+      </sc-if>
+      <sc-if value="{{tied}}" hint-placeholder-val="{{false}}">
+        <path d="M50 72C50 100 70 120 94 130L100 124C80 116 60 100 58 72Z" fill="{{coverColor}}" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></path>
+        <path d="M150 72C150 100 130 120 106 130L100 124C120 116 140 100 142 72Z" fill="{{coverColor}}" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></path>
+        <path d="M94 132L86 150L98 146ZM106 132L114 150L102 146Z" fill="{{coverColor}}" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></path>
+        <circle cx="100" cy="130" r="6" fill="{{coverColor}}" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></circle>
+      </sc-if>
+      <sc-if value="{{crossed}}" hint-placeholder-val="{{false}}">
+        <path d="M100 20v16M93 27h14" stroke="#B8892F" stroke-width="6" stroke-linecap="round"></path>
+        <path d="M100 20v16M93 27h14" stroke="#E9C46A" stroke-width="3.5" stroke-linecap="round"></path>
+      </sc-if>
+    </sc-if>
+    <path d="M71 62q9-5 18-1M111 61q9-4 18 1" stroke="#2B1B12" stroke-width="3" fill="none" stroke-linecap="round"></path>
+    <ellipse cx="80" cy="79" rx="{{eyeRx}}" ry="{{eyeRy}}" fill="#FFFFFF"></ellipse>
+    <ellipse cx="120" cy="79" rx="{{eyeRx}}" ry="{{eyeRy}}" fill="#FFFFFF"></ellipse>
+    <circle cx="81" cy="80" r="{{pupR}}" fill="#2A1A10"></circle>
+    <circle cx="121" cy="80" r="{{pupR}}" fill="#2A1A10"></circle>
+    <circle cx="83" cy="77" r="2" fill="#FFFFFF"></circle>
+    <circle cx="123" cy="77" r="2" fill="#FFFFFF"></circle>
+    <path d="M71 70l-4-4M74 68l-2-5M129 70l4-4M126 68l2-5" stroke="#2B1B12" stroke-width="2" stroke-linecap="round"></path>
+    <path d="M97 88q3 4 6 0" stroke="{{line}}" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+    <circle cx="68" cy="95" r="8" fill="#E8826A" opacity="0.4"></circle>
+    <circle cx="132" cy="95" r="8" fill="#E8826A" opacity="0.4"></circle>
+    <path d="M87 99q13 12 26 0q-13 5-26 0z" fill="#8E3B3B" stroke="#8E3B3B" stroke-width="3" stroke-linejoin="round"></path>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pose":{"editor":"enum","options":["wave","point","pray"],"default":"wave"},"outfit":{"editor":"enum","options":["dress","white","burgundy"],"default":"dress"},"covered":{"editor":"boolean","default":true},"coverStyle":{"editor":"enum","options":["scarf","lace","tied","cross"],"default":"scarf"},"coverColor":{"editor":"enum","options":["white","cream","blue","pink"],"default":"white"},"skin":{"editor":"enum","options":["light","medium","brown","deep"],"default":"medium"},"hair":{"editor":"enum","options":["curly","straight"],"default":"curly"},"eyes":{"editor":"enum","options":["round","almond"],"default":"round"},"size":{"editor":"int","default":300,"min":60,"max":600},"$preview":{"width":200,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pose = this.props.pose ?? 'wave';
+    const size = Number(this.props.size ?? 300);
+    const outfit = this.props.outfit ?? 'dress';
+    const covered = String(this.props.covered ?? 'true') !== 'false';
+    const cs = this.props.coverStyle ?? 'scarf';
+    const tones = { light: ['#EBC09E', '#D9A988', '#B9856A'], medium: ['#C68A5E', '#B57B52', '#A86E46'], brown: ['#A0673F', '#8E5A36', '#7A4A2A'], deep: ['#6E4429', '#5E3922', '#4A2C18'] };
+    const tone = tones[this.props.skin ?? 'medium'] || tones.medium;
+    return {
+      skin: tone[0], neck: tone[1], line: tone[2],
+      curly: (this.props.hair ?? 'curly') !== 'straight', straight: (this.props.hair ?? 'curly') === 'straight',
+      eyeRx: (this.props.eyes ?? 'round') === 'almond' ? 9 : 8, eyeRy: (this.props.eyes ?? 'round') === 'almond' ? 7 : 10, pupR: (this.props.eyes ?? 'round') === 'almond' ? 5 : 5.5,
+      box: 'width: ' + Math.round(size * 2 / 3) + 'px; height: ' + size + 'px;',
+      label: 'Girl guide, ' + pose + ', ' + outfit,
+      dress: outfit === 'white' ? '#FBFAF5' : outfit === 'burgundy' ? '#8E2C3C' : '#2A9D8F',
+      hem: outfit === 'white' ? '#D4A955' : outfit === 'burgundy' ? '#6E1F2D' : '#21867A',
+      sleeve: outfit === 'white' ? '#FBFAF5' : outfit === 'burgundy' ? '#F1E6D2' : '#2A9D8F',
+      cardigan: outfit === 'burgundy', veil: covered, longHair: !covered, lace: cs === 'lace', tied: cs === 'tied', crossed: cs === 'cross', coverOpacity: cs === 'lace' ? 0.9 : 1, coverColor: ({ white: '#FFFFFF', cream: '#F3E9D2', blue: '#CFE3F4', pink: '#F6D3DC' })[this.props.coverColor ?? 'white'] || '#FFFFFF',
+      wave: pose === 'wave', point: pose === 'point', pray: pose === 'pray', down: pose !== 'pray'
+    };
+  }
+}
+</script>
+</body>
+</html>
