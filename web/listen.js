@@ -2,7 +2,8 @@
    TEST ONLY for now. Nothing is recorded or sent anywhere; sound is turned into
    text on the device and then thrown away. */
 (function () {
-  const MODEL = 'Xenova/whisper-tiny.en', RATE = 16000, CHUNK = 6, OVERLAP = 1;
+  const MODEL = 'Xenova/whisper-tiny.en', RATE = 16000;
+  const WINDOW = 5, STEP = 2;   // every 2 seconds, listen again to the last 5 seconds, so it reacts quickly
   let worker = null, ready = false, loading = null, busy = false, ctx = null, stream = null, node = null, buf = [], bufLen = 0, t0 = 0, on = false, cb = {}, wake = null;
   const say = t => cb.status && cb.status(t);
 
@@ -34,7 +35,7 @@
   function send(samples, t) {
     let e = 0, n = 0; for (let i = 0; i < samples.length; i += 4) { e += samples[i] * samples[i]; n++; }
     if (Math.sqrt(e / n) < 0.006) { cb.quiet && cb.quiet(); return false; }
-    if (busy) { say('Still working on the last sound; skipped a piece.'); return false; }
+    if (busy) return false;
     busy = true; worker.postMessage({ type: 'audio', samples, t }, [samples.buffer]); return true;
   }
 
@@ -48,13 +49,15 @@
     say('Getting the hearing model (one time)...');
     await ensureWorker();
     on = true; t0 = performance.now(); buf = []; bufLen = 0;
-    const need = ctx.sampleRate * CHUNK, keepN = Math.floor(ctx.sampleRate * OVERLAP), rate = ctx.sampleRate;
+    const rate = ctx.sampleRate, winN = Math.floor(rate * WINDOW), stepN = Math.floor(rate * STEP);
+    let fresh = 0;
     node.onaudioprocess = e => {
       if (!on) return;
-      const d = new Float32Array(e.inputBuffer.getChannelData(0)); buf.push(d); bufLen += d.length;
-      if (bufLen < need) return;
+      const d = new Float32Array(e.inputBuffer.getChannelData(0)); buf.push(d); bufLen += d.length; fresh += d.length;
+      while (bufLen - buf[0].length >= winN) { bufLen -= buf[0].length; buf.shift(); }   // keep only the last few seconds
+      if (fresh < stepN || busy) return;            // if still working on the last piece, send as soon as it is free
+      fresh = 0;
       const all = new Float32Array(bufLen); let o = 0; for (const b of buf) { all.set(b, o); o += b.length; }
-      const keep = all.slice(all.length - keepN); buf = [keep]; bufLen = keep.length;
       send(resample(all, rate), (performance.now() - t0) / 1000);
     };
     try { wake = await navigator.wakeLock.request('screen'); } catch (e) { /* screen may sleep on this device */ }
@@ -80,11 +83,11 @@
     const ac = new (window.AudioContext || window.webkitAudioContext)();
     const audio = await ac.decodeAudioData(await (await fetch(url)).arrayBuffer());
     const mono = resample(audio.getChannelData(0), audio.sampleRate); ac.close();
-    const out = [], step = RATE * CHUNK, userText = cb.text;
-    for (let i = 0; i < mono.length; i += step) {
+    const out = [], step = RATE * STEP, userText = cb.text;
+    for (let i = 0; i + RATE < mono.length; i += step) {
       await new Promise(res => {
         cb.text = (x, t, ms) => { out.push({ t, text: x, ms }); userText && userText(x, t, ms); res(); };
-        busy = false; if (!send(mono.slice(i, i + step + RATE), i / RATE)) res();
+        busy = false; if (!send(mono.slice(Math.max(0, i + step - RATE * WINDOW), i + step), (i + step) / RATE)) res();
       });
     }
     cb.text = userText; return out;
