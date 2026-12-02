@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Girl outfit options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1300px; height: 600px; box-sizing: border-box; background: #F4F1EC; color: #1F1A17; font-family: Nunito, system-ui, sans-serif; padding: 40px 50px">
+  <div style="font-size: 34px; font-weight: 800">Demi: three outfit options</div>
+  <div style="margin-top: 6px; font-size: 17px; font-weight: 600; color: #5C524B">Kids pick a dress in settings. Demi always wears her head covering during the liturgy.</div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 24px">
+    <sc-for list="{{looks}}" as="t" hint-placeholder-count="3">
+      <div style="background: #1B2340; color: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; align-items: center">
+        <div style="align-self: stretch; font-size: 19px; font-weight: 800">{{t.name}}</div>
+        <div style="align-self: stretch; font-size: 14px; font-weight: 600; color: #C9D2EE">{{t.note}}</div>
+        <div style="margin-top: 10px"><dc-import name="Girl" pose="wave" outfit="{{t.id}}" size="320" hint-size="213px,320px"></dc-import></div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1300,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { looks: [
+      { id: 'dress', name: '1. Sunday dress', note: 'Teal dress, white collar, gold bow' },
+      { id: 'white', name: '2. White dress', note: 'White dress with a gold belt' },
+      { id: 'burgundy', name: '3. Dress and cardigan', note: 'Burgundy dress with a cream cardigan' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>
