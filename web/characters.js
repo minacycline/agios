@@ -153,29 +153,37 @@
         <circle cx="85" cy="150" r="2.5" fill="#B08A5A"/><circle cx="84" cy="170" r="2.5" fill="#B08A5A"/><circle cx="84" cy="190" r="2.5" fill="#B08A5A"/>`;
     }
     s += `<path d="M84 124Q100 140 116 124L110 134Q100 142 90 134Z" fill="#FFFFFF"/>`;
+    // Head covering: a light church veil (always worn during the liturgy).
+    // It rests on top of the hair and hangs loose to the shoulders. It does not wrap the face or the neck:
+    // the hair shows at the front and at the sides, and the neck and collar stay open.
+    const hairC = o.hair === 'straight' ? '#14100E' : '#2B1B12';
+    if (cs === 'tied') { // small scarf tied at the back: no hanging sides, two short ends behind one shoulder
+      s += `<path d="M140 104C150 108 158 118 160 130L150 126L152 138C144 130 138 120 136 108Z" fill="${cc}" ${veilEdge}/>
+        <path d="M47 66C43 28 72 10 100 10C128 10 157 28 153 66C154 80 150 92 144 100L56 100C50 92 46 80 47 66Z" fill="${cc}" ${veilEdge}/>`;
+    } else {
+      s += `<path d="M46 64C40 26 70 10 100 10C130 10 160 26 154 64C158 96 166 124 168 150q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0C134 130 136 112 140 96L60 96C64 112 66 130 64 150q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0C34 124 42 96 46 64Z" fill="${cc}" opacity="${cs === 'lace' ? 0.9 : 0.96}" ${veilEdge}/>
+        <path d="M40 142C42 120 46 98 50 80M160 142C158 120 154 98 150 80" fill="none" stroke="#000" stroke-opacity="0.16" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+        <path d="M54 144C56 126 56 110 56 100M146 144C144 126 144 110 144 100" fill="none" stroke="#000" stroke-opacity="0.07" stroke-width="2.5" stroke-linecap="round"/>`;
+    }
     s += arms(o, sleeve, null, skin, line, 20);
-    // Head covering, back layer (always worn during the liturgy)
-    s += `<path d="M44 70C40 30 70 14 100 14C130 14 160 30 156 70C160 100 166 130 164 158Q146 168 130 142C122 132 78 132 70 142Q54 168 36 158C34 130 40 100 44 70Z" fill="${cc}" opacity="${op}" ${veilEdge}/>
-      <path d="M48 96C46 120 46 140 42 154M152 96C154 120 154 140 158 154" fill="none" stroke="#000" stroke-opacity="0.08" stroke-width="3" stroke-linecap="round"/>`;
+    // hair falling beside the face, in front of the veil
+    s += o.hair === 'straight'
+      ? `<path d="M52 66C46 96 50 118 58 128L72 128L70 96L130 96L128 128L142 128C150 118 154 96 148 66Z" fill="${hairC}"/>`
+      : `<path d="M52 66C44 92 46 112 56 124C60 130 68 130 72 124L70 96L130 96L128 124C132 130 140 130 144 124C154 112 156 92 148 66Z" fill="${hairC}"/>`;
     s += `<rect x="92" y="112" width="16" height="16" rx="6" fill="${neck}"/>
       <ellipse cx="100" cy="74" rx="49" ry="47" fill="${skin}"/>`;
     if (o.hair === 'straight') {
-      s += `<path d="M50 76C42 34 70 20 100 22C130 20 158 34 150 76L150 60Q100 52 50 60Z" fill="#14100E"/>`;
+      s += `<path d="M50 78C42 34 70 20 100 22C130 20 158 34 150 78L149 60Q100 50 51 60Z" fill="${hairC}"/>`;
     } else {
-      s += `<path d="M50 74C42 34 70 20 100 22C132 20 158 36 150 74C146 58 138 48 128 44C116 56 92 60 70 52C62 58 54 64 50 74Z" fill="#2B1B12"/>`;
+      s += `<path d="M50 76C42 34 70 20 100 22C132 20 158 36 150 76C146 60 138 50 128 46C116 58 92 62 70 54C62 60 54 66 50 76Z" fill="${hairC}"/>`;
     }
-    // Head covering, front layer
-    s += `<path d="M48 74C46 34 74 16 100 16C126 16 154 34 152 74C144 52 124 40 100 40C76 40 56 52 48 74Z" fill="${cc}" opacity="${op}" ${veilEdge}/>`;
-    if (cs === 'lace') { // gold-trim veil: one solid gold line, no dots
-      s += `<path d="M52 68C58 50 78 44 100 44C122 44 142 50 148 68" fill="none" stroke="#C9A24A" stroke-width="2.5" stroke-linecap="round"/>`;
-    } else if (cs === 'tied') {
-      s += `<path d="M50 72C50 100 70 120 94 130L100 124C80 116 60 100 58 72Z" fill="${cc}" ${veilEdge}/>
-        <path d="M150 72C150 100 130 120 106 130L100 124C120 116 140 100 142 72Z" fill="${cc}" ${veilEdge}/>
-        <path d="M94 132L86 150L98 146ZM106 132L114 150L102 146Z" fill="${cc}" ${veilEdge}/>
-        <circle cx="100" cy="130" r="6" fill="${cc}" ${veilEdge}/>`;
+    // Veil, front edge: sits back on the crown so the hair shows under it
+    s += `<path d="M47 66C43 28 72 10 100 10C128 10 157 28 153 66C147 43 126 28 100 28C74 28 53 43 47 66Z" fill="${cc}" opacity="${cs === 'lace' ? 0.94 : 1}" ${veilEdge}/>`;
+    if (cs === 'lace') { // gold-trim veil: one solid gold line along the front edge
+      s += `<path d="M50 61C56 43 77 31 100 31C123 31 144 43 150 61" fill="none" stroke="#C9A24A" stroke-width="2.5" stroke-linecap="round"/>`;
     } else if (cs === 'cross') {
-      s += `<path d="M100 20v16M93 27h14" stroke="#B8892F" stroke-width="6" stroke-linecap="round"/>
-        <path d="M100 20v16M93 27h14" stroke="#E9C46A" stroke-width="3.5" stroke-linecap="round"/>`;
+      s += `<path d="M100 12.5v12M95 17.5h10" stroke="#B8892F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M100 12.5v12M95 17.5h10" stroke="#E9C46A" stroke-width="2.8" stroke-linecap="round"/>`;
     }
     s += `<path d="M71 62q9-5 18-1M111 61q9-4 18 1" stroke="#2B1B12" stroke-width="3" fill="none" stroke-linecap="round"/>`;
     s += eyes(o, 79);
