@@ -14,11 +14,10 @@
 
   function render(animate) {
     const s = sections[idx]; if (!s) return;
-    const kiroTurn = idx % 2 === 0;                    // both guides: take turns, one comment per stop
-    const o = { pose: s.pose, label: (kiroTurn ? 'Kiro' : 'Demi') };
+    const mode = window.AgiosGuide.get().mode;
+    const kiroTurn = mode === 'kiro' ? true : mode === 'demi' ? false : idx % 2 === 0;   // both: take turns, one comment per stop
     const g = $('jGuide');
-    g.innerHTML = kiroTurn ? G.kiro(Object.assign({ outfit: 'tonia', skin: 'medium' }, o))
-                           : G.demi(Object.assign({ outfit: 'dress', skin: 'light', coverStyle: 'scarf', coverColor: 'white' }, o));
+    g.innerHTML = window.AgiosGuide.draw(kiroTurn ? 'kiro' : 'demi', s.pose);
     g.classList.toggle('still', !!s.keep_still);
     $('jName').textContent = s.path_stop;
     $('jWho').textContent = kiroTurn ? 'Kiro' : 'Demi';
@@ -31,7 +30,7 @@
     if (say) { $('jSay').textContent = say.text; $('jSound').textContent = say.sound ? 'Say: ' + say.sound + (say.meaning ? '  (' + say.meaning + ')' : '') : ''; $('jSound').hidden = !say.sound; }
     [...$('jDots').children].forEach((d, i) => d.className = i < idx ? 'done' : i === idx ? 'now' : '');
     $('jPrevStop').hidden = idx === 0; $('jNextStop').hidden = idx === sections.length - 1;
-    $('jBack').disabled = idx === 0; $('jNext').disabled = idx === sections.length - 1;
+    $('jBack').disabled = idx === 0; $('jNext').textContent = idx === sections.length - 1 ? 'Finish' : 'Next';
     $('journey').setAttribute('aria-label', 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + s.path_stop);
     if (animate) { for (const [el, c] of [[g, 'walk'], [$('jBubble'), 'pop']]) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); } }
     sessionStorage.setItem('agiosStop', idx);
@@ -80,10 +79,12 @@
   }
   function manual(i) { setStop(i); if (tracker && window.AgiosListen.on) tracker.jump(idx); }
 
-  window.AgiosJourney = { load, setStop, get sections() { return sections; } };
+  function refresh() { if (!sections.length) return; idx = Math.min(sections.length - 1, Math.max(0, +(sessionStorage.getItem('agiosStop') || 0))); render(false); }
+  function stopListening() { if (window.AgiosListen.on) listen(); if (demoTimer) demo(); }
+  window.AgiosJourney = { load, setStop, refresh, stopListening, get sections() { return sections; } };
   document.addEventListener('DOMContentLoaded', () => {
     $('jBack').addEventListener('click', () => manual(idx - 1));
-    $('jNext').addEventListener('click', () => manual(idx + 1));
+    $('jNext').addEventListener('click', () => { if (idx === sections.length - 1) location.hash = 'end'; else manual(idx + 1); });
     $('jDemo').addEventListener('click', demo);
     $('jListen').addEventListener('click', listen);
     note(baseNote); load();
