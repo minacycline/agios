@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.9">
+<meta name="build" content="agios-web-0.10">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -116,12 +116,14 @@ button { font-family: inherit; }
 <section id="journey" class="screen journey" aria-label="Journey">
   <header class="j-top">
     <h2 class="j-name" id="jName"></h2>
+    <div class="j-hear" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="j-dots" id="jDots" aria-hidden="true"></div>
   </header>
   <div class="j-stage">
     <span class="j-stop prev" id="jPrevStop" aria-hidden="true"></span>
     <span class="j-stop now" aria-hidden="true"></span>
     <span class="j-stop next" id="jNextStop" aria-hidden="true"></span>
+    <div class="j-waves" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="j-guide" id="jGuide"></div>
   </div>
   <div class="j-words" aria-live="polite">
