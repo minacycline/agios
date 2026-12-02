@@ -1,0 +1,68 @@
+/* Journey screen. Shows one liturgy stop at a time.
+   Position comes from: the test buttons now; the servant screen and the
+   listener later (same setStop call). */
+(function () {
+  const G = window.AgiosGuides, $ = id => document.getElementById(id);
+  let sections = [], idx = 0, tracker = null, demoTimer = null;
+
+  async function load() {
+    const r = await fetch('../content/sections.json'); sections = (await r.json()).sections;
+    idx = Math.min(sections.length - 1, Math.max(0, +(sessionStorage.getItem('agiosStop') || 0)));
+    $('jDots').innerHTML = sections.map(() => '<i></i>').join('');
+    render(false);
+  }
+
+  function render(animate) {
+    const s = sections[idx]; if (!s) return;
+    const kiroTurn = idx % 2 === 0;                    // both guides: take turns, one comment per stop
+    const o = { pose: s.pose, label: (kiroTurn ? 'Kiro' : 'Demi') };
+    const g = $('jGuide');
+    g.innerHTML = kiroTurn ? G.kiro(Object.assign({ outfit: 'tonia', skin: 'medium' }, o))
+                           : G.demi(Object.assign({ outfit: 'dress', skin: 'light', coverStyle: 'scarf', coverColor: 'white' }, o));
+    g.classList.toggle('still', !!s.keep_still);
+    $('jName').textContent = s.path_stop;
+    $('jWho').textContent = kiroTurn ? 'Kiro' : 'Demi';
+    $('jLine').textContent = kiroTurn ? s.kiro_line : s.demi_line;
+    $('jLook').textContent = s.look_up;
+    $('jTurnLabel').textContent = s.think_about ? 'Think about' : 'Your turn';
+    $('jTurn').textContent = s.think_about || s.your_turn;
+    const say = s.say_it_with_me;
+    $('jSayBox').hidden = !say;
+    if (say) { $('jSay').textContent = say.text; $('jSound').textContent = say.sound ? 'Say: ' + say.sound + (say.meaning ? '  (' + say.meaning + ')' : '') : ''; $('jSound').hidden = !say.sound; }
+    [...$('jDots').children].forEach((d, i) => d.className = i < idx ? 'done' : i === idx ? 'now' : '');
+    $('jPrevStop').hidden = idx === 0; $('jNextStop').hidden = idx === sections.length - 1;
+    $('jBack').disabled = idx === 0; $('jNext').disabled = idx === sections.length - 1;
+    $('journey').setAttribute('aria-label', 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + s.path_stop);
+    if (animate) { for (const [el, c] of [[g, 'walk'], [$('jBubble'), 'pop']]) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); } }
+    sessionStorage.setItem('agiosStop', idx);
+  }
+
+  function setStop(i, why) {
+    i = Math.max(0, Math.min(sections.length - 1, i)); if (i === idx) return;
+    idx = i; render(true); if (why) note(why);
+  }
+  function note(t) { $('jNote').textContent = t; }
+  const baseNote = 'Test version. Words are drafts, not yet approved by Abouna.';
+
+  // Pretend liturgy: plays a made-up transcript through the real listener logic.
+  async function demo() {
+    if (demoTimer) { clearInterval(demoTimer); demoTimer = null; $('jDemo').textContent = 'Play pretend liturgy'; note(baseNote); return; }
+    const [cues, lines] = await Promise.all([fetch('../listener/cues.json').then(r => r.json()), fetch('../listener/demo_transcript.json').then(r => r.json())]);
+    tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues });
+    idx = 0; render(true); let k = 0; $('jDemo').textContent = 'Stop pretend liturgy';
+    demoTimer = setInterval(() => {
+      const l = lines.lines[k++]; if (!l) { clearInterval(demoTimer); demoTimer = null; $('jDemo').textContent = 'Play pretend liturgy'; note('Pretend liturgy finished.'); return; }
+      const r = tracker.feed(l.text, l.t);
+      note('Pretend hearing: "' + l.text + '"' + (r.moved ? '' : '  (staying)'));
+      if (r.moved) setStop(r.index);
+    }, 2600);
+  }
+
+  window.AgiosJourney = { load, setStop };
+  document.addEventListener('DOMContentLoaded', () => {
+    $('jBack').addEventListener('click', () => setStop(idx - 1));
+    $('jNext').addEventListener('click', () => setStop(idx + 1));
+    $('jDemo').addEventListener('click', demo);
+    note(baseNote); load();
+  });
+})();
