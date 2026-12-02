@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.2">
+<meta name="build" content="agios-web-0.4">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -117,13 +117,14 @@ button { font-family: inherit; }
   </div>
   <footer class="j-test">
     <button type="button" id="jBack" aria-label="Back one stop">Back</button>
-    <div class="mid"><button type="button" id="jDemo">Play pretend liturgy</button><div class="j-note" id="jNote"></div></div>
+    <div class="mid"><div class="pair"><button type="button" id="jListen">Listen (test)</button><button type="button" id="jDemo">Pretend</button></div><div class="j-note" id="jNote"></div></div>
     <button type="button" id="jNext" aria-label="Next stop">Next</button>
   </footer>
 </section>
 
 <script src="characters.js"></script>
 <script src="../listener/tracker.js"></script>
+<script src="listen.js"></script>
 <script src="journey.js"></script>
 <script>
 (function () {
