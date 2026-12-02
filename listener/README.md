@@ -10,4 +10,6 @@ Hears the liturgy and works out which part is happening (BUILD.md Section 3.1).
 | run.js | Reads heard text, logs every decision, prints moves. | Yes, with piped text |
 | listen.py | Microphone to text with free local Whisper. | NOT yet tested on real audio |
 
+Also: the app's "Listen (test)" button (web/listen.js) runs Whisper inside the device's browser and feeds this tracker. Tested 2026-12-02 on desktop Chrome with a public speech clip (about 2 s per 6 s of sound); not yet tested with a real microphone, on an iPhone or iPad, or in church.
+
 Not built yet: test runner for real recordings, sending moves to the devices (relay).
