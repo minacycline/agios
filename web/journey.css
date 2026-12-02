@@ -5,7 +5,7 @@
 .j-top { text-align: center; }
 .j-name { margin: 0; font-size: clamp(24px, 4.4vmin, 40px); font-weight: 900; color: var(--gold); line-height: 1.1; text-wrap: balance; }
 .j-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
-.j-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--path); }
+.j-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--path); transition: background .22s ease, transform .22s ease; }
 .j-dots i.done { background: #8E9BC9; }
 .j-dots i.now { background: var(--gold); transform: scale(1.35); }
 
@@ -16,16 +16,61 @@
 .j-stop.now { left: 50%; margin-left: -15px; width: 30px; height: 30px; bottom: -5px; background: var(--gold); border-color: var(--white); }
 .j-guide { position: relative; z-index: 1; height: 100%; max-height: 46vh; aspect-ratio: 2 / 3; }
 .j-guide .guide { width: 100%; height: 100%; display: block; overflow: visible; }
-.j-guide.walk { animation: walkin 1.7s cubic-bezier(.3, .7, .3, 1) both; }
-@keyframes walkin { from { transform: translateX(-70%); opacity: 0; } 35% { opacity: 1; } to { transform: none; opacity: 1; } }
-.j-guide.still .eyes { animation: none; }
+.j-guide .guide { transform-origin: 50% 100%; animation: breathe 5s ease-in-out infinite; }
+.j-guide.still .eyes, .j-guide.still .guide { animation: none; }
+.j-guide.duo { aspect-ratio: 4 / 3; display: flex; height: auto; width: min(100%, 61vh); max-height: 100%; }
+.j-guide.duo .guide { width: 50%; }
+.j-guide.duo .guide + .guide { animation-delay: 1.4s; }
+
+/* ---------- Listening look ---------- */
+/* Small sound bars by the title: they rise with the sound in the room, so you can see it is hearing. */
+.j-hear { display: none; justify-content: center; align-items: center; gap: 4px; height: 18px; margin-top: 6px; }
+.journey.mic .j-hear { display: flex; }
+.j-hear i { width: 5px; height: 18px; border-radius: 3px; background: var(--gold); opacity: .85; transform: scaleY(calc(.16 + var(--lvl, 0) * var(--k, .6))); transition: transform .14s ease-out; }
+.j-hear i:nth-child(1), .j-hear i:nth-child(5) { --k: .45; } .j-hear i:nth-child(2), .j-hear i:nth-child(4) { --k: .7; } .j-hear i:nth-child(3) { --k: .84; }
+/* While finding our place: the guides lean in a little and soft sound rings come toward them. */
+.j-waves { display: none; position: absolute; left: 50%; bottom: 46%; width: 0; height: 0; }
+.journey.waiting .j-waves { display: block; }
+.j-waves i { position: absolute; left: 50%; top: 50%; width: var(--ring, min(78vw, 50vh)); height: var(--ring, min(78vw, 50vh)); margin: calc(var(--ring, min(78vw, 50vh)) / -2) 0 0 calc(var(--ring, min(78vw, 50vh)) / -2); border-radius: 50%; border: 3px solid var(--gold); opacity: 0; animation: ringin 2.7s ease-in infinite; }
+.j-waves i:nth-child(2) { animation-delay: .9s; } .j-waves i:nth-child(3) { animation-delay: 1.8s; }
+@keyframes ringin { 0% { transform: scale(1); opacity: 0; } 25% { opacity: .3; } 100% { transform: scale(.4); opacity: 0; } }
+.journey.waiting .j-guide { animation: lean 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+/* The hand at the ear moves a tiny bit, like someone trying hard to hear. */
+.journey.waiting .hear-arm { transform-box: fill-box; transform-origin: 0% 100%; animation: cup 2.4s ease-in-out infinite; }
+@keyframes cup { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+@keyframes lean { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+
+/* ---------- Travel: a short, calm move to the new stop ---------- */
+.j-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 7px; height: 6px; border-radius: 3px; opacity: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 20px, rgba(255, 255, 255, .5) 20px 34px); background-size: 34px 6px; }
+.journey.mv .j-stage::after { animation: road .75s ease-out both; }
+.journey.mv.back .j-stage::after { animation-direction: reverse; }
+.journey.mv.far .j-stage::after { animation-duration: .9s; }
+@keyframes road { 0% { background-position-x: 0; opacity: 0; } 20% { opacity: 1; } 75% { opacity: 1; } 100% { background-position-x: -238px; opacity: 0; } }
+.journey.mv .j-stop { animation: stopin .7s cubic-bezier(.2, .8, .3, 1) both; }
+.journey.mv.back .j-stop { animation-name: stopinb; }
+@keyframes stopin { from { transform: translateX(min(38vw, 300px)); opacity: 0; } 40% { opacity: 1; } to { transform: none; } }
+@keyframes stopinb { from { transform: translateX(max(-38vw, -300px)); opacity: 0; } 40% { opacity: 1; } to { transform: none; } }
+.journey.mv .j-guide { animation: stepin .8s cubic-bezier(.3, .7, .3, 1) both; }
+.journey.mv.back .j-guide { animation-name: stepinb; }
+@keyframes stepin { 0% { transform: translate(-34%, 0); opacity: 0; } 22% { transform: translate(-24%, -2.4%); opacity: 1; } 45% { transform: translate(-13%, 0); } 68% { transform: translate(-5%, -1.6%); } 100% { transform: none; } }
+@keyframes stepinb { 0% { transform: translate(34%, 0); opacity: 0; } 22% { transform: translate(24%, -2.4%); opacity: 1; } 45% { transform: translate(13%, 0); } 68% { transform: translate(5%, -1.6%); } 100% { transform: none; } }
+/* It heard this part: one soft gold ring opens from the stop. */
+.j-stop.now::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 4px solid var(--gold); opacity: 0; }
+.journey.mv.heard .j-stop.now::after { animation: heard 1.1s .35s ease-out both; }
+@keyframes heard { from { transform: scale(1); opacity: .9; } to { transform: scale(4.2); opacity: 0; } }
+.journey.mv .j-name { animation: namein .45s ease-out both; }
+@keyframes namein { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+.journey.mv .bubble { animation: pop .4s .18s cubic-bezier(.3, 1.2, .5, 1) both; }
+.journey.mv .j-row .card, .journey.mv .say { animation: rise .4s .3s ease-out both; }
+.journey.mv .j-row .card + .card { animation-delay: .38s; } .journey.mv .say { animation-delay: .46s; }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 .j-words { display: grid; gap: 10px; align-content: start; }
 .bubble { position: relative; background: var(--white); color: var(--ink); border-radius: 24px; padding: 14px 18px; }
 .bubble::before { content: ""; position: absolute; top: -10px; left: 50%; margin-left: -11px; border: 11px solid transparent; border-top: 0; border-bottom-color: var(--white); }
 .bubble .who { display: block; font-size: 15px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; color: #5A668F; }
 .bubble p { margin: 2px 0 0; font-size: clamp(22px, 3.3vmin, 30px); font-weight: 800; line-height: 1.28; }
-.bubble.pop { animation: pop .45s .9s cubic-bezier(.3, 1.2, .5, 1) both; }
 @keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
 .j-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .card { border-radius: 20px; padding: 10px 14px; font-size: clamp(20px, 3vmin, 26px); font-weight: 800; line-height: 1.25; }
@@ -62,6 +107,8 @@
   .j-test button { min-height: 44px; } .j-test .mid button { min-height: 36px; } .j-note { height: 2.5em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .j-guide.walk { animation: fadein .6s both; } .bubble.pop { animation: fadein .4s both; }
+  .journey.mv .j-guide, .journey.mv .bubble, .journey.mv .j-name, .journey.mv .j-row .card, .journey.mv .say { animation: fadein .35s both; }
+  .journey.mv .j-stop, .journey.mv .j-stage::after, .journey.mv.heard .j-stop.now::after, .j-waves i, .journey.waiting .j-guide, .journey.waiting .hear-arm, .j-guide .guide { animation: none; }
+  .j-dots i, .j-hear i { transition: none; }
   @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 }
