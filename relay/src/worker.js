@@ -48,11 +48,18 @@ export class Room extends DurableObject {
       this.ctx.acceptWebSocket(pair[1]);
       pair[1].serializeAttachment({ servant: false });
       pair[1].send(JSON.stringify(Object.assign({ t: 'state' }, await this.state())));
+      this.tell();
       return new Response(null, { status: 101, webSocket: pair[0] });
     }
     return json({ ok: false, why: 'not found' }, 404);
   }
 
+  // Tell every servant device how many devices are connected now (sending is free; children's devices are not told).
+  tell(gone) {
+    const all = this.ctx.getWebSockets().filter(w => w !== gone), who = all.map(w => { try { return (w.deserializeAttachment() || {}).servant; } catch (e) { return false; } });
+    const text = JSON.stringify({ t: 'ack', devices: all.length, servants: who.filter(Boolean).length });
+    all.forEach((w, i) => { if (who[i]) { try { w.send(text); } catch (e) {} } });
+  }
   send(o, only) {
     const text = JSON.stringify(o);
     for (const ws of this.ctx.getWebSockets()) { if (only && ws !== only) continue; try { ws.send(text); } catch (e) {} }
@@ -69,7 +76,8 @@ export class Room extends DurableObject {
       if (!ok) { lock.n++; if (lock.n >= TRIES) { lock.n = 0; lock.until = Date.now() + LOCK_MS; } await this.ctx.storage.put('lock', lock); return this.send({ t: 'auth', ok: false, why: lock.until > Date.now() ? 'wait' : 'wrong' }, ws); }
       if (lock.n) await this.ctx.storage.put('lock', { n: 0, until: 0 });
       ws.serializeAttachment({ servant: true });
-      return this.send({ t: 'auth', ok: true, devices: this.ctx.getWebSockets().length }, ws);
+      this.send({ t: 'auth', ok: true, devices: this.ctx.getWebSockets().length }, ws);
+      return this.tell();
     }
     if (!who.servant) return;                                  // children's devices can never move the room
     const s = await this.state();
@@ -78,7 +86,7 @@ export class Room extends DurableObject {
       await this.ctx.storage.put('state', next);
       if (!s.at || Date.now() - s.at > DAY) await this.ctx.storage.setAlarm(Date.now() + KEEP_MS);   // push the clean-up date forward, at most once a day
       this.send(Object.assign({ t: 'state' }, next));
-      return this.send({ t: 'ack', devices: this.ctx.getWebSockets().length }, ws);
+      return this.tell();
     }
     if (m.t === 'end') {
       const next = { stop: s.stop, live: false, ended: true, n: s.n + 1, at: Date.now(), lang: s.lang };
@@ -90,7 +98,7 @@ export class Room extends DurableObject {
       await this.ctx.storage.put('state', next);
       return this.send(Object.assign({ t: 'state' }, next));
     }
-    if (m.t === 'count') return this.send({ t: 'ack', devices: this.ctx.getWebSockets().length }, ws);
+    if (m.t === 'count') return this.tell();
   }
   // Clean-up: a church link that nobody used for a very long time is removed, so old rooms do not pile up.
   async alarm() {
@@ -99,7 +107,7 @@ export class Room extends DurableObject {
     for (const ws of this.ctx.getWebSockets()) { try { ws.close(1000, 'closed'); } catch (e) {} }
     await this.ctx.storage.deleteAll();
   }
-  webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code, 'bye'); } catch (e) {} }
+  webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code, 'bye'); } catch (e) {} this.tell(ws); }
   webSocketError(ws) { try { ws.close(1011, 'error'); } catch (e) {} }
 }
 
