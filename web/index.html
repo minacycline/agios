@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.23">
+<meta name="build" content="agios-web-0.24">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -66,6 +66,10 @@ button { font-family: inherit; }
   .guide-wrap { height: min(74vh, calc((57vw - 120px) * 0.75)); }
   .go-row { grid-column: 2; grid-row: 2; align-self: start; margin-top: 28px; }
 }
+@media (orientation: landscape) and (max-height: 500px) {
+  .go-row { margin-top: 10px; gap: 6px; flex-direction: row; flex-wrap: wrap; justify-content: center; } .go-row .go { flex-basis: 100%; }
+  .go2 { min-height: 44px; font-size: 16px; padding: 0 16px; } .go3 { min-height: 40px; font-size: 15px; } .s-church { flex-basis: 100%; font-size: 13px; }
+}
 
 /* ---------- Gentle idle life: blink and slow breathing only ---------- */
 .guide .eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
@@ -97,6 +101,7 @@ button { font-family: inherit; }
   <div class="go-row">
     <button class="go" id="go" type="button" aria-label="Hineni! Here I am. Start.">Hineni!<small>Here I am</small></button>
     <button class="go2" id="goHome" type="button">Practice at home</button>
+    <button class="go2 go-remote" id="goRemote" type="button" hidden>Servant remote</button>
     <button class="go3" id="goJoin" type="button" hidden>Join your church</button>
     <p class="s-church" id="sChurch" hidden></p>
   </div>
@@ -116,6 +121,24 @@ button { font-family: inherit; }
   <div class="e-card ride"><b>For the ride home</b><p>What was your favorite part of the Liturgy today?</p></div>
   <button type="button" class="big-btn" id="eAgain">Start again</button>
   <div class="e-draft">Test version. Words are drafts, not yet approved by Abouna.</div>
+</section>
+
+<section id="remote" class="screen remote" aria-label="Servant remote">
+  <header class="rm-top"><button type="button" class="rm-small" id="rmHome">Home</button><b id="rmChurch"></b><button type="button" class="rm-small" id="rmMore" aria-expanded="false">More</button></header>
+  <p class="rm-status" id="rmStatus" aria-live="polite"></p>
+  <div class="rm-main">
+  <div class="rm-more" id="rmMoreBox" hidden>
+    <button type="button" id="rmSign">Door sign for families</button>
+    <button type="button" id="rmCopy">Copy the family link</button>
+    <button type="button" id="rmChild">See what the children see</button>
+    <button type="button" id="rmEnd">End the Liturgy for everyone</button>
+  </div>
+  <div class="rm-now"><span id="rmNum"></span><h2 id="rmName"></h2></div>
+  <button type="button" class="rm-nudge" id="rmNudge" hidden>Still on this stop? Tap here if yes.</button>
+  <button type="button" class="big-btn rm-next" id="rmNext">Start the Liturgy</button>
+  <button type="button" class="rm-back" id="rmBack">Back one stop</button>
+  </div>
+  <ol class="rm-list" id="rmList" aria-label="All stops. Tap one to jump there."></ol>
 </section>
 
 <section id="journey" class="screen journey" aria-label="Journey">
@@ -210,6 +233,7 @@ button { font-family: inherit; }
   <p>Scan with your phone's camera.</p>
   <p class="qr-or">Or open Agios, tap "Join your church" and type</p>
   <b class="qr-code" id="qrCode"></b>
+  <button type="button" class="r-close" id="qrPrint">Print as a door sign</button>
   <button type="button" class="r-close" id="qrClose">Close</button>
 </div>
 
@@ -252,6 +276,7 @@ button { font-family: inherit; }
 <script src="listen.js"></script>
 <script src="qr.js"></script>
 <script src="relay.js"></script>
+<script src="remote.js"></script>
 <script src="journey.js"></script>
 <script src="grown.js"></script>
 <script>
@@ -269,24 +294,31 @@ button { font-family: inherit; }
   // The guide is picked one time. After that the start buttons go straight to the journey.
   function begin() { sessionStorage.removeItem('agiosGuideEdit'); if (window.AgiosGuide.chosen()) { sessionStorage.setItem('agiosStop', 0); location.hash = 'journey'; } else location.hash = 'guide'; }
     function route() {
-    const id = ['guide', 'journey', 'end'].indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'start';
+    let id = ['guide', 'journey', 'end', 'remote'].indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'start';
+    if (id === 'remote' && !window.AgiosRelay.leading()) id = 'start';   // the remote is only for a device that holds the servant code
+    if (id !== 'remote') window.AgiosRemote.close();
     if (id !== 'journey') { window.AgiosJourney.leave(); window.AgiosJourney.closeMap(); if (window.AgiosGrown) window.AgiosGrown.close(); }
     if (id === 'guide') { window.AgiosGuide.render(); document.getElementById('gGo').textContent = window.AgiosGuide.editing() ? 'Done' : "Let's go!"; document.querySelector('#guide h2').textContent = window.AgiosGuide.editing() ? 'Change your guide' : 'Pick your guide!'; }
     else sessionStorage.removeItem('agiosGuideEdit');
     if (id === 'journey') { const keep = sessionStorage.getItem('agiosKeep') === '1'; sessionStorage.removeItem('agiosKeep'); window.AgiosJourney.refresh(true, keep); }
     if (id === 'end') window.AgiosGuide.showEnd();
+    if (id === 'remote') window.AgiosRemote.open();
     churchLine(); show(id);
   }
   // Church link: say on the start screen which church this device follows.
   const R = window.AgiosRelay;
-  function churchLine() { const c = R.code(), el = document.getElementById('sChurch'); el.hidden = !c; if (c) el.textContent = 'Church code: ' + c + (R.leading() ? ' (servant device)' : ''); document.getElementById('goJoin').hidden = !R.enabled() || !!c; }
+  function churchLine() { const c = R.code(), el = document.getElementById('sChurch'); el.hidden = !c; if (c) el.textContent = 'Church code: ' + c + (R.leading() ? ' (servant device)' : ''); document.getElementById('goJoin').hidden = !R.enabled() || !!c; document.getElementById('goRemote').hidden = !R.leading(); }
   // Join your church: a family types the church code one time. No PIN needed, because a child's device can only follow.
   const J = id => document.getElementById(id);
   J('goJoin').addEventListener('click', () => { J('join').hidden = false; J('joinCode').value = ''; J('joinMsg').textContent = ''; J('joinCode').focus(); });
-  J('joinCancel').addEventListener('click', () => { J('join').hidden = true; });
+  const asked = () => { try { localStorage.setItem('agiosAsked', '1'); } catch (e) {} };
+  J('joinCancel').addEventListener('click', () => { J('join').hidden = true; asked(); });
+  J('goRemote').addEventListener('click', () => { location.hash = 'remote'; });
+  J('qrPrint').addEventListener('click', () => { document.documentElement.classList.add('sign-print'); window.print(); });
+  addEventListener('afterprint', () => document.documentElement.classList.remove('sign-print'));
   J('joinForm').addEventListener('submit', async e => {
     e.preventDefault(); J('joinOk').disabled = true; J('joinMsg').textContent = 'One moment...';
-    try { await R.join(J('joinCode').value); J('join').hidden = true; churchLine(); }
+    try { await R.join(J('joinCode').value); J('join').hidden = true; asked(); churchLine(); }
     catch (err) { J('joinMsg').textContent = /fetch|network|load/i.test(String(err.message)) ? 'The church link cannot be reached right now.' : err.message; }
     J('joinOk').disabled = false;
   });
@@ -296,7 +328,9 @@ button { font-family: inherit; }
     J('qrPic').innerHTML = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); J('qrCode').textContent = R.code(); J('qr').hidden = false;
   };
   J('qrClose').addEventListener('click', () => { J('qr').hidden = true; });
-  R.fromLink.then(churchLine); window.AgiosChurchLine = churchLine;
+  // First time only: ask if this device should join a church. "Not now" is remembered. The button stays on this screen.
+  R.fromLink.then(() => { churchLine(); let was = null; try { was = localStorage.getItem('agiosAsked'); } catch (e) {} if (R.enabled() && !R.code() && !was && !location.hash.slice(1)) J('goJoin').click(); });
+  window.AgiosChurchLine = churchLine;
   window.addEventListener('hashchange', route);
   route();
 
