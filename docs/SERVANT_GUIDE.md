@@ -50,7 +50,7 @@ This is the one screen a servant needs on Sunday. It shows on the first screen o
 
 ## Church link (when it is switched on)
 - One servant's taps move every device in the same church. No hearing is needed, so Coptic, Arabic and English all work the same.
-- **Start a church link** (grown-up area): choose a 6 number servant code. The app shows a 6 letter church code.
+- **Start a church link** (grown-up area): choose a 4 number servant code. The app shows a 4 letter church code.
 - **Show the code for families:** a big QR code on your screen. A parent scans it with the phone camera and the child's device is joined. The church code is shown in letters under it too.
 - **Copy the family link:** send it to the families. Opening it one time joins that device to your church.
 - Families can also tap **Join your church** on the first screen and type the church code. No PIN is needed for that, because a child's device can only follow.
