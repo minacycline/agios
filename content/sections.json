@@ -9,17 +9,13 @@
     "deacon",
     "people"
    ],
-   "posture": "stand",
-   "pose": "point",
-   "kiro_line": "Abouna chooses the best bread, the Lamb, to offer to God for us.",
-   "demi_line": "Abouna picks one perfect bread and carries it around the altar with joy.",
-   "look_up": "Look at Abouna choosing the bread.",
-   "your_turn": "Stand and sing along.",
-   "say_it_with_me": {
-    "text": "Kyrie eleison",
-    "sound": "KEE-ree-eh eh-LAY-ee-son",
-    "meaning": "Lord, have mercy"
-   },
+   "posture": "bow",
+   "pose": "pray",
+   "kiro_line": "Abouna chooses the bread, called the Lamb, to offer to God for us.",
+   "demi_line": "Abouna raises the Lamb and carries it around the altar, and we bow.",
+   "look_up": "Look at Abouna carrying the Lamb.",
+   "your_turn": "Bow your head as the Lamb goes by.",
+   "say_it_with_me": null,
    "think_about": null,
    "keep_still": false,
    "order": 1,
@@ -30,9 +26,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: offering of the Lamb, the circuit",
+     "S3 Southern Diocese Grade 11, Liturgy of the Catechumens: priest raises the Lamb and circles the altar; people bow and sing"
+    ],
+    "not_in_diocese_pages": [
+     "That the bread chosen is \"the Lamb\" wording for kids"
+    ]
+   }
   },
   {
    "id": "thanksgiving",
@@ -63,9 +68,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: Prayer of Thanksgiving, then Absolution and Intercessions"
+    ],
+    "not_in_diocese_pages": [
+     "Posture \"stand and bow your head\"",
+     "Response \"Amen\""
+    ]
+   }
   },
   {
    "id": "pauline",
@@ -90,9 +104,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: readings in this order",
+     "S3 Southern Diocese Grade 11, Liturgy of the Catechumens: read while the priest prays"
+    ],
+    "not_in_diocese_pages": [
+     "Posture \"sit\" (S3 gives no posture for the readings)"
+    ]
+   }
   },
   {
    "id": "catholic",
@@ -117,9 +140,19 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: readings in this order",
+     "S3 Southern Diocese Grade 11, Liturgy of the Catechumens: read while the priest prays",
+     "S3 Southern Diocese Grade 11, Liturgy of the Catechumens: letters of James, Peter, Jude or John"
+    ],
+    "not_in_diocese_pages": [
+     "Posture \"sit\" (S3 gives no posture for the readings)"
+    ]
+   }
   },
   {
    "id": "acts",
@@ -144,9 +177,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: readings in this order",
+     "S3 Southern Diocese Grade 11, Liturgy of the Catechumens: read while the priest prays"
+    ],
+    "not_in_diocese_pages": [
+     "Posture \"sit\" (S3 gives no posture for the readings)"
+    ]
+   }
   },
   {
    "id": "synaxarion",
@@ -171,9 +213,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: Synaxarium, saints of the day",
+     "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
+    ],
+    "not_in_diocese_pages": [
+     "Posture \"sit\""
+    ]
+   }
   },
   {
    "id": "trisagion",
@@ -202,9 +253,19 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S3 Southern Diocese Grade 11, Liturgy of the Catechumens: Trisagion comes after the Synaxarium, before the Gospel prayer"
+    ],
+    "not_in_diocese_pages": [
+     "Meaning of \"Agios O Theos\" (Holy God)",
+     "Posture \"stand\"",
+     "That the people sing it"
+    ]
+   }
   },
   {
    "id": "gospel",
@@ -235,9 +296,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: Holy Gospel with prayer and Psalm",
+     "S3 Southern Diocese Grade 11, Liturgy of the Catechumens: deacon tells the people to stand and listen"
+    ],
+    "not_in_diocese_pages": [
+     "Response \"Glory to You, O Lord\""
+    ]
+   }
   },
   {
    "id": "sermon",
@@ -248,7 +318,7 @@
    "posture": "sit",
    "pose": "listen",
    "kiro_line": "Abouna is teaching us now. Listen closely!",
-   "demi_line": "Abouna is teaching us now. Listen closely!",
+   "demi_line": "Abouna helps us see how to live what we just heard in the Gospel.",
    "look_up": "Look at Abouna.",
    "your_turn": "Sit and listen.",
    "say_it_with_me": null,
@@ -262,9 +332,16 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [],
+    "not_in_diocese_pages": [
+     "Whole stop: no Diocese page lists the sermon or where it comes",
+     "Posture \"sit\""
+    ]
+   }
   },
   {
    "id": "litanies",
@@ -295,9 +372,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: supplications for the Church, the fathers, the congregations, after the Gospel"
+    ],
+    "not_in_diocese_pages": [
+     "Response \"Lord, have mercy\"",
+     "Posture \"stand\""
+    ]
+   }
   },
   {
    "id": "creed",
@@ -326,9 +412,17 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: the Creed after the supplications"
+    ],
+    "not_in_diocese_pages": [
+     "Posture \"stand\""
+    ]
+   }
   },
   {
    "id": "reconciliation",
@@ -355,9 +449,17 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: Prayer of Reconciliation after the Creed"
+    ],
+    "not_in_diocese_pages": [
+     "Greeting your neighbors"
+    ]
+   }
   },
   {
    "id": "anaphora",
@@ -387,9 +489,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: Holy Holy Holy",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: Anaphora and Sanctus"
+    ],
+    "not_in_diocese_pages": [
+     "Posture \"stand\""
+    ]
+   }
   },
   {
    "id": "institution",
@@ -419,9 +530,19 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: crossing the offerings",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: Story of Salvation and Institution"
+    ],
+    "not_in_diocese_pages": [
+     "Response \"Amen. We believe.\" (S2 gives no people's answer here)",
+     "Posture \"stand very still\""
+    ]
+   }
   },
   {
    "id": "epiclesis",
@@ -448,10 +569,17 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ],
-   "decided": "Kneel. Decided by Mina on 2026-12-02 (matches the Diocese lesson)."
+   "decided": "Kneel. Decided by Mina on 2026-12-02 (matches the Diocese lesson).",
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: \"ALL now kneel and worship\""
+    ],
+    "not_in_diocese_pages": []
+   }
   },
   {
    "id": "commemoration",
@@ -482,9 +610,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: prayers for unity, fathers, priests, the place, waters and crops, offerings; memory of the saints",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: seven litanies, saints, diptych"
+    ],
+    "not_in_diocese_pages": [
+     "Response \"Lord, have mercy\""
+    ]
+   }
   },
   {
    "id": "fraction",
@@ -493,14 +630,14 @@
     "priest",
     "people"
    ],
-   "posture": "stand",
+   "posture": "kneel",
    "pose": "pray",
    "kiro_line": "Abouna carefully breaks the holy Bread, then we pray the Our Father together.",
    "demi_line": "We pray the prayer Jesus taught us, and we call God our Father.",
    "look_up": "Look at Abouna's hands.",
-   "your_turn": "Stand and pray out loud.",
+   "your_turn": "Kneel when Abouna holds up the Holy Body. Then pray the Our Father out loud.",
    "say_it_with_me": {
-    "text": "Our Father who art in heaven",
+    "text": "Lord, have mercy",
     "sound": null,
     "meaning": null
    },
@@ -514,10 +651,20 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
    ],
-   "ask_abouna": "The Diocese lesson says people kneel to worship before the Fraction, then all say the Our Father. Is 'Stand and pray out loud' right for the Our Father?"
+   "ask_abouna": "S2: people kneel at \"the Holy Body\" and say \"Lord have mercy\" at the crossing; all say the Lord's Prayer aloud, but S2 gives no posture for it. Do the children stand up again for the Our Father?",
+   "checked": {
+    "confirmed_by_diocese": [
+     "S2 Southern Diocese lesson, Liturgy of the Believers: people kneel at \"the Holy Body\"",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: people say \"Lord have mercy\" at the crossing",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: all say the Lord's Prayer aloud"
+    ],
+    "not_in_diocese_pages": [
+     "Posture during the Our Father"
+    ]
+   }
   },
   {
    "id": "confession",
@@ -530,14 +677,10 @@
    "posture": "bow",
    "pose": "pray",
    "kiro_line": "Abouna says he believes this is truly the Body and Blood of Jesus.",
-   "demi_line": "We answer with our whole hearts that we believe it too.",
+   "demi_line": "The deacon answers for all of us that we believe it too.",
    "look_up": "Bow your head toward the altar.",
-   "your_turn": "Bow your head.",
-   "say_it_with_me": {
-    "text": "Amen. I believe.",
-    "sound": null,
-    "meaning": null
-   },
+   "your_turn": "Bow your head and listen.",
+   "say_it_with_me": null,
    "think_about": null,
    "keep_still": true,
    "order": 18,
@@ -548,9 +691,16 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S2 Southern Diocese lesson, Liturgy of the Believers: \"Bow your heads\" means heads only, not kneeling",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: priest confesses the faith, the deacon answers for the people"
+    ],
+    "not_in_diocese_pages": []
+   }
   },
   {
    "id": "communion",
@@ -577,9 +727,18 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: Psalm 150 and hymns sung during Communion",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: Communion given to all"
+    ],
+    "not_in_diocese_pages": [
+     "\"Stay close to your family\""
+    ]
+   }
   },
   {
    "id": "dismissal",
@@ -591,7 +750,7 @@
    "posture": "stand",
    "pose": "wave",
    "kiro_line": "Abouna blesses us, and we carry God's love home with us today.",
-   "demi_line": "The Liturgy is finishing, and Abouna gives us blessed bread to share.",
+   "demi_line": "Abouna sprinkles blessed water on us and gives out the blessed bread.",
    "look_up": "Look at Abouna giving the blessing.",
    "your_turn": "Bow for the blessing.",
    "say_it_with_me": {
@@ -609,9 +768,19 @@
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (order checked against Southern Diocese pages on 2026-12-02)",
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
     "Kid wording is Claude's own draft. Not yet approved by Abouna."
-   ]
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: Benediction and Eulogia",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: priest sprinkles blessed water and gives out the blessing bread"
+    ],
+    "not_in_diocese_pages": [
+     "Response \"Amen\"",
+     "Posture \"bow for the blessing\""
+    ]
+   }
   }
  ]
 }
