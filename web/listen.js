@@ -94,7 +94,7 @@
     if (node) { node.onaudioprocess = null; try { node.disconnect(); } catch (e) {} }
     if (stream) stream.getTracks().forEach(t => { t.onended = null; t.stop(); });
     if (ctx) { ctx.onstatechange = null; try { ctx.close(); } catch (e) {} }
-    busy = false;
+    busy = false; cb = {};
     if (wake) { try { wake.release(); } catch (e) {} }
     node = stream = ctx = wake = null;
   }
