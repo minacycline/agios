@@ -1,8 +1,8 @@
 /* Offline: keep every app file on the device after the first open.
    Online: take the newest files, so updates show up right away. If the internet is slow or gone, use the kept copy. */
-const CACHE = 'agios-web-0.23';
+const CACHE = 'agios-web-0.24';
 const LIB = 'agios-lib-1';   // the hearing library (from jsDelivr). Its files never change for one version, so keep them for good.
-const FILES = ['./', 'index.html', 'characters.js', 'manifest.webmanifest', 'fonts/nunito.css', 'journey.css', 'journey.js', 'guide.js', 'grown.js', 'screens.css', 'listen.js', 'listen-worker.js', 'listen-tap.js', 'config.js', 'relay.js', 'qr.js', '../listener/tracker.js', '../listener/cues.json', '../listener/demo_transcript.json', '../content/sections.json', '../content/languages.json'];
+const FILES = ['./', 'index.html', 'characters.js', 'manifest.webmanifest', 'fonts/nunito.css', 'journey.css', 'journey.js', 'guide.js', 'grown.js', 'screens.css', 'listen.js', 'listen-worker.js', 'listen-tap.js', 'config.js', 'relay.js', 'remote.js', 'qr.js', '../listener/tracker.js', '../listener/cues.json', '../listener/demo_transcript.json', '../content/sections.json', '../content/languages.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
