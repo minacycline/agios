@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.15">
+<meta name="build" content="agios-web-0.17">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -21,6 +21,7 @@
   --font: ui-rounded, "SF Pro Rounded", "Nunito Agios", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+html.dim body { filter: brightness(.6); }   /* Dim look for evening services: a grown-up turns it on behind the PIN */
 html, body { margin: 0; height: 100%; background: var(--navy); color: var(--white); font-family: var(--font); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
 body { overflow: hidden; }
 button { font-family: inherit; }
@@ -168,6 +169,7 @@ button { font-family: inherit; }
         <button type="button" id="sFinish">Go to the end screen</button>
         <button type="button" id="jReport">Test report</button>
         <button type="button" id="jDemo">Pretend liturgy</button>
+        <button type="button" id="sDim" aria-pressed="false">Dim the screen</button>
         <button type="button" id="sReset">Reset this device</button>
         <button type="button" id="sPin">Change the PIN</button>
       </div>
