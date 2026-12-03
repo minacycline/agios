@@ -72,6 +72,17 @@
     return s;
   }
 
+  // Wheelchair option, seen from the front: two wheels, armrests for the hands, a footplate and small front wheels.
+  function chair(o) {
+    if (!o.wheelchair) return '';
+    const m = '#8E9BC9', d = '#2B3350';
+    return `<g class="chair"><path d="M56 262H144" stroke="${m}" stroke-width="5" stroke-linecap="round"/>
+      <rect x="35" y="216" width="17" height="74" rx="8.5" fill="${d}" stroke="${m}" stroke-width="3"/><rect x="148" y="216" width="17" height="74" rx="8.5" fill="${d}" stroke="${m}" stroke-width="3"/>
+      <path d="M43.500 226v54M156.500 226v54" stroke="${m}" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <rect x="37" y="208" width="26" height="8" rx="4" fill="${m}"/><rect x="137" y="208" width="26" height="8" rx="4" fill="${m}"/>
+      <rect x="66" y="291" width="68" height="6" rx="3" fill="${m}"/><circle cx="62" cy="294" r="5" fill="${d}" stroke="${m}" stroke-width="2"/><circle cx="138" cy="294" r="5" fill="${d}" stroke="${m}" stroke-width="2"/></g>`;
+  }
+
   function kiro(o) {
     o = o || {};
     const t = TONES[o.skin] || TONES.medium;
@@ -106,6 +117,7 @@
         <path d="M100 140v56" stroke="#2F6896" stroke-width="2"/>
         <circle cx="100" cy="154" r="2.2" fill="#FFF"/><circle cx="100" cy="170" r="2.2" fill="#FFF"/><circle cx="100" cy="186" r="2.2" fill="#FFF"/>`;
     }
+    s += chair(o);
     s += arms(o, sleeve, cuff, skin, line, 22);
     s += `<rect x="91" y="112" width="18" height="18" rx="6" fill="${neck}"/>
       <circle cx="48" cy="80" r="10" fill="${skin}"/><circle cx="152" cy="80" r="10" fill="${skin}"/>
@@ -165,6 +177,7 @@
         <path d="M40 142C42 120 46 98 50 80M160 142C158 120 154 98 150 80" fill="none" stroke="#000" stroke-opacity="0.16" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/>
         <path d="M54 144C56 126 56 110 56 100M146 144C144 126 144 110 144 100" fill="none" stroke="#000" stroke-opacity="0.07" stroke-width="2.5" stroke-linecap="round"/>`;
     }
+    s += chair(o);
     s += arms(o, sleeve, null, skin, line, 20);
     // hair falling beside the face, in front of the veil
     s += o.hair === 'straight'
