@@ -49,3 +49,17 @@ Limits, plainly:
 - The mini PC has no microphone (0 found), so no microphone test can be done on it.
 - Not in the recording, so still untested guesses: Pauline, Catholic Epistle, Acts, Synaxarion, sermon, long litanies, Communion, dismissal.
 - The heard text of the recording is kept only in that browser on the mini PC. It is not in the repo.
+
+## 2026-12-02, build 0.19, no-internet test (run by Claude)
+
+How: the app's file keeper has a test switch that answers every request only from copies kept on the device, and refuses everything else, as if there were no internet. Run on the live site in Chrome on the mini PC.
+
+Measured with the switch on:
+- A request to an outside site was refused (as expected). A made-up app file was refused (as expected).
+- The app's own files, the cue phrases and the 20 stops all loaded from the kept copies.
+- A fresh hearing part started and understood a 6 second clip of the recording correctly ("The divine, eucharistic liturgy has been celebrated by Christians around the world, since its"). Start plus hearing took 3.3 seconds.
+- The kept hearing model was still there after the app updated from 0.17 to 0.19 (an earlier version deleted it on every update).
+
+Also tested in a test browser with the network really switched off: the shared front link opens the app, practice mode loads its 20 stops, the arrows and the map work, and a reload keeps the place. 11 of 11 checks passed.
+
+Not tested: the same on an iPhone or iPad (Safari keeps files in its own way and may clear them if the app is not opened for some weeks).
