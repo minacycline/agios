@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.22">
+<meta name="build" content="agios-web-0.23">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -97,6 +97,7 @@ button { font-family: inherit; }
   <div class="go-row">
     <button class="go" id="go" type="button" aria-label="Hineni! Here I am. Start.">Hineni!<small>Here I am</small></button>
     <button class="go2" id="goHome" type="button">Practice at home</button>
+    <button class="go3" id="goJoin" type="button" hidden>Join your church</button>
     <p class="s-church" id="sChurch" hidden></p>
   </div>
 </main>
@@ -180,7 +181,7 @@ button { font-family: inherit; }
       <div class="gs-link" id="sLink" hidden>
         <b>Church link</b><span id="lkStatus"></span>
         <div class="gs-grid" id="lkOff"><button type="button" id="lkCreate">Start a church link</button><button type="button" id="lkJoin">Join a church link</button></div>
-        <div class="gs-grid" id="lkOn" hidden><button type="button" id="lkSend">Send this stop to everyone</button><button type="button" id="lkCopy">Copy the family link</button><button type="button" id="lkLeave">Leave the church link</button></div>
+        <div class="gs-grid" id="lkOn" hidden><button type="button" id="lkSend">Send this stop to everyone</button><button type="button" id="lkQR">Show the code for families</button><button type="button" id="lkCopy">Copy the family link</button><button type="button" id="lkLeave">Leave the church link</button></div>
         <form id="lkForm" hidden autocomplete="off">
           <label id="lkCodeRow">Church code<input id="lkCode" maxlength="6" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
           <label>Servant code (6 numbers)<input id="lkPass" inputmode="numeric" maxlength="6"></label>
@@ -201,6 +202,26 @@ button { font-family: inherit; }
       <p class="gs-small">Test version. The words your child sees are drafts until Abouna approves them.</p>
     </div>
   </div>
+</div>
+
+<div id="qr" class="qr" role="dialog" aria-label="Code for families" hidden>
+  <h2>Join our church in Agios</h2>
+  <div class="qr-pic" id="qrPic"></div>
+  <p>Scan with your phone's camera.</p>
+  <p class="qr-or">Or open Agios, tap "Join your church" and type</p>
+  <b class="qr-code" id="qrCode"></b>
+  <button type="button" class="r-close" id="qrClose">Close</button>
+</div>
+
+<div id="join" class="join" role="dialog" aria-label="Join your church" hidden>
+  <form id="joinForm" autocomplete="off">
+    <h2>Join your church</h2>
+    <p>Type the 6 letter church code from your servant.</p>
+    <input id="joinCode" maxlength="6" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Church code">
+    <p id="joinMsg" aria-live="polite"></p>
+    <button type="submit" class="big-btn" id="joinOk">Join</button>
+    <button type="button" class="r-close" id="joinCancel">Not now</button>
+  </form>
 </div>
 
 <div id="report" class="report" role="dialog" aria-label="Test report" hidden>
@@ -229,6 +250,7 @@ button { font-family: inherit; }
 <script src="../listener/tracker.js"></script>
 <script src="guide.js"></script>
 <script src="listen.js"></script>
+<script src="qr.js"></script>
 <script src="relay.js"></script>
 <script src="journey.js"></script>
 <script src="grown.js"></script>
@@ -257,7 +279,23 @@ button { font-family: inherit; }
   }
   // Church link: say on the start screen which church this device follows.
   const R = window.AgiosRelay;
-  function churchLine() { const c = R.code(), el = document.getElementById('sChurch'); el.hidden = !c; if (c) el.textContent = 'Church code: ' + c + (R.leading() ? ' (servant device)' : ''); }
+  function churchLine() { const c = R.code(), el = document.getElementById('sChurch'); el.hidden = !c; if (c) el.textContent = 'Church code: ' + c + (R.leading() ? ' (servant device)' : ''); document.getElementById('goJoin').hidden = !R.enabled() || !!c; }
+  // Join your church: a family types the church code one time. No PIN needed, because a child's device can only follow.
+  const J = id => document.getElementById(id);
+  J('goJoin').addEventListener('click', () => { J('join').hidden = false; J('joinCode').value = ''; J('joinMsg').textContent = ''; J('joinCode').focus(); });
+  J('joinCancel').addEventListener('click', () => { J('join').hidden = true; });
+  J('joinForm').addEventListener('submit', async e => {
+    e.preventDefault(); J('joinOk').disabled = true; J('joinMsg').textContent = 'One moment...';
+    try { await R.join(J('joinCode').value); J('join').hidden = true; churchLine(); }
+    catch (err) { J('joinMsg').textContent = /fetch|network|load/i.test(String(err.message)) ? 'The church link cannot be reached right now.' : err.message; }
+    J('joinOk').disabled = false;
+  });
+  // The code for families: a big QR code on the servant's screen. Scanning it opens Agios already joined to this church.
+  window.AgiosShowQR = () => {
+    const q = qrcode(0, 'M'); q.addData(R.familyLink()); q.make();
+    J('qrPic').innerHTML = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); J('qrCode').textContent = R.code(); J('qr').hidden = false;
+  };
+  J('qrClose').addEventListener('click', () => { J('qr').hidden = true; });
   R.fromLink.then(churchLine); window.AgiosChurchLine = churchLine;
   window.addEventListener('hashchange', route);
   route();
