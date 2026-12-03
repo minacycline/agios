@@ -6,7 +6,11 @@ import { DurableObject } from 'cloudflare:workers';
 
 const CODE = /^[A-HJ-NP-Z2-9]{6}$/;          // church code: 6 letters or digits, no look-alikes (no I, O, 0, 1)
 const PASS = /^\d{6}$/;                       // servant code: 6 digits
-const MAX_STOP = 60, MAX_SOCKETS = 400, TRIES = 5, LOCK_MS = 5 * 60 * 1000;
+const LANG = /^[a-z]{2,3}$/;                  // church language, like en, ar, cop
+const MAX_STOP = 60, MAX_SOCKETS = 500, TRIES = 5, LOCK_MS = 5 * 60 * 1000;
+const DAY = 24 * 60 * 60 * 1000;
+const NEW_PER_PLACE = 3, NEW_PER_DAY = 300;   // new church links: at most 3 a day from one internet address, 300 a day in all
+const KEEP_MS = 400 * DAY;                    // a church link nobody has used for this long is deleted
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Cache-Control': 'no-store' };
 const json = (o, status) => new Response(JSON.stringify(o), { status: status || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, cors) });
 
@@ -33,6 +37,7 @@ export class Room extends DurableObject {
       if (!PASS.test(String(body.pass || ''))) return json({ ok: false, why: 'bad servant code' }, 400);
       await this.ctx.storage.put('pass', await hash(code, body.pass));
       await this.ctx.storage.put('state', { stop: -1, live: false, n: 0, at: Date.now() });
+      await this.ctx.storage.setAlarm(Date.now() + KEEP_MS);
       return json({ ok: true });
     }
     if (what === 'ws') {
@@ -69,21 +74,48 @@ export class Room extends DurableObject {
     if (!who.servant) return;                                  // children's devices can never move the room
     const s = await this.state();
     if (m.t === 'set' && Number.isInteger(m.stop) && m.stop >= 0 && m.stop <= MAX_STOP) {
-      const next = { stop: m.stop, live: true, n: s.n + 1, at: Date.now() };
+      const next = { stop: m.stop, live: true, n: s.n + 1, at: Date.now(), lang: s.lang };
       await this.ctx.storage.put('state', next);
+      if (!s.at || Date.now() - s.at > DAY) await this.ctx.storage.setAlarm(Date.now() + KEEP_MS);   // push the clean-up date forward, at most once a day
       this.send(Object.assign({ t: 'state' }, next));
       return this.send({ t: 'ack', devices: this.ctx.getWebSockets().length }, ws);
     }
     if (m.t === 'end') {
-      const next = { stop: s.stop, live: false, ended: true, n: s.n + 1, at: Date.now() };
+      const next = { stop: s.stop, live: false, ended: true, n: s.n + 1, at: Date.now(), lang: s.lang };
+      await this.ctx.storage.put('state', next);
+      return this.send(Object.assign({ t: 'state' }, next));
+    }
+    if (m.t === 'lang' && LANG.test(String(m.lang || ''))) {   // the church's language; the stop does not change
+      const next = Object.assign({}, s, { lang: m.lang, n: s.n + 1 });
       await this.ctx.storage.put('state', next);
       return this.send(Object.assign({ t: 'state' }, next));
     }
     if (m.t === 'count') return this.send({ t: 'ack', devices: this.ctx.getWebSockets().length }, ws);
   }
+  // Clean-up: a church link that nobody used for a very long time is removed, so old rooms do not pile up.
+  async alarm() {
+    const s = await this.state();
+    if (Date.now() - (s.at || 0) < KEEP_MS - DAY) return this.ctx.storage.setAlarm((s.at || Date.now()) + KEEP_MS);
+    for (const ws of this.ctx.getWebSockets()) { try { ws.close(1000, 'closed'); } catch (e) {} }
+    await this.ctx.storage.deleteAll();
+  }
   webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code, 'bye'); } catch (e) {} }
   webSocketError(ws) { try { ws.close(1011, 'error'); } catch (e) {} }
 }
+
+// A small counter that says yes at most "max" times per day. Used so nobody can make church links without end.
+export class Gate extends DurableObject {
+  async fetch(req) {
+    const max = +new URL(req.url).searchParams.get('max') || 1, now = Date.now();
+    let g = (await this.ctx.storage.get('g')) || { n: 0, start: now };
+    if (now - g.start > DAY) g = { n: 0, start: now };
+    if (g.n >= max) return json({ ok: false });
+    g.n++; await this.ctx.storage.put('g', g); await this.ctx.storage.setAlarm(g.start + DAY + 60000);
+    return json({ ok: true });
+  }
+  async alarm() { await this.ctx.storage.deleteAll(); }
+}
+const gate = (env, name, max) => env.GATE.get(env.GATE.idFromName(name)).fetch('https://gate/?max=' + max).then(r => r.json()).then(r => r.ok);
 
 export default {
   async fetch(req, env) {
@@ -91,6 +123,10 @@ export default {
     const url = new URL(req.url), parts = url.pathname.split('/');
     if (url.pathname === '/') return json({ ok: true, what: 'Agios relay' });
     if (parts[1] !== 'room' || !CODE.test(parts[2] || '')) return json({ ok: false, why: 'bad church code' }, 400);
+    if (parts[3] === 'create' && req.method === 'POST') {
+      const place = req.headers.get('CF-Connecting-IP') || 'unknown';
+      if (!(await gate(env, 'place:' + place, NEW_PER_PLACE)) || !(await gate(env, 'all', NEW_PER_DAY))) return json({ ok: false, why: 'limit' }, 429);
+    }
     return env.ROOM.get(env.ROOM.idFromName(parts[2])).fetch(req);
   }
 };
