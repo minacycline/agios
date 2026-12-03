@@ -156,6 +156,18 @@
    "where": "Code for families (servant screen)",
    "text": "Join our church in Agios. Scan with your phone's camera.",
    "approval": "DRAFT"
+  },
+  {
+   "id": "dyk_button",
+   "where": "Button on the speech bubble",
+   "text": "Did you know?",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "dyk_close",
+   "where": "Did you know card",
+   "text": "OK",
+   "approval": "DRAFT"
   }
  ]
 }
