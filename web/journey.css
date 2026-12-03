@@ -165,3 +165,14 @@
   .j-dots i, .j-hear i { transition: none; } .j-map { animation: none; transition: none; }
   @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Did you know? */
+.bubble { position: relative; }
+.bubble::after { content: ''; display: block; clear: both; } .bubble #jLine { clear: none; }
+.dyk-btn { float: right; margin: -4px -6px 2px 10px; min-height: 36px; padding: 0 14px; border: 2px solid var(--gold-deep, #C89A2E); border-radius: 18px; background: #FFF6DC; color: var(--ink); font: 900 15px var(--font); touch-action: manipulation; }
+.dyk-btn[hidden] { display: none; }
+.dyk { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom)); background: rgba(15, 20, 45, .72); }
+.dyk[hidden] { display: none; }
+.dyk-box { width: min(100%, 520px); max-height: 100%; overflow-y: auto; display: grid; gap: 14px; justify-items: center; text-align: center; padding: 22px 20px; border-radius: 26px; background: #FFF6DC; color: var(--ink); }
+.dyk-box b { font: 900 24px var(--font); color: #7A5B14; } .dyk-box p { margin: 0; font: 800 clamp(20px, 3.4vmin, 28px)/1.3 var(--font); }
+@media (orientation: landscape) and (max-height: 500px) { .dyk-btn { min-height: 30px; font-size: 13px; padding: 0 10px; margin-bottom: 2px; } .dyk-box { gap: 8px; padding: 14px 18px; } .dyk-box b { font-size: 20px; } .dyk-box p { font-size: 20px; } .dyk-box .big-btn { min-height: 52px; } }
