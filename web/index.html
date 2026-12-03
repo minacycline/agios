@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.25">
+<meta name="build" content="agios-web-0.26">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -206,8 +206,8 @@ button { font-family: inherit; }
         <div class="gs-grid" id="lkOff"><button type="button" id="lkCreate">Start a church link</button><button type="button" id="lkJoin">Join a church link</button></div>
         <div class="gs-grid" id="lkOn" hidden><button type="button" id="lkSend">Send this stop to everyone</button><button type="button" id="lkQR">Show the code for families</button><button type="button" id="lkCopy">Copy the family link</button><button type="button" id="lkLeave">Leave the church link</button></div>
         <form id="lkForm" hidden autocomplete="off">
-          <label id="lkCodeRow">Church code<input id="lkCode" maxlength="6" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
-          <label>Servant code (6 numbers)<input id="lkPass" inputmode="numeric" maxlength="6"></label>
+          <label id="lkCodeRow">Church code<input id="lkCode" maxlength="4" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+          <label>Servant code (4 numbers)<input id="lkPass" inputmode="numeric" maxlength="4"></label>
           <p id="lkMsg" aria-live="polite"></p>
           <div class="gs-grid"><button type="submit" id="lkOk">OK</button><button type="button" id="lkCancel">Cancel</button></div>
         </form>
@@ -240,8 +240,8 @@ button { font-family: inherit; }
 <div id="join" class="join" role="dialog" aria-label="Join your church" hidden>
   <form id="joinForm" autocomplete="off">
     <h2>Join your church</h2>
-    <p>Type the 6 letter church code from your servant.</p>
-    <input id="joinCode" maxlength="6" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Church code">
+    <p>Type the 4 letter church code from your servant.</p>
+    <input id="joinCode" maxlength="4" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Church code">
     <p id="joinMsg" aria-live="polite"></p>
     <button type="submit" class="big-btn" id="joinOk">Join</button>
     <button type="button" class="r-close" id="joinCancel">Not now</button>
