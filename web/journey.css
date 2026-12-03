@@ -92,6 +92,10 @@
 .journey.mv.back .j-guide { animation-name: stepinb; }
 @keyframes stepin { 0% { transform: translate(-34%, 0); opacity: 0; } 22% { transform: translate(-24%, -2.4%); opacity: 1; } 45% { transform: translate(-13%, 0); } 68% { transform: translate(-5%, -1.6%); } 100% { transform: none; } }
 @keyframes stepinb { 0% { transform: translate(34%, 0); opacity: 0; } 22% { transform: translate(24%, -2.4%); opacity: 1; } 45% { transform: translate(13%, 0); } 68% { transform: translate(5%, -1.6%); } 100% { transform: none; } }
+/* Wheelchair: roll in smoothly, same speed, no walking bob */
+.journey.mv .j-guide.roll { animation-name: rollin; } .journey.mv.back .j-guide.roll { animation-name: rollinb; }
+@keyframes rollin { 0% { transform: translateX(-34%); opacity: 0; } 22% { opacity: 1; } 100% { transform: none; } }
+@keyframes rollinb { 0% { transform: translateX(34%); opacity: 0; } 22% { opacity: 1; } 100% { transform: none; } }
 /* It heard this part: one soft gold ring opens from the stop. */
 .j-stop.now::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 4px solid var(--gold); opacity: 0; }
 .journey.mv.heard .j-stop.now::after { animation: heard 1.1s .35s ease-out both; }
