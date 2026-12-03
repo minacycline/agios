@@ -30,6 +30,10 @@ One small room per church code. A servant's taps reach every child's device in t
 - Also daily limits on running time (13,000 GB-s) and rows written (100,000). Past a limit it stops with an error until 00:00 UTC. It does not bill.
 - The page does not say plainly whether the one-a-minute pings count as requests. Real use must be measured online before promising a number of churches.
 
+## Live
+- On the internet since 2026-12-03 at https://agios-relay.minaypharmd.workers.dev (Mina's Cloudflare account, free plan). Cloudflare rebuilds it by itself from the `relay` folder on every change to the repo.
+- That account also runs Mina's other church workers. They share the account's free daily limits.
+
 ## Not done yet
-- Not on the internet yet.
+- Not yet tried at a real Liturgy or on real phones.
 - Nothing stops one place from opening very many connections to a church code it knows.
