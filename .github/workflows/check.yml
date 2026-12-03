@@ -16,7 +16,7 @@ jobs:
       - name: Listener logic
         run: node listener/test_tracker.js
       - name: Install the test browser
-        run: pip install playwright && python -m playwright install --with-deps chromium
+        run: pip install playwright opencv-python-headless && python -m playwright install --with-deps chromium
       - name: Screens and flows
         run: python tests/flows.py
       - name: Works with no internet
