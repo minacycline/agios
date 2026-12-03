@@ -22,7 +22,8 @@ The first time, you choose a 4 digit PIN. After that you type it each time.
 - **Go to the end screen:** shows "Glory be to God!".
 - **Test report:** shows what the device heard and what it decided. Copy it and send it to Mina after a test.
 - **Dim the screen:** makes the whole app darker for evening services. It stays that way on this device until you turn it off.
-- **Reset this device:** forgets the child's choices and goes back to the start.
+- **Change my guide:** the child picks a guide one time only. This opens the picker again and comes back to the same stop.
+- **Reset this device:** forgets the child's guide and the church link, and goes back to the start. Use it on a shared iPad for the next child.
 - **Change the PIN.**
 - The **Parents** tab explains the app, the privacy promise and home tips.
 
@@ -37,7 +38,18 @@ Forgot the PIN? Clear this site's data in the browser settings, then choose a ne
 ## What each stop's picture is
 1 bread with a cross, 2 hands together, 3 letter page, 4 envelope, 5 boat, 6 book with a star, 7 three crosses, 8 open book with a cross, 9 speech bubble, 10 globe, 11 shield with a cross, 12 olive branch, 13 heart with an arrow up, 14 bread and cup, 15 rays coming down, 16 candle, 17 broken bread, 18 cross, 19 chalice, 20 open door.
 
+## Church link (when it is switched on)
+- One servant's taps move every device in the same church. No hearing is needed, so Coptic, Arabic and English all work the same.
+- **Start a church link** (grown-up area): choose a 6 number servant code. The app shows a 6 letter church code.
+- **Copy the family link:** send it to the families. Opening it one time joins that device to your church.
+- **Join a church link:** type the church code. Add the servant code only on a servant's device.
+- Children's devices show "Waiting for the Liturgy" until a servant taps Next, Back, Jump or "Send this stop to everyone".
+- A child's device cannot move the church. Only a device with the servant code can.
+- If the link drops, the child gets the arrows after about 12 seconds. It reconnects by itself and follows again.
+- Every device needs internet for the link (Wi-Fi or cellular).
+- "Go to the end screen" on the servant's device sends every child to the end screen.
+
 ## Known limits (2026-12-02)
 - Tested only on a Windows mini PC in Chrome with a sound file fed in. Not yet tested with a real microphone, on an iPhone or iPad, or in a church.
-- Each device follows by itself. There is no "reset all devices" and no shared control yet.
+- Church link (one servant moves every device): built and tested on one computer with a local relay (tests/relay.py, 23 checks pass, 2026-12-03). NOT yet switched on: the relay is not on the internet yet, so the Church link box stays hidden. Not tested on real phones or a real network.
 - No voice yet. The app is silent.
