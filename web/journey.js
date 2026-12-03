@@ -14,8 +14,34 @@
   const onJourney = () => location.hash === '#journey';
   const TEST_NO_MIC = /[?&]nomic=1/.test(location.search);   // for screenshots and tests
 
+  // ---------- Languages: each church (or family) picks the language of the words ----------
+  let langs = [{ code: 'en', name: 'English', file: 'sections.json', dir: 'ltr' }], lang = 'en', churchLang = null;
+  const ownLang = () => { try { return localStorage.getItem('agiosLang'); } catch (e) { return null; } };
+  const langOf = code => langs.find(l => l.code === code);
+  async function fetchStops(L) { const r = await fetch('../content/' + L.file); const j = await r.json(); if (!j.sections || !j.sections.length) throw new Error('empty'); return j.sections; }
+  function applyDir(L) { const d = L.dir === 'rtl' ? 'rtl' : 'ltr'; document.querySelector('#journey .j-words').dir = d; $('jName').dir = d; $('journey').lang = L.code; }
+  // from: 'device' (a grown-up chose it here; it wins and is remembered) or 'church' (the servant chose it for everyone)
+  async function setLang(code, from) {
+    if (from === 'church') { churchLang = code; if (ownLang() && langOf(ownLang())) return; }
+    const L = langOf(code); if (!L) return;
+    if (from === 'device') { try { localStorage.setItem('agiosLang', code); } catch (e) {} if (linkOn && R.leading()) R.lang(code); }
+    if (code === lang && sections.length) return langBox();
+    try { const next = await fetchStops(L); sections = next; lang = L.code; applyDir(L); idx = Math.min(idx, sections.length - 1); geo = null; $('jDots').innerHTML = sections.map(() => '<i></i>').join(''); render(false); logLine('LANGUAGE ' + L.name + ' (' + from + ')'); }
+    catch (e) { logLine('PROBLEM language ' + code + ' could not be loaded, staying on ' + lang); }
+    langBox();
+  }
+  function langBox() {
+    if (!$('sLang')) return; $('sLang').hidden = langs.length < 2;
+    $('sLangBtns').innerHTML = langs.map(l => '<button type="button" data-lang="' + l.code + '" aria-pressed="' + (l.code === lang) + '">' + l.name + '</button>').join('');
+  }
+
   async function load() {
-    try { const r = await fetch('../content/sections.json'); sections = (await r.json()).sections; loadFailed = false; }
+    try {
+      try { const j = await (await fetch('../content/languages.json')).json(); if (j.languages && j.languages.length) langs = j.languages; } catch (e) { /* older copy or no internet: English */ }
+      const L = langOf(ownLang()) || langOf(churchLang) || langs[0];
+      try { sections = await fetchStops(L); lang = L.code; applyDir(L); } catch (e) { if (L === langs[0]) throw e; sections = await fetchStops(langs[0]); lang = langs[0].code; applyDir(langs[0]); }
+      loadFailed = false; langBox();
+    }
     catch (e) {   // first open with no internet: say so calmly and try again by itself
       loadFailed = true; $('jName').textContent = 'Getting ready'; $('jWho').textContent = ''; $('jLine').textContent = 'I need the internet one time to get ready. I will try again.';
       $('jRow').hidden = true; $('jSayBox').hidden = true; setTimeout(load, 4000); return;
@@ -318,6 +344,7 @@
       up: () => { clearTimeout(linkDownT); linkDownT = null; lastN = null; following = !R.leading(); nav(); linkText(); logLine('LINK    connected'); },
       state: m => {
         const first = lastN === null, isNew = first || m.n > lastN; lastN = m.n; if (!isNew) return;
+        if (m.lang && m.lang !== churchLang) setLang(m.lang, 'church');
         const fresh = Math.abs(Date.now() - m.at) < FRESH;
         if (m.ended) { if (!first && !R.leading() && onJourney()) { logLine('LINK    servant ended the Liturgy'); location.hash = 'end'; } return; }
         if (m.live && fresh && m.stop >= 0 && m.stop < sections.length && (waiting || m.stop !== idx)) { logLine('LINK    servant moved to ' + sections[m.stop].id); setStop(m.stop); if (tracker && window.AgiosListen.on) tracker.jump(idx); }
@@ -363,7 +390,7 @@
   }
   // For screenshots and tests only: show the listening look without a microphone.
   function preview(on, t) { waiting = !!on; if (t) trying = Object.assign({ phase: 'listen', pct: '', heard: '', pieces: 0, since: 0 }, t); $('journey').classList.toggle('mic', !!on); render(false); if (on) level(0.05); }
-  window.AgiosJourney = { load, setStop, refresh, stopListening, startListening, leave, follow, get following() { return following; }, preview, openMap, closeMap, manual, get sections() { return sections; }, get idx() { return idx; }, get waiting() { return waiting; } };
+  window.AgiosJourney = { load, setStop, refresh, stopListening, startListening, leave, follow, setLang, get lang() { return lang; }, get langs() { return langs; }, get following() { return following; }, preview, openMap, closeMap, manual, get sections() { return sections; }, get idx() { return idx; }, get waiting() { return waiting; } };
   document.addEventListener('DOMContentLoaded', () => {
     const step = d => manual(waiting ? 0 : idx + d);
     $('jBack').addEventListener('click', () => { if (!busyListening()) step(-1); });
@@ -381,6 +408,7 @@
       $('lkLeave').addEventListener('click', () => { unfollow(); R.leave(); linkText(); if (church() && onJourney() && !TEST_NO_MIC) startListening(true); else nav(); });
       $('jLock').addEventListener('click', () => linkText()); linkText();
     }
+    $('sLangBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang, 'device'); });
     $('sReset').addEventListener('click', () => { window.AgiosGrown.close(); if (R && R.code()) { unfollow(); R.leave(); } window.AgiosGuide.forget(); });
     $('sGuide').addEventListener('click', () => { window.AgiosGrown.close(); window.AgiosGuide.edit(); });
     $('jDemo').addEventListener('click', demo); $('jDemo').hidden = !/[?&]test=1/.test(location.search);
