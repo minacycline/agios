@@ -1,6 +1,6 @@
 # Agios servant guide
 
-For the servant or parent in charge of the devices. Version 0.15 (test version).
+For the servant or parent in charge of the devices. Version 0.17 (test version).
 
 ## Before the Liturgy
 1. Open https://minacycline.github.io/agios/ on each device while it has internet. Do this once at home or on church Wi-Fi.
@@ -21,6 +21,7 @@ The first time, you choose a 4 digit PIN. After that you type it each time.
 - **Jump to a stop:** opens the map. Tap any stop to go there.
 - **Go to the end screen:** shows "Glory be to God!".
 - **Test report:** shows what the device heard and what it decided. Copy it and send it to Mina after a test.
+- **Dim the screen:** makes the whole app darker for evening services. It stays that way on this device until you turn it off.
 - **Reset this device:** forgets the child's choices and goes back to the start.
 - **Change the PIN.**
 - The **Parents** tab explains the app, the privacy promise and home tips.
@@ -29,7 +30,7 @@ Forgot the PIN? Clear this site's data in the browser settings, then choose a ne
 
 ## If something goes wrong
 - **It says "Tap the screen one time":** tap anywhere. Phones need one tap before they let a page listen.
-- **Arrows appear by themselves:** the hearing could not start (no microphone permission, or no internet the first time). The child can follow by hand. It tries again by itself every 45 seconds, up to 6 times.
+- **Arrows appear by themselves:** the hearing could not start (no microphone permission, or no internet the first time). The child can follow by hand. It tries again quietly by itself (after 45 seconds, up to 12 tries), and the child keeps the arrows and the place until it works.
 - **It does not move:** it only knows spoken English phrases. Long sung hymns, Arabic and Coptic are not understood. Use Back and Next.
 - **It went to the wrong stop:** use Jump to a stop, then please send Mina the Test report.
 
