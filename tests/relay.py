@@ -22,8 +22,8 @@ PICK = "location.hash === '#guide' && document.getElementById('gGo').click()"
 try:
   with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME)
-    def device():
-        c = b.new_context(viewport={'width': 393, 'height': 852}, is_mobile=True, has_touch=True); pg = c.new_page(); pg.errs = []; pg.on('pageerror', lambda e: pg.errs.append(str(e))); return pg
+    def device(asked=True):
+        c = b.new_context(viewport={'width': 393, 'height': 852}, is_mobile=True, has_touch=True); asked and c.add_init_script("try { localStorage.setItem('agiosAsked', '1') } catch (e) {}"); pg = c.new_page(); pg.errs = []; pg.on('pageerror', lambda e: pg.errs.append(str(e))); return pg
     sv, k1, k2 = device(), device(), device()
     sv.goto(U); sv.wait_for_timeout(500)
     code = sv.evaluate("AgiosRelay.create('246810')")
@@ -82,6 +82,35 @@ try:
     except ImportError: print('note: QR read-back skipped (no reader on this computer)')
     ok('the QR screen shows the church code in letters too', sv.inner_text('#qrCode') == code)
     sv.click('#qrClose')
+    # first open: the app asks about the church one time
+    k4 = device(asked=False); k4.goto(U); k4.wait_for_timeout(900)
+    ok('first open asks to join a church', k4.evaluate("!document.getElementById('join').hidden"))
+    k4.click('#joinCancel'); k4.reload(); k4.wait_for_timeout(900)
+    ok('"Not now" is remembered: it does not ask again, the button stays', k4.evaluate("document.getElementById('join').hidden && !document.getElementById('goJoin').hidden"))
+    # servant remote: a second servant device, opened from the start screen
+    s2 = device(); s2.goto(U); s2.wait_for_timeout(400); s2.evaluate("AgiosRelay.join('%s', '246810')" % code); s2.evaluate("AgiosChurchLine()")
+    ok('a servant device shows Servant remote on the first screen, a child device does not', s2.evaluate("!document.getElementById('goRemote').hidden") and k3.evaluate("document.getElementById('goRemote').hidden"))
+    k3.evaluate("location.hash = 'remote'"); k3.wait_for_timeout(300); ok('a child device cannot open the remote', k3.evaluate("!document.getElementById('remote').classList.contains('on')"))
+    sv.evaluate("location.hash = 'journey'"); sv.wait_for_function("AgiosRelay.authed", timeout=8000)
+    s2.click('#goRemote'); s2.wait_for_function("AgiosRelay.authed", timeout=8000); s2.wait_for_timeout(400)
+    ok('before the Liturgy the remote says Not started yet and offers Start', s2.inner_text('#rmName') == 'Not started yet' and s2.inner_text('#rmNext') == 'Start the Liturgy', s2.inner_text('#rmName') + '|' + s2.inner_text('#rmNext'))
+    s2.click('#rmNext'); k2.wait_for_function("AgiosJourney.idx === 0 && !AgiosJourney.waiting", timeout=5000); ok('Start the Liturgy takes the waiting children to stop 1', 'Stop 1 of' in s2.inner_text('#rmNum'), s2.inner_text('#rmNum'))
+    s2.click('#rmNext'); k2.wait_for_function("AgiosJourney.idx === 1", timeout=5000); sv.wait_for_function("AgiosJourney.idx === 1", timeout=5000)
+    ok('Next on the remote moves the children and the other servant', True)
+    s2.click('#rmList [data-i="12"]'); k2.wait_for_function("AgiosJourney.idx === 12", timeout=5000); ok('tapping a stop in the list jumps everyone there', s2.evaluate("document.querySelector('#rmList [data-i=\"12\"]').getAttribute('aria-current')") == 'true')
+    s2.click('#rmBack'); k2.wait_for_function("AgiosJourney.idx === 11", timeout=5000); ok('Back on the remote works', True)
+    sv.evaluate("AgiosJourney.manual(9)"); s2.wait_for_function("AgiosRemote.idx === 9", timeout=5000); ok('when another servant taps, the remote shows it', '10 of' in s2.inner_text('#rmNum'), s2.inner_text('#rmNum'))
+    s2.wait_for_timeout(600); st = s2.inner_text('#rmStatus'); ok('the remote shows devices following and how many servants', 'following' in st and '2 servants' in st, st)
+    n0 = s2.evaluate("AgiosRelay.devices"); k4.evaluate("AgiosRelay.join('%s')" % code); k4.click('#go'); k4.wait_for_timeout(200); k4.evaluate(PICK); s2.wait_for_function("AgiosRelay.devices === %d" % (n0 + 1), timeout=8000)
+    ok('the count goes up by itself when a device joins', True)
+    s2.evaluate("AgiosRemote.nudgeMs = 300"); s2.wait_for_timeout(500); s2.evaluate("AgiosRemote.paint()"); ok('after a long time with no tap, the servant gets a gentle nudge', s2.evaluate("!document.getElementById('rmNudge').hidden"))
+    s2.click('#rmNudge'); ok('tapping the nudge clears it, children saw nothing', s2.evaluate("document.getElementById('rmNudge').hidden") and k2.evaluate("AgiosJourney.idx") == 9)
+    s2.evaluate("AgiosRemote.nudgeMs = 900000")
+    s2.click('#rmMore'); s2.click('#rmSign'); s2.wait_for_timeout(200); ok('door sign opens from the remote, with a print button', s2.evaluate("!document.getElementById('qr').hidden && !!document.getElementById('qrPrint')")); s2.click('#qrClose')
+    s2.click('#rmChild'); s2.wait_for_timeout(300); s2.evaluate(PICK); s2.wait_for_timeout(1200)
+    s2.click('#jLock'); s2.wait_for_timeout(300); ok('on a servant device the grown-up area opens without a second PIN', s2.evaluate("!document.getElementById('gpPanel').hidden && document.getElementById('gpPin').hidden"))
+    k2.click('#jLock'); k2.wait_for_timeout(300); ok('on a child device the grown-up area still asks for the PIN', k2.evaluate("document.getElementById('gpPanel').hidden")); k2.evaluate("AgiosGrown.close()"); s2.evaluate("AgiosGrown.close()")
+    s2.evaluate("location.hash = ''"); k4.evaluate("location.hash = ''")
     # church language: the servant picks, the children's words follow
     import json as _json
     for pg_ in (sv, k1):
