@@ -65,5 +65,5 @@ This is the one screen a servant needs on Sunday. It shows on the first screen o
 
 ## Known limits (2026-12-02)
 - Tested only on a Windows mini PC in Chrome with a sound file fed in. Not yet tested with a real microphone, on an iPhone or iPad, or in a church.
-- Church link (one servant moves every device): built and tested on one computer with a local relay (tests/relay.py, 23 checks pass, 2026-12-03). NOT yet switched on: the relay is not on the internet yet, so the Church link box stays hidden. Not tested on real phones or a real network.
+- Church link (one servant moves every device): switched on 2026-12-03. Tested on one computer and on the live site from one PC. Not yet tried on real phones or at a real Liturgy.
 - No voice yet. The app is silent.
