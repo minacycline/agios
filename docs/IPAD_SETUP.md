@@ -1,6 +1,6 @@
 # Setting up a church iPad or iPhone for Agios
 
-One page. Version 0.17 (test version). These steps come from Apple's standard settings. They have not yet been tried on a church device for Agios.
+One page. Version 0.19 (test version). These steps come from Apple's standard settings. They have not yet been tried on a church device for Agios.
 
 ## 1. Add Agios to the Home Screen
 1. Open Safari and go to https://minacycline.github.io/agios/
