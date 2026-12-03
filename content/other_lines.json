@@ -102,6 +102,42 @@
    "where": "Journey, when it hears words it does not know",
    "text": "I can hear, but I do not know these words yet. I am still trying.",
    "approval": "DRAFT"
+  },
+  {
+   "id": "waiting_servant_title",
+   "where": "Journey / guide screen (added 2026-12-03)",
+   "text": "Waiting for the Liturgy",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "waiting_servant",
+   "where": "Journey / guide screen (added 2026-12-03)",
+   "text": "We are waiting for the Liturgy to start. / I am waiting for the Liturgy to start.",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "waiting_servant_small",
+   "where": "Journey / guide screen (added 2026-12-03)",
+   "text": "Linked to your church.",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "guide_change_title",
+   "where": "Journey / guide screen (added 2026-12-03)",
+   "text": "Change your guide",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "guide_change_done",
+   "where": "Journey / guide screen (added 2026-12-03)",
+   "text": "Done",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "safety_net",
+   "where": "Journey / guide screen (added 2026-12-03)",
+   "text": "Something went wrong. Tap here to fix it.",
+   "approval": "DRAFT"
   }
  ]
 }
