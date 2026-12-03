@@ -3,4 +3,8 @@
 <title>Agios</title>
 <meta http-equiv="refresh" content="0; url=web/">
 <link rel="canonical" href="web/">
-<script>location.replace('web/');</script>
+<script>
+// Keep this little front page on the device too, so the shared link still opens with no internet.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw-root.js').catch(function () {});
+location.replace('web/');
+</script>
