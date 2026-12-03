@@ -103,3 +103,18 @@
 .gs-link p { margin: 0; font-size: 15px; font-weight: 700; color: var(--soft); min-height: 1.3em; }
 .gs-link .gs-grid button { background: var(--navy); }
 .s-church { margin: 0; font-size: 15px; font-weight: 800; color: var(--soft); text-align: center; } .s-church[hidden] { display: none; }
+
+/* Join your church (families) and the code for families (servant) */
+.go3 { min-height: 52px; padding: 0 22px; border: 0; border-radius: 26px; background: transparent; color: var(--gold); font: 800 18px var(--font); text-decoration: underline; touch-action: manipulation; } .go3[hidden] { display: none; }
+.qr, .join { position: fixed; inset: 0; z-index: 60; display: grid; justify-items: center; align-content: center; gap: 10px; padding: max(16px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom)); text-align: center; overflow-y: auto; }
+.qr[hidden], .join[hidden] { display: none; }
+.qr { background: #fff; color: #1B2147; } .qr h2 { margin: 0; font: 900 28px var(--font); } .qr p { margin: 0; font: 700 18px/1.3 var(--font); } .qr .qr-or { font-size: 15px; color: #4B5380; }
+.qr-pic { width: min(78vw, 56vh, 560px); aspect-ratio: 1; } .qr-pic svg { width: 100%; height: 100%; display: block; }
+.qr-code { font: 900 40px/1 var(--font); letter-spacing: .18em; } .qr .r-close { background: #fff; color: #1B2147; border-color: #1B2147; }
+.join { background: var(--navy); color: var(--white); } .join form { display: grid; justify-items: center; gap: 12px; width: min(100%, 420px); }
+.join h2 { margin: 0; font: 900 30px var(--font); color: var(--gold); } .join p { margin: 0; font: 700 17px/1.3 var(--font); color: var(--soft); min-height: 1.3em; }
+.join input { width: 100%; box-sizing: border-box; min-height: 68px; border-radius: 18px; border: 3px solid var(--path); background: var(--navy-2); color: var(--white); font: 900 34px var(--font); letter-spacing: .2em; text-align: center; text-transform: uppercase; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .qr { grid-template-columns: auto 1fr; column-gap: 24px; align-items: center; } .qr-pic { grid-row: 1 / span 6; width: min(78vh, 300px); } .qr h2 { font-size: 22px; } .qr-code { font-size: 32px; }
+  .join h2 { font-size: 24px; } .join input { min-height: 54px; font-size: 28px; } .join .big-btn { min-height: 54px; }
+}
