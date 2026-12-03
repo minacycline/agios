@@ -20,6 +20,7 @@
   function open() {
     $('grown').hidden = false;
     if (unlocked()) return panel();
+    if (window.AgiosRelay && window.AgiosRelay.leading()) { until = Date.now() + 5 * 60 * 1000; return panel(); }   // a servant's device already holds the servant code: no second PIN
     if (!read()) ask('set1', 'Choose a 4 digit PIN. Only grown-ups should know it.');
     else ask('enter', 'Type the grown-up PIN.');
   }
