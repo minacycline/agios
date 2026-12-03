@@ -1,0 +1,96 @@
+/* Agios relay.
+   One room per church code. Children's devices only listen to the room. Only a device that knows the
+   servant code can move the room. The room keeps one tiny thing: which stop the Liturgy is on.
+   No names, no accounts, no sound, no tracking. Nothing about a child is ever sent here. */
+import { DurableObject } from 'cloudflare:workers';
+
+const CODE = /^[A-HJ-NP-Z2-9]{6}$/;          // church code: 6 letters or digits, no look-alikes (no I, O, 0, 1)
+const PASS = /^\d{6}$/;                       // servant code: 6 digits
+const MAX_STOP = 60, MAX_SOCKETS = 400, TRIES = 5, LOCK_MS = 5 * 60 * 1000;
+const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Cache-Control': 'no-store' };
+const json = (o, status) => new Response(JSON.stringify(o), { status: status || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, cors) });
+
+async function hash(code, pass) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('agios-relay:' + code + ':' + pass));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+export class Room extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    // "ping" is answered without waking the room, so quiet devices cost almost nothing.
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+  }
+  async state() { return (await this.ctx.storage.get('state')) || { stop: -1, live: false, n: 0, at: 0 }; }
+
+  async fetch(req) {
+    const url = new URL(req.url), parts = url.pathname.split('/'), code = parts[2], what = parts[3];
+    const have = await this.ctx.storage.get('pass');
+    if (what === 'info') return json({ exists: !!have });
+    if (what === 'create' && req.method === 'POST') {
+      if (have) return json({ ok: false, why: 'taken' }, 409);
+      let body = {}; try { body = await req.json(); } catch (e) {}
+      if (!PASS.test(String(body.pass || ''))) return json({ ok: false, why: 'bad servant code' }, 400);
+      await this.ctx.storage.put('pass', await hash(code, body.pass));
+      await this.ctx.storage.put('state', { stop: -1, live: false, n: 0, at: Date.now() });
+      return json({ ok: true });
+    }
+    if (what === 'ws') {
+      if (req.headers.get('Upgrade') !== 'websocket') return json({ ok: false, why: 'websocket only' }, 426);
+      if (!have) return json({ ok: false, why: 'no such church code' }, 404);
+      if (this.ctx.getWebSockets().length >= MAX_SOCKETS) return json({ ok: false, why: 'room is full' }, 503);
+      const pair = new WebSocketPair();
+      this.ctx.acceptWebSocket(pair[1]);
+      pair[1].serializeAttachment({ servant: false });
+      pair[1].send(JSON.stringify(Object.assign({ t: 'state' }, await this.state())));
+      return new Response(null, { status: 101, webSocket: pair[0] });
+    }
+    return json({ ok: false, why: 'not found' }, 404);
+  }
+
+  send(o, only) {
+    const text = JSON.stringify(o);
+    for (const ws of this.ctx.getWebSockets()) { if (only && ws !== only) continue; try { ws.send(text); } catch (e) {} }
+  }
+
+  async webSocketMessage(ws, raw) {
+    let m; try { m = JSON.parse(typeof raw === 'string' ? raw : ''); } catch (e) { return; }
+    if (!m || typeof m !== 'object') return;
+    const who = ws.deserializeAttachment() || {};
+    if (m.t === 'auth') {
+      const lock = (await this.ctx.storage.get('lock')) || { n: 0, until: 0 };
+      if (Date.now() < lock.until) return this.send({ t: 'auth', ok: false, why: 'wait' }, ws);
+      const ok = PASS.test(String(m.pass || '')) && CODE.test(String(m.code || '')) && (await hash(m.code, m.pass)) === (await this.ctx.storage.get('pass'));
+      if (!ok) { lock.n++; if (lock.n >= TRIES) { lock.n = 0; lock.until = Date.now() + LOCK_MS; } await this.ctx.storage.put('lock', lock); return this.send({ t: 'auth', ok: false, why: lock.until > Date.now() ? 'wait' : 'wrong' }, ws); }
+      if (lock.n) await this.ctx.storage.put('lock', { n: 0, until: 0 });
+      ws.serializeAttachment({ servant: true });
+      return this.send({ t: 'auth', ok: true, devices: this.ctx.getWebSockets().length }, ws);
+    }
+    if (!who.servant) return;                                  // children's devices can never move the room
+    const s = await this.state();
+    if (m.t === 'set' && Number.isInteger(m.stop) && m.stop >= 0 && m.stop <= MAX_STOP) {
+      const next = { stop: m.stop, live: true, n: s.n + 1, at: Date.now() };
+      await this.ctx.storage.put('state', next);
+      this.send(Object.assign({ t: 'state' }, next));
+      return this.send({ t: 'ack', devices: this.ctx.getWebSockets().length }, ws);
+    }
+    if (m.t === 'end') {
+      const next = { stop: s.stop, live: false, ended: true, n: s.n + 1, at: Date.now() };
+      await this.ctx.storage.put('state', next);
+      return this.send(Object.assign({ t: 'state' }, next));
+    }
+    if (m.t === 'count') return this.send({ t: 'ack', devices: this.ctx.getWebSockets().length }, ws);
+  }
+  webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code, 'bye'); } catch (e) {} }
+  webSocketError(ws) { try { ws.close(1011, 'error'); } catch (e) {} }
+}
+
+export default {
+  async fetch(req, env) {
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    const url = new URL(req.url), parts = url.pathname.split('/');
+    if (url.pathname === '/') return json({ ok: true, what: 'Agios relay' });
+    if (parts[1] !== 'room' || !CODE.test(parts[2] || '')) return json({ ok: false, why: 'bad church code' }, 400);
+    return env.ROOM.get(env.ROOM.idFromName(parts[2])).fetch(req);
+  }
+};
