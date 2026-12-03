@@ -24,7 +24,7 @@
       if (ws !== s) return; backoff = 1000; up = true; lastMsg = Date.now();
       if (leading()) s.send(JSON.stringify({ t: 'auth', code: code(), pass: rd('agiosServant') }));
       cb.up && cb.up();
-      pingT = setInterval(() => { if (Date.now() - lastMsg > 100000) { try { s.close(); } catch (e) {} return; } try { s.send('ping'); } catch (e) {} }, 45000);
+      pingT = setInterval(() => { if (Date.now() - lastMsg > 130000) { try { s.close(); } catch (e) {} return; } try { s.send('ping'); } catch (e) {} }, 60000);   // one small check a minute, to notice a dead link
     };
     s.onmessage = e => {
       if (ws !== s) return; lastMsg = Date.now(); if (e.data === 'pong') return;
@@ -41,6 +41,8 @@
   function disconnect() { want = false; clearTimeout(timer); const s = ws; drop(); cb = {}; pending = null; if (s) { s.onclose = s.onerror = s.onmessage = s.onopen = null; try { s.close(); } catch (e) {} } }
   // Servant: tell every device which stop we are on. If the link is down right now, it is sent as soon as it is back.
   function send(stop) { if (!leading()) return false; if (ws && up && authed) { ws.send(JSON.stringify({ t: 'set', stop })); return true; } pending = stop; return false; }
+  // Servant: set the language for the whole church.
+  function lang(code) { if (ws && up && authed) { ws.send(JSON.stringify({ t: 'lang', lang: code })); return true; } return false; }
   function end() { if (ws && up && authed) ws.send(JSON.stringify({ t: 'end' })); }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && want && !ws) { backoff = 1000; clearTimeout(timer); open(); } });
   addEventListener('online', () => { if (want && !ws) { backoff = 1000; clearTimeout(timer); open(); } });
@@ -52,6 +54,7 @@
       let c = ''; const r = crypto.getRandomValues(new Uint8Array(6)); for (let i = 0; i < 6; i++) c += ABC[r[i] % 32];
       const res = await api(c, 'create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pass }) });
       if (res.ok) { wr('agiosChurch', c); wr('agiosServant', pass); return c; }
+      if (res.why === 'limit') throw new Error('Too many new church links were made from here today. Please try again tomorrow.');
       if (res.why !== 'taken') throw new Error('The church link could not be made (' + (res.why || 'unknown') + ').');
     }
     throw new Error('The church link could not be made. Please try again.');
@@ -91,5 +94,5 @@
     try { const keep = code() === c ? rd('agiosServant') : null; await join(c, keep); return c; } catch (e) { return null; }
   })();
 
-  window.AgiosRelay = { enabled, code, leading, connect, disconnect, send, end, create, join, leave, familyLink, fromLink, get up() { return up; }, get authed() { return authed; }, get devices() { return devices; }, get last() { return last; } };
+  window.AgiosRelay = { enabled, code, leading, connect, disconnect, send, end, lang, create, join, leave, familyLink, fromLink, get up() { return up; }, get authed() { return authed; }, get devices() { return devices; }, get last() { return last; } };
 })();
