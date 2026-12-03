@@ -9,6 +9,9 @@ CHANGES DECIDED BY MINA (these override the text below where they differ)
 - 2026-12-02: One PIN opens both the servant screen and the Parents' page.
 - 2026-12-02: The repo is public (not private), so the app has a free live link like the translator: https://minacycline.github.io/agios/ . Still never commit passwords, keys or liturgy recordings.
 - 2026-12-02: The device itself listens (free Whisper in the browser). When the journey opens it starts listening with no button, goes straight to the part it hears, keeps following, and skips over parts the priest skips. Nobody has to move it by hand; Back and Next stay as the backup. This replaces "no microphone use on the devices" in Section 10 for version 1. Sound is turned into text on the device and is never recorded or sent anywhere.
+- 2026-12-03: The guide (Kiro, Demi or both) is picked one time only and kept on the device. "Change my guide" is in the grown-up area. "Reset this device" forgets it. This replaces the old shared iPad rule that forgot it after every Liturgy.
+- 2026-12-03: Servant control is the main way to follow the Liturgy (Mina: "servant can control may be best"). Hearing stays as an optional helper. Built as the church link: relay/ (Cloudflare Worker, free plan), web/relay.js, one room per church code so many churches can use it. No accounts. Off until web/config.js has the relay address.
+- 2026-12-03: Tests live in tests/ and run by themselves on every change (.github/workflows/check.yml). The version number is set in one place: node tools/set_version.js X.Y
 - 2026-12-02: New order of work: journey screen and the listener (hear the liturgy, find the part, move the journey) come first. Voice comes last; no voice for now.
 
 - 2026-12-02: Kiro and Demi keep their current art style (Mina looked at three other styles and chose to keep it). Demi's head covering is drawn as a loose church veil, not a wrap around the face.
