@@ -5,6 +5,7 @@
   const G = window.AgiosGuides, $ = id => document.getElementById(id);
   let sections = [], idx = 0, tracker = null, demoTimer = null, waiting = false, starting = false, pendingAuto = false, quietCount = 0, lvl = 0;
   let listenTok = 0, needTap = false, loadFailed = false, quietStart = false;
+  let trying = { phase: 'ready', pct: '', heard: '', pieces: 0, since: 0 };   // what the listening screen tells the child while it looks for the place
   const church = () => sessionStorage.getItem('agiosMode') !== 'home';
   const busyListening = () => window.AgiosListen.on || (starting && !quietStart);   // a quiet retry keeps the arrows until it really hears
   const onJourney = () => location.hash === '#journey';
@@ -30,14 +31,14 @@
       g.classList.remove('still'); g.classList.toggle('duo', who.length === 2); J.classList.add('waiting');
       $('jName').textContent = 'Listening for the Liturgy';
       $('jWho').textContent = who.length === 2 ? 'Kiro and Demi' : who[0] === 'kiro' ? 'Kiro' : 'Demi';
-      $('jLine').textContent = needTap ? 'Tap the screen one time so ' + (who.length === 2 ? 'we' : 'I') + ' can start listening.' : (who.length === 2 ? 'We are' : 'I am') + ' listening to find where we are in the Liturgy.';
+      tryText();
       $('jRow').hidden = true; $('jSayBox').hidden = true;
       [...$('jDots').children].forEach(d => d.className = '');
       $('jPrevStop').hidden = $('jNextStop').hidden = true;
       J.setAttribute('aria-label', 'Listening for the Liturgy'); nav();
       return;
     }
-    J.classList.remove('waiting'); g.classList.remove('duo');
+    J.classList.remove('waiting'); g.classList.remove('duo'); $('jTry').hidden = true;
     const s = sections[idx]; if (!s) return;
     $('jRow').hidden = false;
     const kiroTurn = mode === 'kiro' ? true : mode === 'demi' ? false : idx % 2 === 0;   // both: take turns, one comment per stop
@@ -59,6 +60,24 @@
     nav();
     $('journey').setAttribute('aria-label', 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + s.path_stop);
     sessionStorage.setItem('agiosStop', idx);
+  }
+
+  // The listening screen always says what it is doing, so nobody wonders if it is stuck.
+  // Only the words change here (the guides are not redrawn), so nothing flickers.
+  function tryText() {
+    if (!waiting) return;
+    const two = window.AgiosGuide.get().mode === 'both', I = two ? 'We' : 'I', am = two ? 'We are' : 'I am';
+    const long = trying.since && (Date.now() - trying.since) > 40000;
+    let line, small;
+    if (needTap) { line = 'Tap the screen one time so ' + I.toLowerCase() + ' can start listening.'; small = ''; }
+    else if (trying.phase === 'ready') { line = am + ' getting ready to listen.'; small = trying.pct ? 'Getting ready: <b>' + trying.pct + '</b>' : 'Getting ready...'; }
+    else if (trying.phase === 'quiet') { line = 'It is quiet. ' + am + ' waiting for the prayers.'; small = 'Listening. It is quiet right now.'; }
+    else if (trying.phase === 'heard') {
+      line = long ? I + ' can hear, but ' + I.toLowerCase() + ' do not know these words yet. ' + am + ' still trying.' : am + ' listening to find where we are in the Liturgy.';
+      small = 'Still trying. ' + I + ' heard: <b>' + trying.heard.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</b>';
+    } else { line = am + ' listening to find where we are in the Liturgy.'; small = 'Listening...'; }
+    if ($('jLine').textContent !== line) $('jLine').textContent = line;
+    $('jTry').hidden = !small; if (small && $('jTry').innerHTML !== small) $('jTry').innerHTML = small;
   }
 
   // The arrows are for the child only when this device is NOT listening (practice at home, or the hearing could not start).
@@ -229,16 +248,21 @@
     if (demoTimer) demo();
     try {
       const cues = await fetch('../listener/cues.json').then(r => r.json());
-      tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues, config: { locate: true, farSkip: true, notForLocating: cues.not_for_locating || [] } });
-      if (!keep) { waiting = true; needTap = false; $('journey').classList.add('mic'); }
+      tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues, config: { locate: true, farSkip: true, skipThreshold: 0.85, notForLocating: cues.not_for_locating || [] } });
+      if (!keep) { waiting = true; needTap = false; trying = { phase: 'ready', pct: '', heard: '', pieces: 0, since: 0 }; $('journey').classList.add('mic'); }
       render(false); $('jListen').textContent = 'Stop listening';
       await L.start({
-        status: t => { note(t); if (!/%$/.test(t)) logLine('STATUS  ' + t); const nt = /^Tap the screen/.test(t); if (nt !== needTap) { needTap = nt; if (waiting) render(false); } },
-        quiet: () => { note('Listening... (quiet right now)'); quietCount++; },
+        status: t => { note(t); if (!/%$/.test(t)) logLine('STATUS  ' + t); needTap = /^Tap the screen/.test(t);
+          const m = /(\d+)%$/.exec(t); if (m) { trying.phase = 'ready'; trying.pct = m[1] + '%'; } else if (/^Listening/.test(t)) { trying.phase = 'listen'; if (!trying.since) trying.since = Date.now(); }
+          tryText(); },
+        quiet: () => { note('Listening... (quiet right now)'); quietCount++; if (trying.phase !== 'heard' || quietCount > 3) trying.phase = 'quiet'; if (!trying.since) trying.since = Date.now(); tryText(); },
         text: (text, t, ms) => {
           if (tok !== listenTok) return;
           if (quietCount) { logLine('(quiet for ' + quietCount + ' pieces)'); quietCount = 0; }
           const r = tracker.feed(text, t);
+          const clean = String(text).replace(/\[[^\]]*\]|\([^)]*\)/g, '').trim();   // drop markers like [BLANK_AUDIO]
+          if (clean) { trying.phase = 'heard'; trying.heard = clean.length > 70 ? clean.slice(0, 68) + '...' : clean; trying.pieces++; } if (!trying.since) trying.since = Date.now();
+          tryText();
           logLine('HEARD   "' + text + '"  [' + (ms / 1000).toFixed(1) + ' s]');
           logLine(r.moved ? '  MOVED to ' + r.section + ' (sure ' + r.confidence + ')' : '  stayed at ' + (r.section || 'waiting') + ': ' + r.reason);
           note('Heard: "' + text + '"' + (r.moved ? '' : '  (staying)') + '  [' + (ms / 1000).toFixed(1) + ' s]');
@@ -284,7 +308,7 @@
     if (autoListen && !TEST_NO_MIC && church()) startListening();
   }
   // For screenshots and tests only: show the listening look without a microphone.
-  function preview(on) { waiting = !!on; $('journey').classList.toggle('mic', !!on); render(false); if (on) level(0.05); }
+  function preview(on, t) { waiting = !!on; if (t) trying = Object.assign({ phase: 'listen', pct: '', heard: '', pieces: 0, since: 0 }, t); $('journey').classList.toggle('mic', !!on); render(false); if (on) level(0.05); }
   window.AgiosJourney = { load, setStop, refresh, stopListening, startListening, preview, openMap, closeMap, manual, get sections() { return sections; }, get idx() { return idx; }, get waiting() { return waiting; } };
   document.addEventListener('DOMContentLoaded', () => {
     const step = d => manual(waiting ? 0 : idx + d);
