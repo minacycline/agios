@@ -1,0 +1,13 @@
+{
+  "name": "agios-relay",
+  "version": "1.0.0",
+  "description": "Agios church link relay",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  },
+  "private": true
+}
