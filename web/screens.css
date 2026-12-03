@@ -147,3 +147,4 @@
   html.sign-print, html.sign-print body { background: #fff !important; filter: none !important; } html.sign-print body > *:not(#qr) { display: none !important; }
   html.sign-print #qr { position: static; min-height: 90vh; overflow: visible; } html.sign-print #qr button { display: none; } html.sign-print .qr-pic { width: 12cm; } html.sign-print .qr h2 { font-size: 30pt; } html.sign-print .qr p { font-size: 16pt; } html.sign-print .qr-code { font-size: 40pt; }
 }
+.gs-note { color: var(--soft); font-size: 14px; font-weight: 700; }

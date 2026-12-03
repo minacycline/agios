@@ -2,8 +2,13 @@
    TEST ONLY for now. Nothing is recorded or sent anywhere; sound is turned into
    text on the device and then thrown away. */
 (function () {
-  const MODEL = 'Xenova/whisper-tiny.en', RATE = 16000;
-  const WINDOW = 5, STEP = 2;   // every 2 seconds, listen again to the last 5 seconds, so it reacts quickly
+  const RATE = 16000;
+  // Which hearing model: English only (small, fast) or English and Arabic (bigger, one-time download, slower).
+  // Measured 2026-12-03 on the mini PC, Arabic read speech (5 FLEURS clips): base got 53% of words right at 0.43 s per second of sound.
+  const hearSet = () => { try { return localStorage.getItem('agiosHear') || 'en'; } catch (e) { return 'en'; } };
+  const modelFor = h => h === 'en' ? 'Xenova/whisper-tiny.en' : 'Xenova/whisper-base';
+  let loaded = '';
+  let WINDOW = 5; const STEP = 2;   // every 2 seconds, listen again to the last 5 seconds, so it reacts quickly
   let worker = null, ready = false, loading = null, busy = false, ctx = null, stream = null, node = null, buf = [], bufLen = 0, t0 = 0, on = false, cb = {}, wake = null, busyAt = 0, tap = '';
   const say = t => cb.status && cb.status(t);
 
@@ -15,6 +20,8 @@
   }
 
   function ensureWorker() {
+    const want = modelFor(hearSet());
+    if ((ready || loading) && loaded !== want) { try { worker && worker.terminate(); } catch (x) {} worker = null; ready = false; loading = null; busy = false; }
     if (ready) return Promise.resolve();
     if (loading) return loading;
     loading = new Promise((res, rej) => {
@@ -33,7 +40,7 @@
       // If the hearing part dies (for example the phone ran out of memory), forget it so it can be started fresh.
       worker.onerror = e => { const was = ready; try { w.terminate(); } catch (x) {} worker = null; ready = false; loading = null; busy = false;
         if (was) { if (on && cb.lost) cb.lost('the hearing part stopped'); } else rej(new Error(e.message || 'the hearing part could not start')); };
-      worker.postMessage({ type: 'load', model: MODEL });
+      loaded = want; worker.postMessage({ type: 'load', model: want, multi: !/\.en$/.test(want) });
     });
     return loading;
   }
@@ -61,6 +68,7 @@
     src.connect(node); node.connect(mute); mute.connect(ctx.destination);
     say('Getting the hearing model (one time)...');
     await ensureWorker();
+    WINDOW = hearSet() === 'en' ? 5 : 8;   // Arabic needs longer pieces (5 seconds cut words in half and made it loop)
     on = true; t0 = performance.now(); buf = []; bufLen = 0;
     const rate = ctx.sampleRate, winN = Math.floor(rate * WINDOW), stepN = Math.floor(rate * STEP);
     let fresh = 0;
@@ -122,5 +130,5 @@
   // Get the hearing model ready early, so listening can begin the moment the journey opens.
   function preload() { return ensureWorker().catch(() => {}); }
 
-  const API = window.AgiosListen = { start, stop, prime, preload, testUrl, stallMs: 30000, get on() { return on; }, get tap() { return tap; } };
+  const API = window.AgiosListen = { start, stop, prime, preload, testUrl, hear: hearSet, stallMs: 30000, get on() { return on; }, get tap() { return tap; } };
 })();

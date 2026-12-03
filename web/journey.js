@@ -124,6 +124,15 @@
     if ($('sWhere')) $('sWhere').textContent = waiting ? (trying.phase === 'servant' ? 'Waiting for the servant' : 'Listening, place not found yet') : sections[idx] ? 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + sections[idx].path_stop : '';
   }
 
+  // English cues always; Arabic cues too when this device listens for English and Arabic.
+  function withArabic(c) {
+    if (window.AgiosListen.hear() === 'en' || !c.cues_ar) return c.cues;
+    const all = {}; for (const k of Object.keys(c.cues)) all[k] = c.cues[k].concat(c.cues_ar[k] || []); return all;
+  }
+  function hearBox() {
+    const h = window.AgiosListen.hear();
+    [...$('sHearBtns').children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hear === h)));
+  }
   // ---------- Path map: the whole journey as one road with every stop on it ----------
   let geo = null, mapTok = 0, mapL = 0;
   const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -302,7 +311,7 @@
     if (demoTimer) demo();
     try {
       const cues = await fetch('../listener/cues.json').then(r => r.json());
-      tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues, config: { locate: true, farSkip: true, skipThreshold: 0.85, notForLocating: cues.not_for_locating || [] } });
+      tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: withArabic(cues), config: { locate: true, farSkip: true, skipThreshold: 0.85, notForLocating: cues.not_for_locating || [] } });
       if (!keep) { waiting = true; needTap = false; trying = { phase: 'ready', pct: '', heard: '', pieces: 0, since: 0 }; $('journey').classList.add('mic'); }
       render(false); $('jListen').textContent = 'Stop listening';
       await L.start({
@@ -438,6 +447,10 @@
       $('jLock').addEventListener('click', () => linkText()); linkText();
     }
     $('sLangBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang, 'device'); });
+    hearBox();
+    $('sHearBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      try { localStorage.setItem('agiosHear', b.dataset.hear); } catch (x) {} hearBox();
+      if (window.AgiosListen.on || starting) { stopListening(); setTimeout(() => { restarts = 0; startListening(); }, 300); } });
     $('sReset').addEventListener('click', () => { window.AgiosGrown.close(); if (R && R.code()) { unfollow(); R.leave(); } try { localStorage.removeItem('agiosAsked'); } catch (e) {} window.AgiosGuide.forget(); });
     $('sGuide').addEventListener('click', () => { window.AgiosGrown.close(); window.AgiosGuide.edit(); });
     $('jDemo').addEventListener('click', demo); $('jDemo').hidden = !/[?&]test=1/.test(location.search);
