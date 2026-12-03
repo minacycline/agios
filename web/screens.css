@@ -87,3 +87,4 @@
   .gp-pad button { width: 62px; height: 62px; font-size: 24px; } .gp h2 { font-size: 24px; } .gp p { font-size: 17px; min-height: 0; } #gpCancel { align-self: start; }
   .gs-row3 button, .gs-grid button { min-height: 52px; font-size: 17px; } .gs-tabs button { min-height: 48px; } .gs-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
+.gs-grid button[aria-pressed="true"] { background: var(--path); border-color: var(--gold); }
