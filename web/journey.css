@@ -22,6 +22,10 @@
 .j-guide.duo .guide { width: 50%; }
 .j-guide.duo .guide + .guide { animation-delay: 1.4s; }
 
+/* While finding the place: one small line that shows it is trying (what it is doing, or the last words it heard) */
+.j-try { margin: 0; text-align: center; font-size: clamp(16px, 2.4vmin, 20px); font-weight: 800; line-height: 1.3; color: var(--soft); background: var(--navy-2); border: 2px solid var(--path); border-radius: 18px; padding: 10px 14px; overflow-wrap: anywhere; }
+.j-try b { color: var(--gold); font-weight: 900; }
+
 /* The stop's picture beside its name */
 .j-name { display: flex; align-items: center; justify-content: center; gap: .4em; padding: 0 58px; min-height: 52px; }
 .j-ico { flex: none; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--navy-2); border: 2px solid var(--gold); display: grid; place-items: center; }
