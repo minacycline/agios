@@ -31,3 +31,21 @@ Limits, plainly:
 - Commemoration track, cold start: landed on the Commemoration stop at 20 seconds.
 - Reconciliation track, cold start: landed on the Prayer of Peace stop at 44 seconds.
 - Two files were downloaded to the mini PC by accident during this test (a small Apple lookup text file and the Creed mp3). They can be deleted from Downloads.
+
+## 2026-12-02, build 0.17, whole recording (run by Claude, not in a church)
+
+What was tested: all 15 tracks of the same public recording, from start to end (about 72 minutes), through the app's hearing on the mini PC in Chrome. A 5 second piece was heard every 3 seconds (the live app uses every 2 seconds). The sound file was fed in directly. No microphone, no church room.
+
+A bug this found: with the cues from build 0.9, the Offering track made the app jump to the "I Believe" stop at 144 seconds. The words "One is the Holy Father, one is the Holy Son" are said at the Offering and again before Communion. That cue is removed.
+
+Result with the new cues (version 3), measured on the heard text:
+- Fed in order as one liturgy: 11 moves, all to the right stop and in the right order, 0 wrong.
+  Offering 6 s, Thanksgiving 33 s, Gospel 39 s, Creed 6 s, Prayer of Peace 42 s, Lift Up Your Hearts 57 s, Words of the Last Supper 6 s (times are seconds from the start of that track). The Holy Spirit Comes was found 339 s into the Institution track, which is where that prayer begins in the recording. Remembering Everyone 21 s, Fraction 12 s, I Believe 309 s into the Confession track (its first minutes are sung).
+- Missed: the Trisagion (sung).
+- Starting cold inside each part: all 9 parts that can be found from nothing were found, 0 wrong.
+
+Limits, plainly:
+- The cues were chosen from this same recording, so this is the best case. It says the logic works and has no wrong jump on this recording. It does not say how it will do with another priest, another translation, a real room or a real microphone.
+- The mini PC has no microphone (0 found), so no microphone test can be done on it.
+- Not in the recording, so still untested guesses: Pauline, Catholic Epistle, Acts, Synaxarion, sermon, long litanies, Communion, dismissal.
+- The heard text of the recording is kept only in that browser on the mini PC. It is not in the repo.
