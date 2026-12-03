@@ -138,6 +138,24 @@
    "where": "Journey / guide screen (added 2026-12-03)",
    "text": "Something went wrong. Tap here to fix it.",
    "approval": "DRAFT"
+  },
+  {
+   "id": "join_button",
+   "where": "Start screen, when the church link is on and this device has not joined",
+   "text": "Join your church",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "join_hint",
+   "where": "Join your church screen",
+   "text": "Type the 6 letter church code from your servant.",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "qr_title",
+   "where": "Code for families (servant screen)",
+   "text": "Join our church in Agios. Scan with your phone's camera.",
+   "approval": "DRAFT"
   }
  ]
 }
