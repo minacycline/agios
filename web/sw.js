@@ -1,19 +1,27 @@
 /* Offline: keep every app file on the device after the first open.
-   Online: always take the newest files, so updates show up right away. */
-const CACHE = 'agios-web-0.14';
-const FILES = ['./', 'index.html', 'characters.js', 'manifest.webmanifest', 'fonts/nunito.css', 'journey.css', 'journey.js', 'guide.js', 'screens.css', 'listen.js', 'listen-worker.js', '../listener/tracker.js', '../listener/cues.json', '../listener/demo_transcript.json', '../content/sections.json'];
+   Online: take the newest files, so updates show up right away. If the internet is slow or gone, use the kept copy. */
+const CACHE = 'agios-web-0.15';
+const LIB = 'agios-lib-1';   // the hearing library (from jsDelivr). Its files never change for one version, so keep them for good.
+const FILES = ['./', 'index.html', 'characters.js', 'manifest.webmanifest', 'fonts/nunito.css', 'journey.css', 'journey.js', 'guide.js', 'grown.js', 'screens.css', 'listen.js', 'listen-worker.js', '../listener/tracker.js', '../listener/cues.json', '../listener/demo_transcript.json', '../content/sections.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // Only clear OLD app-file caches. Never touch the hearing model the browser keeps (it is a big download).
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.indexOf('agios-web-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+function timeout(ms) { return new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), ms)); }
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  if (new URL(e.request.url).origin !== location.origin) return; // the hearing model is kept by the browser itself
+  const url = new URL(e.request.url);
+  if (url.hostname === 'cdn.jsdelivr.net') {   // hearing library: kept copy first, so listening can start with no internet
+    e.respondWith(caches.open(LIB).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }))));
+    return;
+  }
+  if (url.origin !== location.origin) return;   // the hearing model itself is kept by the browser
+  const fresh = fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; });
   e.respondWith(
-    fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+    Promise.race([fresh, timeout(3500)]).catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fresh))
   );
 });
