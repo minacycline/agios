@@ -7,7 +7,10 @@
   let listenTok = 0, needTap = false, loadFailed = false, quietStart = false;
   let trying = { phase: 'ready', pct: '', heard: '', pieces: 0, since: 0 };   // what the listening screen tells the child while it looks for the place
   const church = () => sessionStorage.getItem('agiosMode') !== 'home';
-  const busyListening = () => window.AgiosListen.on || (starting && !quietStart);   // a quiet retry keeps the arrows until it really hears
+  const R = window.AgiosRelay;
+  let linkOn = false, following = false, linkDownT = null, lastN = null;   // church link: this device follows the servant
+  const linked = () => !!(R && R.code());
+  const busyListening = () => window.AgiosListen.on || (starting && !quietStart) || following;   // a quiet retry keeps the arrows until it really hears
   const onJourney = () => location.hash === '#journey';
   const TEST_NO_MIC = /[?&]nomic=1/.test(location.search);   // for screenshots and tests
 
@@ -20,7 +23,7 @@
     idx = Math.min(sections.length - 1, Math.max(0, +(sessionStorage.getItem('agiosStop') || 0)));
     $('jDots').innerHTML = sections.map(() => '<i></i>').join('');
     render(false);
-    if (pendingAuto) { pendingAuto = false; if (!TEST_NO_MIC && church() && onJourney()) startListening(); }
+    if (pendingAuto) { pendingAuto = false; if (church() && onJourney()) { if (linked()) follow(); else if (!TEST_NO_MIC) startListening(); } }
   }
 
   function render(animate) {
@@ -29,7 +32,7 @@
       const who = mode === 'both' ? ['kiro', 'demi'] : [mode === 'demi' ? 'demi' : 'kiro'];
       g.innerHTML = who.map(w => window.AgiosGuide.draw(w, 'hear')).join('');
       g.classList.remove('still'); g.classList.toggle('duo', who.length === 2); J.classList.add('waiting');
-      $('jName').textContent = 'Listening for the Liturgy';
+      $('jName').textContent = trying.phase === 'servant' ? 'Waiting for the Liturgy' : 'Listening for the Liturgy';
       $('jWho').textContent = who.length === 2 ? 'Kiro and Demi' : who[0] === 'kiro' ? 'Kiro' : 'Demi';
       tryText();
       $('jRow').hidden = true; $('jSayBox').hidden = true;
@@ -69,7 +72,8 @@
     const two = window.AgiosGuide.get().mode === 'both', I = two ? 'We' : 'I', am = two ? 'We are' : 'I am';
     const long = trying.since && (Date.now() - trying.since) > 40000;
     let line, small;
-    if (needTap) { line = 'Tap the screen one time so ' + I.toLowerCase() + ' can start listening.'; small = ''; }
+    if (trying.phase === 'servant') { line = am + ' waiting for the Liturgy to start.'; small = 'Linked to your church.'; }
+    else if (needTap) { line = 'Tap the screen one time so ' + I.toLowerCase() + ' can start listening.'; small = ''; }
     else if (trying.phase === 'ready') { line = am + ' getting ready to listen.'; small = trying.pct ? 'Getting ready: <b>' + trying.pct + '</b>' : 'Getting ready...'; }
     else if (trying.phase === 'quiet') { line = 'It is quiet. ' + am + ' waiting for the prayers.'; small = 'Listening. It is quiet right now.'; }
     else if (trying.phase === 'heard') {
@@ -88,7 +92,7 @@
     $('jBack').disabled = idx === 0; $('jNext').disabled = idx === last;
     $('jFinish').hidden = waiting || idx !== last;
     $('jNav').hidden = !hand && $('jFinish').hidden;
-    if ($('sWhere')) $('sWhere').textContent = waiting ? 'Listening, place not found yet' : sections[idx] ? 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + sections[idx].path_stop : '';
+    if ($('sWhere')) $('sWhere').textContent = waiting ? (trying.phase === 'servant' ? 'Waiting for the servant' : 'Listening, place not found yet') : sections[idx] ? 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + sections[idx].path_stop : '';
   }
 
   // ---------- Path map: the whole journey as one road with every stop on it ----------
@@ -211,7 +215,7 @@
   function reportText() {
     const build = (document.querySelector('meta[name=build]') || {}).content;
     return ['AGIOS TEST REPORT', 'Version: ' + build, 'Date: ' + new Date().toString(), 'Device: ' + navigator.userAgent,
-      'Screen: ' + innerWidth + ' x ' + innerHeight, 'Lines: ' + report.length, ''].concat(report).join('\n');
+      'Screen: ' + innerWidth + ' x ' + innerHeight, 'Lines: ' + report.length, 'Problems: ' + ((window.AgiosOops || []).join(' | ') || 'none'), ''].concat(report).join('\n');
   }
   function openReport() { $('rText').value = reportText(); $('report').hidden = false; }
   async function copyReport() {
@@ -266,13 +270,13 @@
           logLine('HEARD   "' + text + '"  [' + (ms / 1000).toFixed(1) + ' s]');
           logLine(r.moved ? '  MOVED to ' + r.section + ' (sure ' + r.confidence + ')' : '  stayed at ' + (r.section || 'waiting') + ': ' + r.reason);
           note('Heard: "' + text + '"' + (r.moved ? '' : '  (staying)') + '  [' + (ms / 1000).toFixed(1) + ' s]');
-          if (r.moved) setStop(r.index, null, true);
+          if (r.moved) { setStop(r.index, null, true); share(); }
         },
         level,
         lost: why => { logLine('PROBLEM hearing stopped: ' + why + '. Starting again.'); if (tok !== listenTok) return; const wasWaiting = waiting; L.stop(); starting = false; quietStart = false; $('journey').classList.remove('mic'); nav(); restart(wasWaiting); }
       });
       if (tok !== listenTok || !onJourney()) { L.stop(); starting = false; quietStart = false; return; }   // the child left the journey while it was getting ready
-      starting = false; quietStart = false; $('journey').classList.add('mic');
+      starting = false; quietStart = false; $('journey').classList.add('mic'); logLine('STATUS  sound pickup: ' + L.tap + ' way');
       if (keep && tracker) tracker.jump(idx);   // we already know our place: keep it
       nav();
     } catch (e) {
@@ -300,16 +304,66 @@
     if (sections.length && onJourney()) render(false);
     clearTimeout(retryTimer); note(baseNote);
   }
-  function manual(i) { if (!sections.length) return; setStop(i); logLine('BY HAND to ' + sections[idx].id); if (tracker && window.AgiosListen.on) tracker.jump(idx); }
+  function manual(i) { if (!sections.length) return; setStop(i); logLine('BY HAND to ' + sections[idx].id); if (tracker && window.AgiosListen.on) tracker.jump(idx); share(); }
 
-  function refresh(autoListen) {
+  // ---------- Church link: a servant's taps move every device in the church ----------
+  const FRESH = 6 * 60 * 60 * 1000;   // a stop sent more than 6 hours ago is from an earlier Liturgy: ignore it
+  function share() { if (linkOn && R.leading()) { R.send(idx); linkText(); } }
+  function follow(keep) {
+    if (linkOn || !linked()) return; linkOn = true; lastN = null;
+    const lead = R.leading();
+    if (!lead && keep !== true) { waiting = true; needTap = false; trying = { phase: 'servant', pct: '', heard: '', pieces: 0, since: 0 }; }
+    $('journey').classList.add('link'); render(false); logLine('LINK    church ' + R.code() + (lead ? ' (servant device)' : ''));
+    R.connect({
+      up: () => { clearTimeout(linkDownT); linkDownT = null; lastN = null; following = !R.leading(); nav(); linkText(); logLine('LINK    connected'); },
+      state: m => {
+        const first = lastN === null, isNew = first || m.n > lastN; lastN = m.n; if (!isNew) return;
+        const fresh = Math.abs(Date.now() - m.at) < FRESH;
+        if (m.ended) { if (!first && !R.leading() && onJourney()) { logLine('LINK    servant ended the Liturgy'); location.hash = 'end'; } return; }
+        if (m.live && fresh && m.stop >= 0 && m.stop < sections.length && (waiting || m.stop !== idx)) { logLine('LINK    servant moved to ' + sections[m.stop].id); setStop(m.stop); if (tracker && window.AgiosListen.on) tracker.jump(idx); }
+        linkText();
+      },
+      // Link lost: wait a little (it often comes right back), then give the child the arrows. It keeps trying by itself.
+      down: () => { linkText(); if (!linkDownT) linkDownT = setTimeout(arrows, 12000); },   // (every failed try calls this: do not restart the wait)
+      auth: m => { linkText(m.ok ? '' : m.why === 'wait' ? 'Too many wrong servant codes. Wait 5 minutes.' : 'The servant code is not right any more. This device now only follows.'); following = !R.leading(); nav(); },
+      ack: () => linkText()
+    });
+    clearTimeout(linkDownT); linkDownT = setTimeout(arrows, 12000);   // also when the link never opens at all
+  }
+  function arrows() { linkDownT = null; if (!linkOn || R.up) return; following = false; if (waiting) { waiting = false; render(false); } nav(); logLine('LINK    not connected, arrows on, trying again'); }
+  function unfollow() { if (!linkOn) return; linkOn = false; following = false; clearTimeout(linkDownT); linkDownT = null; R.disconnect(); $('journey').classList.remove('link'); if (waiting && trying.phase === 'servant') waiting = false; }
+  function leave() { stopListening(); unfollow(); }
+  // The church link box in the grown-up area
+  function linkText(extra) {
+    if (!R || !R.enabled() || !$('sLink')) return;
+    $('sLink').hidden = false; const c = R.code(); $('lkOff').hidden = !!c; $('lkOn').hidden = !c; $('lkSend').hidden = $('lkCopy').hidden = !R.leading();
+    $('lkStatus').textContent = extra || (!c ? 'Off. One servant can move every device in the church.' :
+      'Church code: ' + c + '. ' + (R.leading() ? 'This device leads. ' : 'This device follows the servant. ') + (!linkOn ? '' : R.up ? (R.leading() && R.devices ? R.devices + (R.devices === 1 ? ' device connected.' : ' devices connected.') : 'Connected.') : 'Not connected right now. Trying again.'));
+    if (window.AgiosChurchLine) window.AgiosChurchLine();
+  }
+  function linkForm(kind) {
+    const F = $('lkForm'); F.hidden = !kind; F.dataset.kind = kind || ''; $('lkOff').hidden = !!kind || !!R.code(); $('lkMsg').textContent = kind === 'create' ? 'Choose a servant code. Only servants should know it.' : kind === 'join' ? 'For a child\'s device, leave the servant code empty.' : '';
+    $('lkCodeRow').hidden = kind !== 'join'; $('lkCode').value = ''; $('lkPass').value = ''; if (kind) (kind === 'join' ? $('lkCode') : $('lkPass')).focus();
+  }
+  async function linkSubmit(e) {
+    e.preventDefault(); const kind = $('lkForm').dataset.kind, pass = $('lkPass').value.trim();
+    $('lkOk').disabled = true; $('lkMsg').textContent = 'One moment...';
+    try {
+      if (kind === 'create') await R.create(pass); else await R.join($('lkCode').value, pass);
+      linkForm(''); unfollow(); if (church() && onJourney()) { stopListening(); follow(true); } linkText();
+    } catch (err) { $('lkMsg').textContent = /fetch|network|load/i.test(String(err.message)) ? 'The church link cannot be reached right now.' : err.message; }
+    $('lkOk').disabled = false;
+  }
+
+  // keep = true: we came back from Settings, so stay on the stop we were on.
+  function refresh(autoListen, keep) {
     if (!sections.length) { pendingAuto = !!autoListen; return; }
     idx = Math.min(sections.length - 1, Math.max(0, +(sessionStorage.getItem('agiosStop') || 0))); restarts = 0; render(false);
-    if (autoListen && !TEST_NO_MIC && church()) startListening();
+    if (autoListen && church()) { if (linked()) follow(keep === true); else if (!TEST_NO_MIC) startListening(keep === true); }
   }
   // For screenshots and tests only: show the listening look without a microphone.
   function preview(on, t) { waiting = !!on; if (t) trying = Object.assign({ phase: 'listen', pct: '', heard: '', pieces: 0, since: 0 }, t); $('journey').classList.toggle('mic', !!on); render(false); if (on) level(0.05); }
-  window.AgiosJourney = { load, setStop, refresh, stopListening, startListening, preview, openMap, closeMap, manual, get sections() { return sections; }, get idx() { return idx; }, get waiting() { return waiting; } };
+  window.AgiosJourney = { load, setStop, refresh, stopListening, startListening, leave, follow, get following() { return following; }, preview, openMap, closeMap, manual, get sections() { return sections; }, get idx() { return idx; }, get waiting() { return waiting; } };
   document.addEventListener('DOMContentLoaded', () => {
     const step = d => manual(waiting ? 0 : idx + d);
     $('jBack').addEventListener('click', () => { if (!busyListening()) step(-1); });
@@ -318,13 +372,22 @@
     // grown-up area (behind the PIN)
     $('sBack').addEventListener('click', () => step(-1)); $('sNext').addEventListener('click', () => step(1));
     $('sJump').addEventListener('click', () => { window.AgiosGrown.close(); openMap(true); });
-    $('sFinish').addEventListener('click', () => { window.AgiosGrown.close(); location.hash = 'end'; });
-    $('sReset').addEventListener('click', () => { window.AgiosGrown.close(); window.AgiosGuide.reset(); });
+    $('sFinish').addEventListener('click', () => { if (linkOn && R.leading()) R.end(); window.AgiosGrown.close(); location.hash = 'end'; });
+    if (R && R.enabled()) {
+      $('lkCreate').addEventListener('click', () => linkForm('create')); $('lkJoin').addEventListener('click', () => linkForm('join'));
+      $('lkCancel').addEventListener('click', () => { linkForm(''); linkText(); }); $('lkForm').addEventListener('submit', linkSubmit);
+      $('lkSend').addEventListener('click', () => { const ok = R.send(idx); linkText(ok ? 'Sent: stop ' + (idx + 1) + ' to everyone.' : 'Not connected right now. It will be sent as soon as the link is back.'); });
+      $('lkCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(R.familyLink()); linkText('Family link copied. Send it to the families.'); } catch (e) { linkText('Family link: ' + R.familyLink()); } });
+      $('lkLeave').addEventListener('click', () => { unfollow(); R.leave(); linkText(); if (church() && onJourney() && !TEST_NO_MIC) startListening(true); else nav(); });
+      $('jLock').addEventListener('click', () => linkText()); linkText();
+    }
+    $('sReset').addEventListener('click', () => { window.AgiosGrown.close(); if (R && R.code()) { unfollow(); R.leave(); } window.AgiosGuide.forget(); });
+    $('sGuide').addEventListener('click', () => { window.AgiosGrown.close(); window.AgiosGuide.edit(); });
     $('jDemo').addEventListener('click', demo); $('jDemo').hidden = !/[?&]test=1/.test(location.search);
     $('jReport').addEventListener('click', openReport); $('rCopy').addEventListener('click', copyReport); $('rClose').addEventListener('click', () => { $('report').hidden = true; });
     $('jMapBtn').addEventListener('click', () => openMap(false)); $('mClose').addEventListener('click', closeMap);
     addEventListener('resize', () => { if (!$('jMap').hidden && $('jMap').classList.contains('open')) openMap(); });
-    $('jListen').addEventListener('click', () => { if (busyListening()) stopListening(); else { restarts = 0; window.AgiosListen.prime(); startListening(); } });
+    $('jListen').addEventListener('click', () => { if (window.AgiosListen.on || starting) stopListening(); else { restarts = 0; window.AgiosListen.prime(); startListening(); } });
     note(baseNote); load();
   });
 })();
