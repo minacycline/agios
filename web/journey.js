@@ -61,7 +61,7 @@
       $('jName').textContent = trying.phase === 'servant' ? 'Waiting for the Liturgy' : 'Listening for the Liturgy';
       $('jWho').textContent = who.length === 2 ? 'Kiro and Demi' : who[0] === 'kiro' ? 'Kiro' : 'Demi';
       tryText();
-      $('jRow').hidden = true; $('jSayBox').hidden = true;
+      $('jRow').hidden = true; $('jSayBox').hidden = true; $('jDyk').hidden = true; $('jDykCard').hidden = true;
       [...$('jDots').children].forEach(d => d.className = '');
       $('jPrevStop').hidden = $('jNextStop').hidden = true;
       J.setAttribute('aria-label', 'Listening for the Liturgy'); nav();
@@ -81,6 +81,8 @@
     $('jLook').textContent = s.look_up;
     $('jTurnLabel').textContent = s.think_about ? 'Think about' : 'Your turn';
     $('jTurn').textContent = s.think_about || s.your_turn;
+    // Did you know? A small true fact from the Diocese's own lessons. Opens only when the child taps it.
+    $('jDyk').hidden = !s.did_you_know; $('jDykCard').hidden = true;
     const say = s.say_it_with_me;
     $('jSayBox').hidden = !say;
     if (say) { $('jSay').textContent = say.text; $('jSound').textContent = say.sound ? 'Say: ' + say.sound + (say.meaning ? '  (' + say.meaning + ')' : '') : ''; $('jSound').hidden = !say.sound; }
@@ -399,6 +401,10 @@
     // grown-up area (behind the PIN)
     $('sBack').addEventListener('click', () => step(-1)); $('sNext').addEventListener('click', () => step(1));
     $('sJump').addEventListener('click', () => { window.AgiosGrown.close(); openMap(true); });
+    $('jDyk').addEventListener('click', () => { const s = sections[idx]; if (!s || !s.did_you_know) return; $('jDykText').textContent = s.did_you_know.text; $('jDykCard').hidden = false; $('jDykOk').focus(); logLine('DID YOU KNOW opened at ' + s.id); });
+    const dykClose = () => { $('jDykCard').hidden = true; $('jDyk').focus(); };
+    $('jDykOk').addEventListener('click', dykClose); $('jDykCard').addEventListener('click', e => { if (e.target === $('jDykCard')) dykClose(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('jDykCard').hidden) dykClose(); });
     $('sFinish').addEventListener('click', () => { if (linkOn && R.leading()) R.end(); window.AgiosGrown.close(); location.hash = 'end'; });
     if (R && R.enabled()) {
       $('lkCreate').addEventListener('click', () => linkForm('create')); $('lkJoin').addEventListener('click', () => linkForm('join'));
