@@ -4,7 +4,7 @@
 (function () {
   const MODEL = 'Xenova/whisper-tiny.en', RATE = 16000;
   const WINDOW = 5, STEP = 2;   // every 2 seconds, listen again to the last 5 seconds, so it reacts quickly
-  let worker = null, ready = false, loading = null, busy = false, ctx = null, stream = null, node = null, buf = [], bufLen = 0, t0 = 0, on = false, cb = {}, wake = null;
+  let worker = null, ready = false, loading = null, busy = false, ctx = null, stream = null, node = null, buf = [], bufLen = 0, t0 = 0, on = false, cb = {}, wake = null, busyAt = 0;
   const say = t => cb.status && cb.status(t);
 
   function resample(input, inRate) {
@@ -18,15 +18,21 @@
     if (ready) return Promise.resolve();
     if (loading) return loading;
     loading = new Promise((res, rej) => {
-      worker = new Worker('listen-worker.js', { type: 'module' });
+      let last = performance.now();
+      const w = worker = new Worker('listen-worker.js', { type: 'module' });
+      // If nothing arrives for a while (very slow or broken internet), give up cleanly instead of waiting forever.
+      const watch = setInterval(() => { if (ready || worker !== w) return clearInterval(watch);
+        if (performance.now() - last > API.stallMs) { clearInterval(watch); try { w.terminate(); } catch (x) {} worker = null; loading = null; rej(new Error('the hearing could not get ready (slow or no internet)')); } }, 1000);
       worker.onmessage = e => {
-        const m = e.data;
+        const m = e.data; last = performance.now();
         if (m.type === 'progress') say('Getting the hearing model (one time): ' + m.pct + '%');
         else if (m.type === 'ready') { ready = true; res(); }
         else if (m.type === 'text') { busy = false; cb.text && cb.text(m.text, m.t, m.ms); }
-        else if (m.type === 'error') { busy = false; say('Hearing problem: ' + m.message); if (!ready) { loading = null; rej(new Error(m.message)); } }
+        else if (m.type === 'error') { busy = false; say('Hearing problem: ' + m.message); if (!ready) { try { w.terminate(); } catch (x) {} worker = null; loading = null; rej(new Error(m.message)); } }
       };
-      worker.onerror = e => { loading = null; rej(new Error(e.message || 'the hearing part could not start')); };
+      // If the hearing part dies (for example the phone ran out of memory), forget it so it can be started fresh.
+      worker.onerror = e => { const was = ready; try { w.terminate(); } catch (x) {} worker = null; ready = false; loading = null; busy = false;
+        if (was) { if (on && cb.lost) cb.lost('the hearing part stopped'); } else rej(new Error(e.message || 'the hearing part could not start')); };
       worker.postMessage({ type: 'load', model: MODEL });
     });
     return loading;
@@ -35,12 +41,15 @@
   function send(samples, t) {
     let e = 0, n = 0; for (let i = 0; i < samples.length; i += 4) { e += samples[i] * samples[i]; n++; }
     if (Math.sqrt(e / n) < 0.006) { cb.quiet && cb.quiet(); return false; }
-    if (busy) return false;
-    busy = true; worker.postMessage({ type: 'audio', samples, t }, [samples.buffer]); return true;
+    if (busy && performance.now() - busyAt > 25000) {   // stuck on one piece for far too long: start the hearing part again
+      try { worker.terminate(); } catch (x) {} worker = null; ready = false; loading = null; busy = false; if (cb.lost) cb.lost('one piece took too long'); return false; }
+    if (busy || !worker || !ready) return false;
+    busy = true; busyAt = performance.now(); worker.postMessage({ type: 'audio', samples, t }, [samples.buffer]); return true;
   }
 
   async function start(callbacks) {
     cb = callbacks || {};
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('this browser cannot use the microphone here');
     say('Asking for the microphone...');
     stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
     prime(); if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) {} }
@@ -56,14 +65,25 @@
       const d = new Float32Array(e.inputBuffer.getChannelData(0)); buf.push(d); bufLen += d.length; fresh += d.length;
       if (cb.level) { let q = 0; for (let i = 0; i < d.length; i += 8) q += d[i] * d[i]; cb.level(Math.sqrt(q / (d.length / 8))); }   // how loud right now, for the listening picture
       while (bufLen - buf[0].length >= winN) { bufLen -= buf[0].length; buf.shift(); }   // keep only the last few seconds
-      if (fresh < stepN || busy) return;            // if still working on the last piece, send as soon as it is free
+      if (fresh < stepN || (busy && performance.now() - busyAt < 25000)) return;   // if still working on the last piece, send as soon as it is free
       fresh = 0;
       const all = new Float32Array(bufLen); let o = 0; for (const b of buf) { all.set(b, o); o += b.length; }
       send(resample(all, rate), (performance.now() - t0) / 1000);
     };
-    try { wake = await navigator.wakeLock.request('screen'); } catch (e) { /* screen may sleep on this device */ }
-    say(ctx.state === 'suspended' ? 'Tap the screen once so I can listen.' : 'Listening...');
+    stream.getAudioTracks().forEach(tr => { tr.onended = () => { if (on && cb.lost) cb.lost('the microphone was taken away'); }; });
+    await keepAwake();
+    say(ctx.state !== 'running' ? 'Tap the screen once so I can listen.' : 'Listening...');
+    ctx.onstatechange = () => { if (on && ctx) say(ctx.state === 'running' ? 'Listening...' : 'Tap the screen once so I can listen.'); };
   }
+
+  async function keepAwake() { try { if (navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); } catch (e) { /* screen may sleep on this device */ } }
+  // Coming back to the app (after the phone was locked or another app was open): wake the sound engine and the screen lock again.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !on) return;
+    if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+    if (stream && stream.getAudioTracks().some(tr => tr.readyState === 'ended')) { if (cb.lost) cb.lost('the microphone stopped while the app was away'); return; }
+    keepAwake();
+  });
 
   // Call inside a tap, so phones let the sound engine start.
   function prime() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume().catch(() => {}); }
@@ -71,9 +91,10 @@
 
   function stop() {
     on = false;
-    if (node) { node.onaudioprocess = null; node.disconnect(); }
-    if (stream) stream.getTracks().forEach(t => t.stop());
-    if (ctx) ctx.close();
+    if (node) { node.onaudioprocess = null; try { node.disconnect(); } catch (e) {} }
+    if (stream) stream.getTracks().forEach(t => { t.onended = null; t.stop(); });
+    if (ctx) { ctx.onstatechange = null; try { ctx.close(); } catch (e) {} }
+    busy = false;
     if (wake) { try { wake.release(); } catch (e) {} }
     node = stream = ctx = wake = null;
   }
@@ -97,5 +118,5 @@
   // Get the hearing model ready early, so listening can begin the moment the journey opens.
   function preload() { return ensureWorker().catch(() => {}); }
 
-  window.AgiosListen = { start, stop, prime, preload, testUrl, get on() { return on; } };
+  const API = window.AgiosListen = { start, stop, prime, preload, testUrl, stallMs: 30000, get on() { return on; } };
 })();
