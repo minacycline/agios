@@ -1,6 +1,6 @@
 # Agios privacy, in plain words
 
-For parents. Last updated 2026-12-02 (version 0.15, a test version).
+For parents. Last updated 2026-12-02 (version 0.17, a test version).
 
 ## What Agios never does
 - No accounts, logins or names.
