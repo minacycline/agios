@@ -38,6 +38,16 @@ Forgot the PIN? Clear this site's data in the browser settings, then choose a ne
 ## What each stop's picture is
 1 bread with a cross, 2 hands together, 3 letter page, 4 envelope, 5 boat, 6 book with a star, 7 three crosses, 8 open book with a cross, 9 speech bubble, 10 globe, 11 shield with a cross, 12 olive branch, 13 heart with an arrow up, 14 bread and cup, 15 rays coming down, 16 candle, 17 broken bread, 18 cross, 19 chalice, 20 open door.
 
+## Servant remote (when the church link is switched on)
+This is the one screen a servant needs on Sunday. It shows on the first screen of any device that holds the servant code.
+- **Start the Liturgy**, then one big **Next** for each stop. **Back one stop** if you went too far.
+- The list shows every stop. Tap one to jump everyone there (for example when Abouna skips a part).
+- The top line shows how many devices are following and how many servants are connected. Two or more servants can use the remote at the same time. Each sees the other's taps.
+- If nobody taps for 15 minutes, the remote asks "Still on this stop?". Only servants see it.
+- **More** has: Door sign for families (QR code, with Print), Copy the family link, See what the children see, End the Liturgy for everyone (tap twice).
+- On a servant's device the grown-up area opens without the PIN, because the device already holds the servant code.
+- The first time a family opens the app it asks one time if they want to join a church. "Not now" is remembered.
+
 ## Church link (when it is switched on)
 - One servant's taps move every device in the same church. No hearing is needed, so Coptic, Arabic and English all work the same.
 - **Start a church link** (grown-up area): choose a 6 number servant code. The app shows a 6 letter church code.
