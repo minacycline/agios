@@ -284,3 +284,7 @@
   .n-arrow { width: 44px; height: 44px; padding: 9px; } .n-finish { min-height: 44px; font-size: 18px; }
   .dyk-btn { min-height: 26px; font-size: 12px; padding: 0 8px; }
 }
+
+/* TV mode (grown-up area): a clean picture for one iPad shown on the TV. The lock is invisible but still opens the grown-up area. */
+html.tv .j-mapbtn { display: none; }
+html.tv .j-lock { opacity: 0; }

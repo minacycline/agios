@@ -53,6 +53,11 @@
     const dim = on => { document.documentElement.classList.toggle('dim', on); $('sDim').setAttribute('aria-pressed', on); $('sDim').textContent = on ? 'Dim is on (tap for bright)' : 'Dim the screen'; try { localStorage.setItem('agiosDim', on ? '1' : ''); } catch (e) {} };
     let wasDim = false; try { wasDim = localStorage.getItem('agiosDim') === '1'; } catch (e) {}
     dim(wasDim); $('sDim').addEventListener('click', () => dim(!document.documentElement.classList.contains('dim')));
+    // TV mode: for one iPad shown on the TV. Hides the map button and makes the lock invisible
+    // (it still works: tap the top left corner to come back here).
+    const tv = on => { document.documentElement.classList.toggle('tv', on); $('sTV').setAttribute('aria-pressed', on); $('sTV').textContent = on ? 'TV mode is on (tap to turn off)' : 'TV mode'; try { localStorage.setItem('agiosTV', on ? '1' : ''); } catch (e) {} };
+    let wasTV = false; try { wasTV = localStorage.getItem('agiosTV') === '1'; } catch (e) {}
+    tv(wasTV); $('sTV').addEventListener('click', () => tv(!document.documentElement.classList.contains('tv')));
     $('gpPanel').addEventListener('click', () => { if (!$('grown').hidden) until = Date.now() + OPEN_FOR; });
   });
   window.AgiosGrown = { open, close, unlocked };
