@@ -19,8 +19,16 @@
 
   // Old and new spellings count as the same word.
   const SAME = { thy: 'your', thine: 'your', thee: 'you', thou: 'you', ye: 'you', art: 'are', hast: 'have', unto: 'to', oh: 'o', saviour: 'savior', hallelujah: 'alleluia', alleluja: 'alleluia', halleluja: 'alleluia' };
+  // Arabic: the same word can be written several ways (marks, hamza forms, final letters). Make them one form.
+  function arabic(s) {
+    return s.replace(/[\u064B-\u065F\u0670\u0640]/g, '')            // short-vowel marks and the long stretch line
+      .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')             // all alef forms -> plain alef
+      .replace(/\u0629/g, '\u0647').replace(/\u0649/g, '\u064A')      // final taa -> haa, final alef -> yaa
+      .replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A')      // hamza on waw / yaa -> the plain letter
+      .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660));
+  }
   function tokens(text) {
-    return String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean).map(w => SAME[w] || w);
+    return arabic(String(text).toLowerCase()).replace(/[^a-z0-9'\u0621-\u064A ]+/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean).map(w => SAME[w] || w);
   }
   // Whisper sometimes gets one letter wrong ("holly" for "holy"). Long words may differ by one letter.
   function near(a, b) {

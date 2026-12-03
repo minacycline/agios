@@ -39,4 +39,19 @@ const f2 = f.feed('lift up your heart we have them with the lord', 30);
 const f3 = f.feed('thank you for watching', 60);                                    // a common Whisper mistake on silence: must stay
 const fuzzOk = f1.section === 'reconciliation' && f2.section === 'anaphora' && !f3.moved;
 console.log('small mistakes:', f1.section, '|', f2.section, '| stays on nonsense:', !f3.moved);
-process.exit(ok && !wrong && locOk && skipOk && demoOk && fuzzOk ? 0 : 1);
+
+// Arabic: the tracker reads Arabic words, with different spellings counted as the same
+{
+  const T = require('./tracker.js'), c = require('./cues.json');
+  const order = Object.keys(c.cues), all = {}; for (const k of order) all[k] = c.cues[k].concat(c.cues_ar[k] || []);
+  const tr = T.create({ order, cues: all, config: { locate: true, farSkip: true, notForLocating: c.not_for_locating } });
+  const a = tr.feed('فَصْلٌ مِنْ أعمال آبائِنا الرُّسُل الأطهار', 1).section;
+  const b = tr.feed('قُدّوسُ اللّه قدّوس القوي قدّوس الحيّ الذى لا يموت', 2).section;
+  const n = tr.feed('كلام عادي لا علاقة له بالقداس', 3).section;
+  const e = tr.feed('Stand in the fear of God. Let us hear the holy gospel', 4).section;
+  const ok = a === 'acts' && b === 'trisagion' && n === 'trisagion' && e === 'gospel';
+  console.log('arabic: acts, trisagion, stays on other words, then English gospel:', ok, '|', a, b, n, e);
+  global.arOk = ok;
+}
+process.exit(ok && !wrong && locOk && skipOk && demoOk && fuzzOk && global.arOk ? 0 : 1);
+

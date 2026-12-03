@@ -154,5 +154,106 @@
   "creed",
   "dismissal"
  ],
- "not_for_locating_note": "Words for these parts are also said at other times (for example the Creed and the Thanksgiving in the prayers before the liturgy), so they are never used to find our place from nothing. They still work when the part just before them was already found. The Our Father was removed from the cue list because it is said in many places."
+ "not_for_locating_note": "Words for these parts are also said at other times (for example the Creed and the Thanksgiving in the prayers before the liturgy), so they are never used to find our place from nothing. They still work when the part just before them was already found. The Our Father was removed from the cue list because it is said in many places.",
+ "cues_ar": {
+  "offering": [
+   "مجدا واكراما اكراما ومجدا للثالوث القدوس",
+   "هذا هو اليوم الذي صنعه الرب",
+   "فلنفرح ونبتهج فيه"
+  ],
+  "thanksgiving": [
+   "فلنشكر صانع الخيرات الرحوم الله",
+   "لانه سترنا واعاننا وحفظنا وقبلنا اليه",
+   "واتى بنا الى هذه الساعة"
+  ],
+  "pauline": [
+   "فصل من رسالة معلمنا بولس الرسول",
+   "نعمة الله الاب تكون مع جميعكم"
+  ],
+  "catholic": [
+   "فصل من رسالة الكاثوليكون",
+   "لا تحبوا العالم ولا الاشياء التي في العالم",
+   "لان العالم يمضي وشهوته معه"
+  ],
+  "acts": [
+   "فصل من اعمال ابائنا الرسل الاطهار",
+   "لم تزل كلمة الرب تنمو وتكثر"
+  ],
+  "synaxarion": [
+   "السنكسار",
+   "يوم من ايام السنكسار"
+  ],
+  "trisagion": [
+   "قدوس الله قدوس القوي قدوس الحي الذي لا يموت",
+   "الذي ولد من العذراء ارحمنا",
+   "الذي صلب عنا ارحمنا",
+   "الذي قام من الاموات"
+  ],
+  "gospel": [
+   "قفوا بخوف امام الله لنسمع الانجيل المقدس",
+   "فصل من بشارة معلمنا",
+   "المجد لك يا رب",
+   "اسجدوا لانجيل يسوع المسيح"
+  ],
+  "sermon": [
+   "بسم الاب والابن والروح القدس الاله الواحد امين"
+  ],
+  "litanies": [
+   "اطلبوا عن سلام الواحدة الوحيدة المقدسة الجامعة الرسولية",
+   "عن ابينا المكرم رئيس الاساقفة"
+  ],
+  "creed": [
+   "بالحقيقة نؤمن باله واحد الله الاب ضابط الكل",
+   "نور من نور اله حق من اله حق",
+   "مولود غير مخلوق",
+   "ما يرى وما لا يرى"
+  ],
+  "reconciliation": [
+   "يا الله العظيم الابدي",
+   "قبلوا بعضكم بعضا بقبلة مقدسة",
+   "صلوا من اجل السلام الكامل والمحبة"
+  ],
+  "anaphora": [
+   "ارفعوا قلوبكم",
+   "هي عند الرب",
+   "مستحق وعادل",
+   "قدوس قدوس قدوس رب الصاباؤوت",
+   "السماء والارض مملوءتان من مجدك الاقدس"
+  ],
+  "institution": [
+   "خذوا كلوا منه كلكم",
+   "هذا هو جسدي",
+   "هذا هو دمي",
+   "اصنعوا هذا لذكري",
+   "نؤمن ونصدق ونمجد"
+  ],
+  "epiclesis": [
+   "نسبحك نباركك نخدمك نسجد لك",
+   "اسجدوا لله بخوف ورعدة"
+  ],
+  "commemoration": [
+   "القديسة المملوءة مجدا العذراء كل حين",
+   "بركتهم المقدسة فلتكن معنا"
+  ],
+  "fraction": [
+   "ايضا فلنشكر الله",
+   "ابانا الذي في السماوات ليتقدس اسمك",
+   "نسجد لجسدك المقدس"
+  ],
+  "confession": [
+   "امين امين امين اؤمن اؤمن اؤمن واعترف الى النفس الاخير",
+   "القدسات للقديسين",
+   "مبارك الرب يسوع المسيح ابن الله"
+  ],
+  "communion": [
+   "سبحوا الله في جميع قديسيه",
+   "سبحوه بصوت البوق"
+  ],
+  "dismissal": [
+   "امضوا بسلام",
+   "محبة الله الاب ونعمة الابن الوحيد",
+   "الله يتراءف علينا ويباركنا"
+  ]
+ },
+ "cues_ar_note": "DRAFT 2026-12-03: short Arabic phrases written by Claude from the common Arabic of the Coptic Liturgy of St. Basil, not copied from any Diocese page. Mina to check every line before church use. Only used for matching, never shown to a child."
 }
