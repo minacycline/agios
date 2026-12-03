@@ -37,6 +37,10 @@
     "not_in_diocese_pages": [
      "That the bread chosen is \"the Lamb\" wording for kids"
     ]
+   },
+   "did_you_know": {
+    "text": "Abouna lifts the Lamb high over his head and walks all the way around the altar with it.",
+    "source": "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
    }
   },
   {
@@ -79,6 +83,10 @@
      "Posture \"stand and bow your head\"",
      "Response \"Amen\""
     ]
+   },
+   "did_you_know": {
+    "text": "Right after this prayer, we ask Saint Mary, the angels and the saints to pray with us.",
+    "source": "S1 Southern Diocese wiki, Coptic Liturgies"
    }
   },
   {
@@ -115,6 +123,10 @@
     "not_in_diocese_pages": [
      "Posture \"sit\" (S3 gives no posture for the readings)"
     ]
+   },
+   "did_you_know": {
+    "text": "While the letter is read, Abouna is praying quietly and offering incense.",
+    "source": "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
    }
   },
   {
@@ -152,6 +164,10 @@
     "not_in_diocese_pages": [
      "Posture \"sit\" (S3 gives no posture for the readings)"
     ]
+   },
+   "did_you_know": {
+    "text": "Four apostles wrote these letters: James, Peter, Jude and John.",
+    "source": "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
    }
   },
   {
@@ -188,7 +204,8 @@
     "not_in_diocese_pages": [
      "Posture \"sit\" (S3 gives no posture for the readings)"
     ]
-   }
+   },
+   "did_you_know": null
   },
   {
    "id": "synaxarion",
@@ -224,6 +241,10 @@
     "not_in_diocese_pages": [
      "Posture \"sit\""
     ]
+   },
+   "did_you_know": {
+    "text": "Every day of the year has its own saints, so this story changes every day.",
+    "source": "S1 Southern Diocese wiki, Coptic Liturgies"
    }
   },
   {
@@ -265,6 +286,10 @@
      "Posture \"stand\"",
      "That the people sing it"
     ]
+   },
+   "did_you_know": {
+    "text": "This hymn is very, very old. The Church connects it to Joseph and Nicodemus, the two men who buried Jesus.",
+    "source": "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
    }
   },
   {
@@ -307,6 +332,10 @@
     "not_in_diocese_pages": [
      "Response \"Glory to You, O Lord\""
     ]
+   },
+   "did_you_know": {
+    "text": "Before the Gospel, Abouna walks around the altar with incense while we sing a psalm.",
+    "source": "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
    }
   },
   {
@@ -341,7 +370,8 @@
      "Whole stop: no Diocese page lists the sermon or where it comes",
      "Posture \"sit\""
     ]
-   }
+   },
+   "did_you_know": null
   },
   {
    "id": "litanies",
@@ -383,6 +413,10 @@
      "Response \"Lord, have mercy\"",
      "Posture \"stand\""
     ]
+   },
+   "did_you_know": {
+    "text": "We even pray for the president and the leaders of our country.",
+    "source": "S1 Southern Diocese wiki, Coptic Liturgies"
    }
   },
   {
@@ -422,6 +456,10 @@
     "not_in_diocese_pages": [
      "Posture \"stand\""
     ]
+   },
+   "did_you_know": {
+    "text": "The Creed we say is called the Nicene Creed.",
+    "source": "S1 Southern Diocese wiki, Coptic Liturgies"
    }
   },
   {
@@ -459,7 +497,8 @@
     "not_in_diocese_pages": [
      "Greeting your neighbors"
     ]
-   }
+   },
+   "did_you_know": null
   },
   {
    "id": "anaphora",
@@ -500,6 +539,10 @@
     "not_in_diocese_pages": [
      "Posture \"stand\""
     ]
+   },
+   "did_you_know": {
+    "text": "At \"Holy, Holy, Holy\", Abouna makes three crosses: on himself, on the servants, and on all of us.",
+    "source": "S2 Southern Diocese lesson, Liturgy of the Believers"
    }
   },
   {
@@ -542,6 +585,10 @@
      "Response \"Amen. We believe.\" (S2 gives no people's answer here)",
      "Posture \"stand very still\""
     ]
+   },
+   "did_you_know": {
+    "text": "Abouna takes the covers off the bread and the cup before this prayer.",
+    "source": "S2 Southern Diocese lesson, Liturgy of the Believers"
    }
   },
   {
@@ -579,7 +626,8 @@
      "S2 Southern Diocese lesson, Liturgy of the Believers: \"ALL now kneel and worship\""
     ],
     "not_in_diocese_pages": []
-   }
+   },
+   "did_you_know": null
   },
   {
    "id": "commemoration",
@@ -621,6 +669,10 @@
     "not_in_diocese_pages": [
      "Response \"Lord, have mercy\""
     ]
+   },
+   "did_you_know": {
+    "text": "The Church even prays for the waters, the plants and the crops of the earth.",
+    "source": "S1 Southern Diocese wiki, Coptic Liturgies"
    }
   },
   {
@@ -664,6 +716,10 @@
     "not_in_diocese_pages": [
      "Posture during the Our Father"
     ]
+   },
+   "did_you_know": {
+    "text": "Abouna breaks the holy Bread into pieces, then puts it back together so it is whole again.",
+    "source": "S2 Southern Diocese lesson, Liturgy of the Believers"
    }
   },
   {
@@ -700,6 +756,10 @@
      "S2 Southern Diocese lesson, Liturgy of the Believers: priest confesses the faith, the deacon answers for the people"
     ],
     "not_in_diocese_pages": []
+   },
+   "did_you_know": {
+    "text": "The deacon holds a cloth in front of his face, as if covering it from God's glory.",
+    "source": "S2 Southern Diocese lesson, Liturgy of the Believers"
    }
   },
   {
@@ -738,6 +798,10 @@
     "not_in_diocese_pages": [
      "\"Stay close to your family\""
     ]
+   },
+   "did_you_know": {
+    "text": "The psalm we sing now is Psalm 150, the very last psalm in the Bible.",
+    "source": "S1 Southern Diocese wiki, Coptic Liturgies"
    }
   },
   {
@@ -780,6 +844,10 @@
      "Response \"Amen\"",
      "Posture \"bow for the blessing\""
     ]
+   },
+   "did_you_know": {
+    "text": "The blessed bread is called the Eulogia, which means blessing.",
+    "source": "S2 Southern Diocese lesson, Liturgy of the Believers"
    }
   }
  ]
