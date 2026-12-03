@@ -36,7 +36,8 @@
     const kiroTurn = mode === 'kiro' ? true : mode === 'demi' ? false : idx % 2 === 0;   // both: take turns, one comment per stop
     g.innerHTML = window.AgiosGuide.draw(kiroTurn ? 'kiro' : 'demi', s.pose);
     g.classList.toggle('still', !!s.keep_still);
-    $('jName').textContent = s.path_stop;
+    // the same small picture as on the map, beside the stop name
+    $('jName').innerHTML = (ICON[s.id] ? '<span class="j-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICON[s.id] + '</svg></span>' : '') + '<span>' + s.path_stop.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
     $('jWho').textContent = kiroTurn ? 'Kiro' : 'Demi';
     $('jLine').textContent = kiroTurn ? s.kiro_line : s.demi_line;
     $('jLook').textContent = s.look_up;
