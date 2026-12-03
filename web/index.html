@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.27">
+<meta name="build" content="agios-web-0.28">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -157,13 +157,16 @@ button { font-family: inherit; }
     <div class="j-guide" id="jGuide"></div>
   </div>
   <div class="j-words" aria-live="polite">
-    <div class="bubble" id="jBubble"><span class="who" id="jWho"></span><p id="jLine"></p></div>
+    <div class="bubble" id="jBubble"><button type="button" class="dyk-btn" id="jDyk" hidden>Did you know?</button><span class="who" id="jWho"></span><p id="jLine"></p></div>
     <p class="j-try" id="jTry" hidden></p>
     <div class="j-row" id="jRow">
       <div class="card look"><b>Look up!</b><span id="jLook"></span></div>
       <div class="card turn"><b id="jTurnLabel">Your turn</b><span id="jTurn"></span></div>
     </div>
     <div class="card say" id="jSayBox"><b>Say it with me</b><span class="big" id="jSay"></span><span class="sound" id="jSound"></span></div>
+  </div>
+  <div class="dyk" id="jDykCard" role="dialog" aria-modal="true" aria-labelledby="jDykTitle" hidden>
+    <div class="dyk-box"><b id="jDykTitle">Did you know?</b><p id="jDykText"></p><button type="button" class="big-btn" id="jDykOk">OK</button></div>
   </div>
   <div class="j-map" id="jMap" hidden>
     <h3 class="m-title" id="mTitle"></h3>
