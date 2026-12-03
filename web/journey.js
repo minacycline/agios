@@ -182,7 +182,7 @@
   }
   // paint the map with the marker L units along the road; "at" is the stop we are standing on (or -1)
   function mapPaint(L, at) {
-    mapL = L;
+    mapL = L; if (!geo) return;   // (the language just changed: the map is rebuilt the next time it opens)
     const p = geo.base.getPointAtLength(L);
     $('mMark').setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
     $('mDone').setAttribute('stroke-dasharray', L.toFixed(1) + ' ' + geo.total);
@@ -410,7 +410,7 @@
       $('jLock').addEventListener('click', () => linkText()); linkText();
     }
     $('sLangBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang, 'device'); });
-    $('sReset').addEventListener('click', () => { window.AgiosGrown.close(); if (R && R.code()) { unfollow(); R.leave(); } window.AgiosGuide.forget(); });
+    $('sReset').addEventListener('click', () => { window.AgiosGrown.close(); if (R && R.code()) { unfollow(); R.leave(); } try { localStorage.removeItem('agiosAsked'); } catch (e) {} window.AgiosGuide.forget(); });
     $('sGuide').addEventListener('click', () => { window.AgiosGrown.close(); window.AgiosGuide.edit(); });
     $('jDemo').addEventListener('click', demo); $('jDemo').hidden = !/[?&]test=1/.test(location.search);
     $('jReport').addEventListener('click', openReport); $('rCopy').addEventListener('click', copyReport); $('rClose').addEventListener('click', () => { $('report').hidden = true; });
