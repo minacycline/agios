@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.30">
+<meta name="build" content="agios-web-0.31">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -295,7 +295,7 @@ button { font-family: inherit; }
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   }
   // Church: the app listens and follows the Liturgy. Home: no listening, the child walks the path with the arrows.
-  document.getElementById('go').addEventListener('click', () => { sessionStorage.setItem('agiosMode', 'church'); window.AgiosListen.prime(); if (!/[?&]nomic=1/.test(location.search) && !window.AgiosRelay.code()) window.AgiosListen.preload(); begin(); });
+  document.getElementById('go').addEventListener('click', () => { sessionStorage.setItem('agiosMode', 'church'); if (window.AGIOS_VOICE === true || /[?&]voice=1/.test(location.search)) { window.AgiosListen.prime(); if (!/[?&]nomic=1/.test(location.search) && !window.AgiosRelay.code()) window.AgiosListen.preload(); } begin(); });
   document.getElementById('goHome').addEventListener('click', () => { sessionStorage.setItem('agiosMode', 'home'); begin(); });
   // The guide is picked one time. After that the start buttons go straight to the journey.
   function begin() { sessionStorage.removeItem('agiosGuideEdit'); if (window.AgiosGuide.chosen()) { sessionStorage.setItem('agiosStop', 0); location.hash = 'journey'; } else location.hash = 'guide'; }

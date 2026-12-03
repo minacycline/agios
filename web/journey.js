@@ -12,7 +12,7 @@
   const linked = () => !!(R && R.code());
   const busyListening = () => window.AgiosListen.on || (starting && !quietStart) || following;   // a quiet retry keeps the arrows until it really hears
   const onJourney = () => location.hash === '#journey';
-  const TEST_NO_MIC = /[?&]nomic=1/.test(location.search);   // for screenshots and tests
+  const TEST_NO_MIC = /[?&]nomic=1/.test(location.search) || !(window.AGIOS_VOICE === true || /[?&]voice=1/.test(location.search));   // voice off (config.js) or tests: never use the microphone
 
   // ---------- Languages: each church (or family) picks the language of the words ----------
   let langs = [{ code: 'en', name: 'English', file: 'sections.json', dir: 'ltr' }], lang = 'en', churchLang = null;
@@ -423,6 +423,16 @@
   }
   // For screenshots and tests only: show the listening look without a microphone.
   function preview(on, t) { waiting = !!on; if (t) trying = Object.assign({ phase: 'listen', pct: '', heard: '', pieces: 0, since: 0 }, t); $('journey').classList.toggle('mic', !!on); render(false); if (on) level(0.05); }
+  // Voice off: hide the listening button and the "Listen for" setting. The servant uses Back and Next.
+  const VOICE = window.AGIOS_VOICE === true || /[?&]voice=1/.test(location.search);
+  if (!VOICE) { const b = $('jListen'); if (b) { b.hidden = true; b.parentNode.style.gridTemplateColumns = '1fr 1fr'; } if ($('sHear')) $('sHear').hidden = true; }
+  // Keep the screen on while the journey is open in church (one iPad shown on the TV for the whole Liturgy).
+  let awake = null;
+  async function stayAwake() {
+    if (!onJourney() || !church() || document.visibilityState !== 'visible' || awake) return;
+    try { if (navigator.wakeLock) { awake = await navigator.wakeLock.request('screen'); awake.addEventListener('release', () => { awake = null; }); } } catch (e) { /* this device may sleep: set Auto-Lock to Never */ }
+  }
+  document.addEventListener('visibilitychange', stayAwake); window.addEventListener('hashchange', () => setTimeout(stayAwake, 300)); document.addEventListener('pointerdown', stayAwake);
   window.AgiosJourney = { load, setStop, refresh, stopListening, startListening, leave, follow, setLang, get lang() { return lang; }, get langs() { return langs; }, get following() { return following; }, preview, openMap, closeMap, manual, get sections() { return sections; }, get idx() { return idx; }, get waiting() { return waiting; } };
   document.addEventListener('DOMContentLoaded', () => {
     const step = d => manual(waiting ? 0 : idx + d);
