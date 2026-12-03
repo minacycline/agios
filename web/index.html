@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.20">
+<meta name="build" content="agios-web-0.21">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -97,6 +97,7 @@ button { font-family: inherit; }
   <div class="go-row">
     <button class="go" id="go" type="button" aria-label="Hineni! Here I am. Start.">Hineni!<small>Here I am</small></button>
     <button class="go2" id="goHome" type="button">Practice at home</button>
+    <p class="s-church" id="sChurch" hidden></p>
   </div>
 </main>
 
@@ -171,8 +172,20 @@ button { font-family: inherit; }
         <button type="button" id="jReport">Test report</button>
         <button type="button" id="jDemo">Pretend liturgy</button>
         <button type="button" id="sDim" aria-pressed="false">Dim the screen</button>
+        <button type="button" id="sGuide">Change my guide</button>
         <button type="button" id="sReset">Reset this device</button>
         <button type="button" id="sPin">Change the PIN</button>
+      </div>
+      <div class="gs-link" id="sLink" hidden>
+        <b>Church link</b><span id="lkStatus"></span>
+        <div class="gs-grid" id="lkOff"><button type="button" id="lkCreate">Start a church link</button><button type="button" id="lkJoin">Join a church link</button></div>
+        <div class="gs-grid" id="lkOn" hidden><button type="button" id="lkSend">Send this stop to everyone</button><button type="button" id="lkCopy">Copy the family link</button><button type="button" id="lkLeave">Leave the church link</button></div>
+        <form id="lkForm" hidden autocomplete="off">
+          <label id="lkCodeRow">Church code<input id="lkCode" maxlength="6" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+          <label>Servant code (6 numbers)<input id="lkPass" inputmode="numeric" maxlength="6"></label>
+          <p id="lkMsg" aria-live="polite"></p>
+          <div class="gs-grid"><button type="submit" id="lkOk">OK</button><button type="button" id="lkCancel">Cancel</button></div>
+        </form>
       </div>
       <p class="gs-small">Each device listens by itself. Back, Next and Jump move only this device. Test version: words are drafts, not yet approved by Abouna.</p>
     </div>
@@ -181,7 +194,7 @@ button { font-family: inherit; }
       <p>Agios walks your child through the Divine Liturgy while it is happening. It listens to the prayers, shows which part we are in, and gives one short sentence and one thing to do.</p>
       <blockquote>Train up a child in the way he should go: and when he is old, he will not depart from it.<cite>Proverbs 22:6 (King James Version)</cite></blockquote>
       <h3>Our privacy promise</h3>
-      <ul><li>No accounts, no names, no photos.</li><li>No ads, no tracking, no analytics.</li><li>The microphone sound is turned into words on this device and then thrown away. It is never recorded and never sent anywhere.</li><li>Your child's guide choices are forgotten when the Liturgy ends.</li></ul>
+      <ul><li>No accounts, no names, no photos.</li><li>No ads, no tracking, no analytics.</li><li>The microphone sound is turned into words on this device and then thrown away. It is never recorded and never sent anywhere.</li><li>Your child's guide choice is kept only on this device. "Reset this device" forgets it.</li></ul>
       <h3>At home</h3>
       <ul><li>On Saturday, tap "Practice at home" and walk a few stops together.</li><li>Pick one "Say it with me" line and practice it out loud.</li><li>After church, ask the ride home question on the last screen.</li></ul>
       <p class="gs-small">Test version. The words your child sees are drafts until Abouna approves them.</p>
@@ -196,10 +209,26 @@ button { font-family: inherit; }
   <div class="r-btns"><button type="button" class="big-btn" id="rCopy">Copy report</button><button type="button" class="r-close" id="rClose">Close</button></div>
 </div>
 
+<button type="button" id="oops" class="oops" hidden>Something went wrong. Tap here to fix it.</button>
+<script>
+/* Safety net: if any part of the app breaks, show one calm line. A tap opens the app again at the same stop. */
+(function () {
+  let n = 0;
+  function oops(what) {
+    window.AgiosOops = (window.AgiosOops || []).concat(String(what).slice(0, 200)).slice(-20);
+    if (++n > 1) return; const b = document.getElementById('oops'); if (b) b.hidden = false;
+  }
+  addEventListener('error', e => { if (e.message && !/ResizeObserver/.test(e.message)) oops(e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno); });
+  addEventListener('unhandledrejection', e => { const r = e.reason, t = String(r && (r.name + ': ' + r.message) || r); if (!/AbortError|NotAllowedError|wake ?lock/i.test(t)) oops(t); });
+  document.addEventListener('DOMContentLoaded', () => document.getElementById('oops').addEventListener('click', () => location.reload()));
+})();
+</script>
+<script src="config.js"></script>
 <script src="characters.js"></script>
 <script src="../listener/tracker.js"></script>
 <script src="guide.js"></script>
 <script src="listen.js"></script>
+<script src="relay.js"></script>
 <script src="journey.js"></script>
 <script src="grown.js"></script>
 <script>
@@ -212,16 +241,23 @@ button { font-family: inherit; }
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   }
   // Church: the app listens and follows the Liturgy. Home: no listening, the child walks the path with the arrows.
-  document.getElementById('go').addEventListener('click', () => { sessionStorage.setItem('agiosMode', 'church'); window.AgiosListen.prime(); if (!/[?&]nomic=1/.test(location.search)) window.AgiosListen.preload(); location.hash = 'guide'; });
-  document.getElementById('goHome').addEventListener('click', () => { sessionStorage.setItem('agiosMode', 'home'); location.hash = 'guide'; });
+  document.getElementById('go').addEventListener('click', () => { sessionStorage.setItem('agiosMode', 'church'); window.AgiosListen.prime(); if (!/[?&]nomic=1/.test(location.search) && !window.AgiosRelay.code()) window.AgiosListen.preload(); begin(); });
+  document.getElementById('goHome').addEventListener('click', () => { sessionStorage.setItem('agiosMode', 'home'); begin(); });
+  // The guide is picked one time. After that the start buttons go straight to the journey.
+  function begin() { sessionStorage.removeItem('agiosGuideEdit'); if (window.AgiosGuide.chosen()) { sessionStorage.setItem('agiosStop', 0); location.hash = 'journey'; } else location.hash = 'guide'; }
     function route() {
     const id = ['guide', 'journey', 'end'].indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'start';
-    if (id !== 'journey') { window.AgiosJourney.stopListening(); window.AgiosJourney.closeMap(); if (window.AgiosGrown) window.AgiosGrown.close(); }
-    if (id === 'guide') window.AgiosGuide.render();
-    if (id === 'journey') window.AgiosJourney.refresh(true);
+    if (id !== 'journey') { window.AgiosJourney.leave(); window.AgiosJourney.closeMap(); if (window.AgiosGrown) window.AgiosGrown.close(); }
+    if (id === 'guide') { window.AgiosGuide.render(); document.getElementById('gGo').textContent = window.AgiosGuide.editing() ? 'Done' : "Let's go!"; document.querySelector('#guide h2').textContent = window.AgiosGuide.editing() ? 'Change your guide' : 'Pick your guide!'; }
+    else sessionStorage.removeItem('agiosGuideEdit');
+    if (id === 'journey') { const keep = sessionStorage.getItem('agiosKeep') === '1'; sessionStorage.removeItem('agiosKeep'); window.AgiosJourney.refresh(true, keep); }
     if (id === 'end') window.AgiosGuide.showEnd();
-    show(id);
+    churchLine(); show(id);
   }
+  // Church link: say on the start screen which church this device follows.
+  const R = window.AgiosRelay;
+  function churchLine() { const c = R.code(), el = document.getElementById('sChurch'); el.hidden = !c; if (c) el.textContent = 'Church code: ' + c + (R.leading() ? ' (servant device)' : ''); }
+  R.fromLink.then(churchLine); window.AgiosChurchLine = churchLine;
   window.addEventListener('hashchange', route);
   route();
 
