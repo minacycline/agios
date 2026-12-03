@@ -4,7 +4,7 @@ One small room per church code. A servant's taps reach every child's device in t
 - `src/worker.js`: the whole relay (Cloudflare Worker with one Durable Object per church).
 - `wrangler.toml`: settings. Made for the Cloudflare Workers Free plan.
 - What it keeps per church: the servant code (scrambled), and which stop the Liturgy is on. Nothing about any child.
-- A child's device can only listen. Only a device with the servant code can move the room. 5 wrong servant codes lock the room's servant sign-in for 5 minutes.
+- A child's device can only listen. Only a device with the servant code can move the room. 5 wrong servant codes lock the room's servant sign-in for 5 minutes. Church code: 4 letters or digits. Servant code: 4 digits (Mina chose 4 and 4 on 2026-12-03).
 
 ## Try it on a computer
 `npm install`, then `npx wrangler dev --local`. The checks are in `../tests/relay.py`.
