@@ -47,6 +47,8 @@ Forgot the PIN? Clear this site's data in the browser settings, then choose a ne
 - A child's device cannot move the church. Only a device with the servant code can.
 - If the link drops, the child gets the arrows after about 12 seconds. It reconnects by itself and follows again.
 - Every device needs internet for the link (Wi-Fi or cellular).
+- **Language of the words:** shows in the grown-up area when there is more than one language. On a servant's device it sets the language for the whole church. On a family's device it sets only that device. Only English exists so far.
+- New church links are limited: 3 a day from one place.
 - "Go to the end screen" on the servant's device sends every child to the end screen.
 
 ## Known limits (2026-12-02)
