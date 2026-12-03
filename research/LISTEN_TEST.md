@@ -63,3 +63,20 @@ Measured with the switch on:
 Also tested in a test browser with the network really switched off: the shared front link opens the app, practice mode loads its 20 stops, the arrows and the map work, and a reload keeps the place. 11 of 11 checks passed.
 
 Not tested: the same on an iPhone or iPad (Safari keeps files in its own way and may clear them if the app is not opened for some weeks).
+
+## 2026-12-02, Arabic check (run by Claude, not in a church)
+
+Why: Mina said the liturgy will be in Coptic, Arabic and English, not only English.
+
+What was tested: short pieces of a public Arabic recording of the St. Basil liturgy on archive.org (item baseely-abdel-maseeh-marcos, one file of about 92 minutes, an older and low quality recording), through free Whisper models in the browser on the mini PC.
+
+Measured:
+- Whisper tiny (many languages), told the sound is Arabic: the text was not usable.
+- Whisper base (many languages), told the sound is Arabic: about 3.2 seconds of work per piece on the mini PC (the English-only tiny model takes about 1.6). Of 12 pieces, 2 showed words I could recognize ("على كل حال ومن أجل كل حال", and "يا رب ارحم" with mistakes). The rest was not usable.
+- Whisper base with no language told: it wrote English words for Arabic sound, so it cannot pick the language by itself in this setup.
+- Whisper base on English: understood the Creed well, at about 3.3 seconds per piece.
+
+What this means, plainly:
+- Arabic with the free on-device models is weak on this recording. A clearer recording from Mina's own church might do better. That is not tested.
+- Coptic is not a language Whisper knows at all.
+- The app as built today follows spoken English only. During Arabic, Coptic and long sung parts it stays where it is.
