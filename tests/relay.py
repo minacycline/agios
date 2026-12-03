@@ -1,0 +1,81 @@
+"""Church link checks. Starts the relay on this computer (wrangler dev) and drives one servant device and two children's devices."""
+import subprocess, sys, time, os, shutil, signal
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHROME = shutil.which('google-chrome') or shutil.which('chromium') or None
+def relay_up():
+    p = subprocess.Popen(['npx', 'wrangler', 'dev', '--port', '8797', '--local'], cwd=os.path.join(ROOT, 'relay'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    import urllib.request
+    for _ in range(60):
+        try: urllib.request.urlopen('http://localhost:8797/', timeout=1); return p
+        except Exception: time.sleep(1)
+    raise SystemExit('relay did not start')
+def relay_down(p): os.killpg(os.getpgid(p.pid), signal.SIGTERM); time.sleep(2)
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8796', '-d', ROOT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+rel = relay_up()
+U = 'http://localhost:8796/web/index.html?nomic=1&relay=' + 'http%3A%2F%2Flocalhost%3A8797'
+res = []
+def ok(name, cond, extra=''): res.append(('PASS' if cond else 'FAIL') + '  ' + name + ('  ' + str(extra) if extra and not cond else ''))
+J = "({cls: document.getElementById('journey').className, nav: !document.getElementById('jNav').hidden, name: document.getElementById('jName').textContent, idx: AgiosJourney.idx, waiting: AgiosJourney.waiting, following: AgiosJourney.following, hash: location.hash, up: AgiosRelay.up})"
+PICK = "location.hash === '#guide' && document.getElementById('gGo').click()"
+try:
+  with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=CHROME)
+    def device():
+        c = b.new_context(viewport={'width': 393, 'height': 852}, is_mobile=True, has_touch=True); pg = c.new_page(); pg.errs = []; pg.on('pageerror', lambda e: pg.errs.append(str(e))); return pg
+    sv, k1, k2 = device(), device(), device()
+    sv.goto(U); sv.wait_for_timeout(500)
+    code = sv.evaluate("AgiosRelay.create('246810')")
+    ok('servant starts a church link and gets a 6 letter code', isinstance(code, str) and len(code) == 6, code)
+    # a child's device joins with the family link
+    k1.goto(U + '&church=' + code); k1.wait_for_timeout(1200)
+    ok('family link joins the child device, as a follower', k1.evaluate("AgiosRelay.code() + '|' + AgiosRelay.leading()") == code + '|false')
+    ok('the church code is gone from the address bar', 'church=' not in k1.url, k1.url)
+    ok('start screen shows the church code', code in k1.inner_text('#sChurch'))
+    k1.click('#go'); k1.wait_for_timeout(200); k1.evaluate(PICK); k1.wait_for_timeout(1500); s = k1.evaluate(J)
+    ok('child waits for the Liturgy, no arrows, no microphone', s['waiting'] and s['following'] and not s['nav'] and 'Waiting' in s['name'] and 'mic' not in s['cls'], s)
+    # the servant opens the journey and moves
+    sv.click('#go'); sv.wait_for_timeout(200); sv.evaluate(PICK); sv.wait_for_timeout(1500); s = sv.evaluate(J)
+    ok('servant device has the arrows and is not waiting', s['nav'] and not s['waiting'] and not s['following'] and s['up'], s)
+    t = time.time(); sv.evaluate("AgiosJourney.manual(3)")
+    k1.wait_for_function("AgiosJourney.idx === 3 && !AgiosJourney.waiting", timeout=5000); took = time.time() - t
+    ok('servant taps, the child device follows', True); print('measured: servant tap reached the child device in %.2f s (same computer, not a real network)' % took)
+    k1.wait_for_timeout(2500); s = k1.evaluate(J); ok('child still has no arrows while following', not s['nav'] and s['idx'] == 3, s)
+    # a child cannot move the church
+    k1.evaluate("AgiosRelay.send(9)"); k1.evaluate("(() => { const w = new WebSocket('ws://localhost:8797/room/%s/ws'); w.onopen = () => { w.send(JSON.stringify({t:'set', stop: 9})); setTimeout(() => w.close(), 600); }; })()" % code); sv.wait_for_timeout(1200)
+    ok('a child device cannot move the church', sv.evaluate("AgiosJourney.idx") == 3 and k1.evaluate("AgiosJourney.idx") == 3)
+    # late joiner
+    k2.goto(U); k2.wait_for_timeout(400)
+    bad = k2.evaluate("AgiosRelay.join('%s', '111111').then(() => 'joined', e => e.message)" % code); ok('a wrong servant code is refused', 'not the servant code' in bad, bad)
+    nope = k2.evaluate("AgiosRelay.join('ZZZZZZ').then(() => 'joined', e => e.message)"); ok('a church code that does not exist is refused', 'no church' in nope, nope)
+    k2.evaluate("AgiosRelay.join('%s')" % code.lower()); k2.click('#go'); k2.wait_for_timeout(200); k2.evaluate(PICK)
+    k2.wait_for_function("AgiosJourney.idx === 3 && !AgiosJourney.waiting", timeout=6000); ok('a child who joins late goes straight to the current stop', True)
+    sv.evaluate("AgiosJourney.manual(4)"); sv.wait_for_timeout(1500)
+    ok('servant sees how many devices are connected', sv.evaluate("AgiosRelay.devices") == 3, sv.evaluate("AgiosRelay.devices"))
+    # the relay goes away
+    relay_down(rel); k1.wait_for_timeout(14500); s = k1.evaluate(J)
+    ok('link lost: after a short wait the child gets the arrows and keeps the place', s['nav'] and not s['following'] and s['idx'] == 4 and not s['up'], s)
+    k1.evaluate("document.getElementById('jNext').click()"); k1.wait_for_timeout(2500); ok('child can move by hand while the link is down', k1.evaluate("AgiosJourney.idx") == 5)
+    sv.evaluate("AgiosJourney.manual(6)")   # servant taps while the link is down
+    rel = relay_up()
+    k1.wait_for_function("AgiosRelay.up && AgiosJourney.following", timeout=40000); ok('link comes back by itself, the child follows again', True)
+    k1.wait_for_function("AgiosJourney.idx === 6", timeout=40000); ok('the tap made while the link was down arrives when it is back', True)
+    s = k1.evaluate(J); k1.wait_for_timeout(2500); ok('arrows are off again', not k1.evaluate(J)['nav'])
+    # the end
+    sv.evaluate("document.getElementById('sFinish').click()"); k1.wait_for_function("location.hash === '#end'", timeout=5000); ok('servant ends, the children go to the end screen', True)
+    k2.wait_for_function("location.hash === '#end'", timeout=5000)
+    k2.click('#eAgain'); k2.wait_for_timeout(300); k2.click('#go'); k2.wait_for_timeout(1500); s = k2.evaluate(J)
+    ok('after the end, a child who starts again waits (no jump to the old stop)', s['waiting'] and s['hash'] == '#journey', s)
+    # leave
+    k2.evaluate("document.getElementById('lkLeave').click()"); k2.wait_for_timeout(300); ok('leaving the church link forgets the code', k2.evaluate("AgiosRelay.code()") is None)
+    # link off: nothing shows
+    off = device(); off.goto('http://localhost:8796/web/index.html?nomic=1'); off.wait_for_timeout(400)
+    ok('with no relay set, the church link is hidden and off', off.evaluate("!AgiosRelay.enabled() && document.getElementById('sLink').hidden && document.getElementById('sChurch').hidden"))
+    ok('no page errors', not (sv.errs + k1.errs + k2.errs + off.errs), (sv.errs + k1.errs + k2.errs + off.errs)[:3])
+    b.close()
+finally:
+  srv.terminate()
+  try: relay_down(rel)
+  except Exception: pass
+print('\n'.join(res)); print(sum(r.startswith('PASS') for r in res), 'of', len(res), 'passed')
+sys.exit(0 if all(r.startswith('PASS') for r in res) else 1)
