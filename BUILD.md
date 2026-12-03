@@ -11,6 +11,10 @@ CHANGES DECIDED BY MINA (these override the text below where they differ)
 - 2026-12-02: The device itself listens (free Whisper in the browser). When the journey opens it starts listening with no button, goes straight to the part it hears, keeps following, and skips over parts the priest skips. Nobody has to move it by hand; Back and Next stay as the backup. This replaces "no microphone use on the devices" in Section 10 for version 1. Sound is turned into text on the device and is never recorded or sent anywhere.
 - 2026-12-02: New order of work: journey screen and the listener (hear the liturgy, find the part, move the journey) come first. Voice comes last; no voice for now.
 
+- 2026-12-02: Kiro and Demi keep their current art style (Mina looked at three other styles and chose to keep it). Demi's head covering is drawn as a loose church veil, not a wrap around the face.
+- 2026-12-02: The journey is a road map with all 20 stops and a small picture on each. The guide walks along the road to the stop the app hears.
+- 2026-12-02 (built by Claude, for Mina to confirm): because each device listens by itself, there is no relay in version 1, so "reset all devices" became "Reset this device". Children cannot move the journey while it listens; grown-ups can, behind the PIN. "Practice at home" walks the path with arrows and no microphone.
+
 STEP 0. BEFORE ANY CODE: WRITE YOUR TIME ESTIMATE
 Create ESTIMATE.md and stop. Mina reviews it first. Include:
 1. Every phase in Section 12 with an honest estimate in two forms: your own working time (hours), and calendar time (days or weeks) counting waits on Mina, Abouna and the Diocese.
