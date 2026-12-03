@@ -4,8 +4,8 @@
    No names, no accounts, no sound, no tracking. Nothing about a child is ever sent here. */
 import { DurableObject } from 'cloudflare:workers';
 
-const CODE = /^[A-HJ-NP-Z2-9]{6}$/;          // church code: 6 letters or digits, no look-alikes (no I, O, 0, 1)
-const PASS = /^\d{6}$/;                       // servant code: 6 digits
+const CODE = /^[A-HJ-NP-Z2-9]{4}$/;          // church code: 4 letters or digits, no look-alikes (no I, O, 0, 1)
+const PASS = /^\d{4}$/;                       // servant code: 4 digits (5 wrong tries lock sign-in for 5 minutes)
 const LANG = /^[a-z]{2,3}$/;                  // church language, like en, ar, cop
 const MAX_STOP = 60, MAX_SOCKETS = 500, TRIES = 5, LOCK_MS = 5 * 60 * 1000;
 const DAY = 24 * 60 * 60 * 1000;
@@ -132,6 +132,9 @@ export default {
     if (url.pathname === '/') return json({ ok: true, what: 'Agios relay' });
     if (parts[1] !== 'room' || !CODE.test(parts[2] || '')) return json({ ok: false, why: 'bad church code' }, 400);
     if (parts[3] === 'create' && req.method === 'POST') {
+      // A code that is already taken is answered first, so a clash does not use up the day's allowance.
+      const taken = await env.ROOM.get(env.ROOM.idFromName(parts[2])).fetch('https://room/room/' + parts[2] + '/info').then(r => r.json());
+      if (taken.exists) return json({ ok: false, why: 'taken' }, 409);
       const place = req.headers.get('CF-Connecting-IP') || 'unknown';
       if (!(await gate(env, 'place:' + place, NEW_PER_PLACE)) || !(await gate(env, 'all', NEW_PER_DAY))) return json({ ok: false, why: 'limit' }, 429);
     }
