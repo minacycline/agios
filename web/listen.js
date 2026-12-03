@@ -4,7 +4,7 @@
 (function () {
   const MODEL = 'Xenova/whisper-tiny.en', RATE = 16000;
   const WINDOW = 5, STEP = 2;   // every 2 seconds, listen again to the last 5 seconds, so it reacts quickly
-  let worker = null, ready = false, loading = null, busy = false, ctx = null, stream = null, node = null, buf = [], bufLen = 0, t0 = 0, on = false, cb = {}, wake = null, busyAt = 0;
+  let worker = null, ready = false, loading = null, busy = false, ctx = null, stream = null, node = null, buf = [], bufLen = 0, t0 = 0, on = false, cb = {}, wake = null, busyAt = 0, tap = '';
   const say = t => cb.status && cb.status(t);
 
   function resample(input, inRate) {
@@ -54,15 +54,19 @@
     stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
     prime(); if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) {} }
     const src = ctx.createMediaStreamSource(stream), mute = ctx.createGain(); mute.gain.value = 0;
-    node = ctx.createScriptProcessor(4096, 1, 1); src.connect(node); node.connect(mute); mute.connect(ctx.destination);
+    // New way first (sound is collected off the main thread). Older browsers use the old way.
+    let feed = null; node = null; tap = 'old';
+    try { if (ctx.audioWorklet && window.AudioWorkletNode) { await ctx.audioWorklet.addModule('listen-tap.js'); node = new AudioWorkletNode(ctx, 'agios-tap', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1 }); node.port.onmessage = e => { if (feed) feed(e.data); }; tap = 'new'; } } catch (e) { node = null; tap = 'old'; }
+    if (!node) { node = ctx.createScriptProcessor(4096, 1, 1); node.onaudioprocess = e => { if (feed) feed(new Float32Array(e.inputBuffer.getChannelData(0))); }; }
+    src.connect(node); node.connect(mute); mute.connect(ctx.destination);
     say('Getting the hearing model (one time)...');
     await ensureWorker();
     on = true; t0 = performance.now(); buf = []; bufLen = 0;
     const rate = ctx.sampleRate, winN = Math.floor(rate * WINDOW), stepN = Math.floor(rate * STEP);
     let fresh = 0;
-    node.onaudioprocess = e => {
+    feed = d => {
       if (!on) return;
-      const d = new Float32Array(e.inputBuffer.getChannelData(0)); buf.push(d); bufLen += d.length; fresh += d.length;
+      buf.push(d); bufLen += d.length; fresh += d.length;
       if (cb.level) { let q = 0; for (let i = 0; i < d.length; i += 8) q += d[i] * d[i]; cb.level(Math.sqrt(q / (d.length / 8))); }   // how loud right now, for the listening picture
       while (bufLen - buf[0].length >= winN) { bufLen -= buf[0].length; buf.shift(); }   // keep only the last few seconds
       if (fresh < stepN || (busy && performance.now() - busyAt < 25000)) return;   // if still working on the last piece, send as soon as it is free
@@ -91,7 +95,7 @@
 
   function stop() {
     on = false;
-    if (node) { node.onaudioprocess = null; try { node.disconnect(); } catch (e) {} }
+    if (node) { node.onaudioprocess = null; if (node.port) node.port.onmessage = null; try { node.disconnect(); } catch (e) {} }
     if (stream) stream.getTracks().forEach(t => { t.onended = null; t.stop(); });
     if (ctx) { ctx.onstatechange = null; try { ctx.close(); } catch (e) {} }
     busy = false; cb = {};
@@ -118,5 +122,5 @@
   // Get the hearing model ready early, so listening can begin the moment the journey opens.
   function preload() { return ensureWorker().catch(() => {}); }
 
-  const API = window.AgiosListen = { start, stop, prime, preload, testUrl, stallMs: 30000, get on() { return on; } };
+  const API = window.AgiosListen = { start, stop, prime, preload, testUrl, stallMs: 30000, get on() { return on; }, get tap() { return tap; } };
 })();
