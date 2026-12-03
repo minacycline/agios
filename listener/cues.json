@@ -1,12 +1,14 @@
 {
- "note": "Cue phrases for the listener: short, widely used words. They are NOT copied from the Diocese's text. Version 2 (2026-12-02): rewritten from what the in-browser hearing model actually heard in a public English recording of the St. Basil liturgy (Coptic Orthodox Diocese of London, Unified English Version, on archive.org, first 100 seconds of each of 15 tracks). Finding: words SPOKEN by the priest, deacon or people are heard well; long SUNG hymns are mostly not understood, so cues come from spoken parts. Tuned on one recording only. Wording, voices and sound in another church may differ. Not yet tested with a real microphone in a church.",
+ "note": "Cue phrases for the listener: short, widely used words. They are NOT copied from the Diocese's text. Version 3 (2026-12-02): tuned on what the in-browser hearing model actually heard in the WHOLE of a public English recording of the St. Basil liturgy (Coptic Orthodox Diocese of London, Unified English Version, on archive.org, 15 tracks, about 72 minutes). Finding: words SPOKEN by the priest, deacon or people are heard well; long SUNG hymns are mostly not understood, so cues come from spoken parts. Phrases said in more than one part were removed (the Our Father; 'One is the Holy Father', which is said at the Offering and again before Communion). Tuned on one recording only. Wording, voices and sound in another church may differ. Not yet tested with a real microphone in a church. The Pauline, Catholic Epistle, Acts, Synaxarion, sermon, long litanies, Communion and dismissal are not in that recording: their cues are still guesses.",
  "cues": {
   "offering": [
    "honor and glory to the holy trinity",
    "those on whose behalf they have been offered",
    "those by whom they have been offered",
    "glory and honor to the holy trinity",
-   "alleluia this is the day the lord has made"
+   "alleluia this is the day the lord has made",
+   "his mercy is confirmed upon us",
+   "praise the lord o nations praise him"
   ],
   "thanksgiving": [
    "let us give thanks to the beneficent and merciful god",
@@ -45,7 +47,8 @@
    "stand in the fear of god",
    "let us hear the holy gospel",
    "a chapter from the holy gospel according to",
-   "blessed is he who comes in the name of the lord"
+   "blessed is he who comes in the name of the lord",
+   "bless o lord the reading of the holy gospel"
   ],
   "sermon": [
    "in the name of the father and the son and the holy spirit one god amen"
@@ -66,7 +69,11 @@
    "you have filled the earth with the heavenly peace",
    "the hosts of angels glorify you saying",
    "pray for perfect peace love",
-   "greet one another with a holy kiss"
+   "greet one another with a holy kiss",
+   "fill our hearts with your peace",
+   "greet one another with the holy greeting",
+   "all malice and the remembrance of evil",
+   "without falling into condemnation"
   ],
   "anaphora": [
    "indeed it is right and worthy",
@@ -75,7 +82,13 @@
    "lift up your hearts",
    "we have them with the lord",
    "holy holy holy lord of hosts",
-   "the cherubim worship you and the seraphim glorify you"
+   "the cherubim worship you and the seraphim glorify you",
+   "it is right and worthy",
+   "offer in order stand with trembling",
+   "who sits upon the throne of his glory",
+   "the seraphim with six wings",
+   "taught us the ways of salvation",
+   "gave himself unto death which reigned over us"
   ],
   "institution": [
    "this great mystery of godliness",
@@ -85,32 +98,43 @@
    "take eat of it all of you",
    "do this in remembrance of me",
    "this is my blood of the new covenant",
-   "your death o lord we proclaim"
+   "your death o lord we proclaim",
+   "looked up towards heaven to you",
+   "he mixed it of wine and water",
+   "every time you eat of this bread and drink"
   ],
   "epiclesis": [
    "we praise you we bless you we serve you we worship you",
    "worship god in fear and trembling",
    "the purification of our souls our bodies and our spirits",
-   "that we may become one body and one spirit"
+   "that we may become one body and one spirit",
+   "as we also commemorate his holy passion",
+   "your holy spirit descend upon us and upon these",
+   "pray for the air of heaven"
   ],
   "commemoration": [
    "the patriarchs the prophets the apostles the preachers the evangelists",
    "all the spirits of the righteous perfected in the faith",
    "the pure full of glory ever virgin",
-   "may their holy blessings be with us"
+   "may their holy blessings be with us",
+   "may the lord repose their souls",
+   "repose them in the paradise of joy"
   ],
   "fraction": [
    "again let us give thanks to god",
    "made us worthy now to stand in this holy place",
    "raise our hands and serve his holy name",
-   "we worship your holy body"
+   "we worship your holy body",
+   "who keeps his covenant and his mercy",
+   "thousands upon thousands and myriads upon myriads"
   ],
   "confession": [
    "i believe i believe i believe and confess to the last breath",
-   "one is the holy father one is the holy son",
    "the holies are for the holy",
    "blessed be the lord jesus christ the son of god",
-   "this is the life giving flesh"
+   "this is the life giving flesh",
+   "he made it one with his divinity",
+   "the good confession before pontius pilate"
   ],
   "communion": [
    "praise god in all his saints",
