@@ -2,15 +2,15 @@
 // Use: node tests/load.js [devices in one big church] [number of small churches] [devices in each small church]
 const BASE = process.env.RELAY || 'http://localhost:8797', WS = BASE.replace(/^http/, 'ws');
 const big = +process.argv[2] || 450, small = +process.argv[3] || 40, per = +process.argv[4] || 10;
-const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = () => Array.from({ length: 6 }, () => ABC[Math.floor(Math.random() * 32)]).join('');
+const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = () => Array.from({ length: 4 }, () => ABC[Math.floor(Math.random() * 32)]).join('');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let place = 0;
 async function church(n) {
-  const c = code(), r = await fetch(BASE + '/room/' + c + '/create', { method: 'POST', headers: { 'CF-Connecting-IP': '10.9.' + (place >> 8) + '.' + (place++ & 255) }, body: JSON.stringify({ pass: '246810' }) });
+  const c = code(), r = await fetch(BASE + '/room/' + c + '/create', { method: 'POST', headers: { 'CF-Connecting-IP': '10.9.' + (place >> 8) + '.' + (place++ & 255) }, body: JSON.stringify({ pass: '2468' }) });
   if (!r.ok) throw new Error('could not make a church: ' + r.status);
   const kids = []; let open = 0, refused = 0;
   await Promise.all(Array.from({ length: n }, () => new Promise(res => { const w = new WebSocket(WS + '/room/' + c + '/ws'); w.got = []; w.onopen = () => { open++; res(); }; w.onerror = () => { refused++; res(); }; w.onmessage = e => { const m = JSON.parse(e.data); if (m.t === 'state') w.got.push([m.stop, performance.now()]); }; kids.push(w); })));
-  const sv = new WebSocket(WS + '/room/' + c + '/ws'); await new Promise(res => { sv.onopen = res; }); sv.send(JSON.stringify({ t: 'auth', code: c, pass: '246810' })); await sleep(300);
+  const sv = new WebSocket(WS + '/room/' + c + '/ws'); await new Promise(res => { sv.onopen = res; }); sv.send(JSON.stringify({ t: 'auth', code: c, pass: '2468' })); await sleep(300);
   return { c, kids, sv, open, refused };
 }
 async function tap(ch, stop) {
