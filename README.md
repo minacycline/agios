@@ -29,7 +29,7 @@ Agios is an iPad and iPhone app for children ages 7 to 12 in the Coptic Orthodox
 
 Live test link: https://minacycline.github.io/agios/
 
-## Where things stand (2026-12-02, version 0.17, a test version)
+## Where things stand (2026-12-02, version 0.19, a test version)
 
 Built: start screen, pick your guide, the journey with a road map of 20 stops, listening on the device (English, spoken parts), practice at home, a grown-up area behind one PIN (servant controls and Parents' page), a wheelchair option for both guides, a Dim look, end screen, works offline after the first open.
 
