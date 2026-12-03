@@ -23,5 +23,7 @@ jobs:
         run: python tests/offline.py
       - name: Moving pictures test
         run: python tests/anim.py
+      - name: One iPad on the TV and iPhone fit
+        run: python tests/fit.py
       - name: Church link
         run: cd relay && npm install && cd .. && python tests/relay.py
