@@ -1,0 +1,36 @@
+# One iPad on the TV (voice off) and iPhone fit: church mode shows Back/Next with no listening,
+# and every stop fits on small iPhones with Safari's bars, upright and sideways.
+import subprocess, sys, time, os, shutil
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHROME = shutil.which('google-chrome') or shutil.which('chromium') or None
+from playwright.sync_api import sync_playwright
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8786', '-d', ROOT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+res = []
+def ok(n, c, x=''): res.append(('PASS' if c else 'FAIL') + '  ' + n + ('  ' + str(x) if x and not c else ''))
+CHK = """(() => { const out = [], vw = innerWidth, vh = innerHeight, J = document.getElementById('journey');
+  for (const e of J.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue; const cs = getComputedStyle(e);
+    if (cs.visibility === 'hidden' || cs.display === 'none') continue; if (r.bottom > vh + 1 || r.right > vw + 1 || r.left < -1) out.push((e.id || e.tagName) + ' off screen'); }
+  const a = J.querySelector('.j-top').getBoundingClientRect(), w = J.querySelector('.j-words').getBoundingClientRect(), s = J.querySelector('.j-stage').getBoundingClientRect();
+  if (w.top < a.bottom - 2) out.push('words over the title'); if (s.height < 80) out.push('guide area too small');
+  return [...new Set(out)].slice(0, 4); })()"""
+try:
+  with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=CHROME); errs = []
+    pg = b.new_page(viewport={'width': 1180, 'height': 820}); pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto('http://localhost:8786/web/index.html'); pg.evaluate("localStorage.setItem('agiosGuideSet','1'); localStorage.setItem('agiosAsked','1')")
+    pg.click('#go'); pg.wait_for_timeout(1200)
+    s = pg.evaluate("({hand: document.getElementById('journey').classList.contains('hand'), waiting: AgiosJourney.waiting, nav: !document.getElementById('jNav').hidden, listenBtn: !document.getElementById('jListen').hidden, hear: !document.getElementById('sHear').hidden, mic: AgiosListen.on})")
+    ok('church on one iPad: Back and Next show, no listening', s['hand'] and s['nav'] and not s['waiting'] and not s['mic'], s)
+    ok('voice off: no Start listening button, no Listen for setting', not s['listenBtn'] and not s['hear'], s)
+    pg.click('#jNext'); pg.wait_for_timeout(2400); ok('servant taps Next on the iPad: stop 2', pg.evaluate('AgiosJourney.idx') == 1)
+    ok('church stays calm (not the home look)', 'home' not in pg.evaluate("document.getElementById('journey').className"))
+    for name, (w, h) in {'small iPhone with Safari bars': (375, 553), 'iPhone with Safari bars': (390, 664), 'iPhone sideways in Safari': (844, 340), 'iPhone full screen': (393, 852)}.items():
+      pg.set_viewport_size({'width': w, 'height': h}); bad = {}
+      for i in range(20):
+        pg.evaluate(f'AgiosJourney.manual({i})'); pg.wait_for_timeout(2200); r = pg.evaluate(CHK)
+        if r: bad[i] = r
+      ok(f'{name} ({w}x{h}): all 20 stops fit', not bad, bad)
+    ok('no page errors', not errs, errs)
+finally: srv.kill()
+print('\n'.join(res)); print(sum(r.startswith('PASS') for r in res), 'of', len(res), 'passed')
+sys.exit(0 if all(r.startswith('PASS') for r in res) else 1)

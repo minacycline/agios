@@ -3,7 +3,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = shutil.which('google-chrome') or shutil.which('chromium') or None
 from playwright.sync_api import sync_playwright
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8780', '-d', ROOT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-U = 'http://localhost:8780/web/index.html'
+U = 'http://localhost:8780/web/index.html?voice=1'   # these tests also cover the listening (off for users since 0.31)
 res = []
 def ok(name, cond, extra=''): res.append(('PASS' if cond else 'FAIL') + '  ' + name + ('  ' + str(extra) if extra and not cond else ''))
 J = "({hand: document.getElementById('journey').className, nav: !document.getElementById('jNav').hidden, fin: !document.getElementById('jFinish').hidden, name: document.getElementById('jName').textContent, idx: AgiosJourney.idx, waiting: AgiosJourney.waiting, map: !document.getElementById('jMap').hidden, grown: !document.getElementById('grown').hidden, hash: location.hash})"
@@ -84,12 +84,12 @@ try:
       n['c'] += 1
       route.abort() if n['c'] <= 1 else route.continue_()
     pg2.route('**/content/sections.json', blk)
-    pg2.goto(U + '?nomic=1#journey'); pg2.wait_for_timeout(700)
+    pg2.goto(U + '&nomic=1#journey'); pg2.wait_for_timeout(700)
     ok('content missing: calm message or kept copy, no crash', ('I need the internet one time' in pg2.inner_text('#jLine') or pg2.evaluate('AgiosJourney.sections.length') == 20) and not errs2, errs2)
     pg2.wait_for_timeout(4800); ok('content comes back by itself', pg2.evaluate("AgiosJourney.sections.length") == 20 and 'Offering' in pg2.inner_text('#jName'))
     # ---- guide: change in Settings, reset forgets ----
     pg3 = ctx.new_page(); errs3 = []; pg3.on('pageerror', lambda e: errs3.append(str(e)))
-    pg3.goto(U + '?nomic=1'); pg3.wait_for_timeout(400); pg3.click('#goHome'); pg3.wait_for_timeout(300)
+    pg3.goto(U + '&nomic=1'); pg3.wait_for_timeout(400); pg3.click('#goHome'); pg3.wait_for_timeout(300)
     if pg3.evaluate("location.hash") == '#guide': pg3.click('#gGo'); pg3.wait_for_timeout(400)
     pg3.evaluate("AgiosJourney.manual(7)"); pg3.wait_for_timeout(2500)
     pg3.evaluate("AgiosGuide.edit()"); pg3.wait_for_timeout(300)
@@ -119,7 +119,7 @@ try:
     c4.route('**/content/languages.json', lambda r: r.fulfill(status=200, content_type='application/json', body=_json.dumps({'languages': [{'code': 'en', 'name': 'English', 'file': 'sections.json', 'dir': 'ltr'}, {'code': 'xx', 'name': 'Test', 'file': 'sections.xx.json', 'dir': 'rtl'}, {'code': 'zz', 'name': 'Broken', 'file': 'missing.json', 'dir': 'ltr'}]})))
     c4.route('**/content/sections.xx.json', lambda r: r.fulfill(status=200, content_type='application/json', body=_json.dumps(stops)))
     pg4 = c4.new_page(); errs4 = []; pg4.on('pageerror', lambda e: errs4.append(str(e)))
-    pg4.goto(U + '?nomic=1'); pg4.wait_for_timeout(400); pg4.click('#goHome'); pg4.wait_for_timeout(300); pg4.evaluate("location.hash === '#guide' && document.getElementById('gGo').click()"); pg4.wait_for_timeout(500)
+    pg4.goto(U + '&nomic=1'); pg4.wait_for_timeout(400); pg4.click('#goHome'); pg4.wait_for_timeout(300); pg4.evaluate("location.hash === '#guide' && document.getElementById('gGo').click()"); pg4.wait_for_timeout(500)
     ok('languages: picker shows when there is more than one', pg4.evaluate("!document.getElementById('sLang').hidden && document.querySelectorAll('#sLangBtns button').length") == 3)
     pg4.evaluate("AgiosJourney.manual(4)"); pg4.wait_for_timeout(2500); pg4.evaluate("document.querySelector('#sLangBtns [data-lang=xx]').click()"); pg4.wait_for_timeout(700)
     ok('languages: choosing one changes the words, keeps the stop, right-to-left works', pg4.evaluate("AgiosJourney.lang + '|' + AgiosJourney.idx + '|' + document.getElementById('jName').dir + '|' + document.getElementById('jName').textContent.slice(0, 3)") == 'xx|4|rtl|XX ', pg4.evaluate("AgiosJourney.lang + '|' + AgiosJourney.idx + '|' + document.getElementById('jName').dir + '|' + document.getElementById('jName').textContent.slice(0, 3)"))
