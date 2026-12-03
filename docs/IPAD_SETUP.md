@@ -21,7 +21,7 @@ Settings > Display & Brightness > Auto-Lock > Never (change it back after church
 Agios has no voice yet and plays no sound. Keep the device on silent in church anyway.
 
 ## 5. After the Liturgy
-The end screen goes back to the start by itself after 2 minutes and forgets the child's choices. A grown-up can also use "Reset this device" behind the PIN.
+The end screen goes back to the start by itself after 2 minutes and keeps the child's guide (it is picked one time only). On a shared iPad, a grown-up uses "Reset this device" behind the PIN so the next child picks a guide.
 
 ## If the microphone was refused by mistake
 Settings > Safari > Microphone (or Settings > Agios, if shown) > Allow. Then open Agios again.
