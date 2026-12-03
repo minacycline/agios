@@ -71,7 +71,7 @@
       skipThreshold: 0.92,    // needed to skip over a section
       maxAhead: 3,            // never look further ahead than this
       windowWords: 90,        // how many recent words are kept (pieces overlap, so words repeat)
-      holdSections: { sermon: 300 }, // seconds to hold steady before leaving
+      holdSections: { sermon: 180 }, // seconds to hold steady before leaving. Words heard while holding are not kept (a sermon can quote any prayer).
       startIndex: -1,         // -1 = liturgy not started yet
       locate: false,          // true: before the first match, look at EVERY section (joining mid-liturgy)
       farSkip: false,         // true: after that, may also jump over skipped parts to ANY later section it clearly hears
@@ -87,6 +87,7 @@
       const curId = index >= 0 ? order[index] : null;
       const hold = curId && cfg.holdSections[curId];
       const holding = !!hold && (t - enteredAt) < hold;
+      if (holding) heard = [];
 
       let best = null;
       const locating = cfg.locate && index < 0;
