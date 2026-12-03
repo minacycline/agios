@@ -1,0 +1,6 @@
+{
+  "note": "One entry per language. To add a language: add its stops file next to sections.json (same stops, same order, same ids) and add one entry here. Words stay DRAFT until Abouna approves them. dir is ltr or rtl (Arabic is rtl).",
+  "languages": [
+    { "code": "en", "name": "English", "file": "sections.json", "dir": "ltr" }
+  ]
+}
