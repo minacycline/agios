@@ -1,0 +1,13 @@
+# Agios relay: one small room per church. A servant's taps reach every child's device in that church.
+# Runs on the Cloudflare Workers Free plan (SQLite-backed Durable Objects).
+name = "agios-relay"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
