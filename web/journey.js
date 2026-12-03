@@ -63,7 +63,7 @@
       tryText();
       $('jRow').hidden = true; $('jSayBox').hidden = true; $('jDyk').hidden = true; $('jDykCard').hidden = true;
       [...$('jDots').children].forEach(d => d.className = '');
-      $('jPrevStop').hidden = $('jNextStop').hidden = true;
+      $('jPrevStop').hidden = $('jNextStop').hidden = true; $('jScene').innerHTML = ''; J.classList.remove('quiet');
       J.setAttribute('aria-label', 'Listening for the Liturgy'); nav();
       return;
     }
@@ -76,6 +76,7 @@
     g.classList.toggle('still', !!s.keep_still);
     // the same small picture as on the map, beside the stop name
     $('jName').innerHTML = (ICON[s.id] ? '<span class="j-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICON[s.id] + '</svg></span>' : '') + '<span>' + s.path_stop.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+    scene(s);
     $('jWho').textContent = kiroTurn ? 'Kiro' : 'Demi';
     $('jLine').textContent = kiroTurn ? s.kiro_line : s.demi_line;
     $('jLook').textContent = s.look_up;
@@ -149,6 +150,27 @@
     communion: '<path d="M6.500 4h11c0 5-2.200 8-5.500 8s-5.500-3-5.500-8zM12 12v6.500M8.500 20h7"/>',
     dismissal: '<path d="M5 20V5a1 1 0 0 1 1-1h7.500v16M3.500 20h12M14 12h7M18.500 9.500L21 12l-2.500 2.500"/>'
   };
+  // A bigger moving picture of the same object beside the guide. Objects only: no people, no holy figures.
+  // Calm in church (slow, small moves); a little more playful when practicing at home.
+  // Holy moments (keep_still): no motion and no sparkles, only a soft steady glow.
+  const MOTION = { offering: 'bob', thanksgiving: 'flick', pauline: 'page', catholic: 'bob', acts: 'sail', synaxarion: 'page', trisagion: 'glow3',
+    gospel: 'glow', sermon: 'talk', litanies: 'turn', creed: 'shine', reconciliation: 'sway', anaphora: 'lift', institution: 'glow', epiclesis: 'glow',
+    commemoration: 'flick', fraction: 'split', confession: 'glow', communion: 'glow', dismissal: 'exit' };
+  const EXTRA = {
+    acts: '<path class="sx-wave" d="M1 21.5c2-1.200 3.500-1.200 5.500 0s3.500 1.200 5.500 0 3.500-1.200 5.500 0 3.500 1.200 5.500 0"/>',
+    sermon: '<g class="sx-dots"><circle cx="8.500" cy="11" r="1"/><circle cx="12" cy="11" r="1"/><circle cx="15.500" cy="11" r="1"/></g>',
+    thanksgiving: '<g class="sx-smoke"><path d="M9 3c-1-1 1-2 0-3"/><path d="M15 3c1-1-1-2 0-3"/></g>'
+  };
+  const SPARK = '<g class="sx-spark"><path d="M3 4l.7 1.600L5.300 6.300 3.700 7 3 8.600 2.300 7 .7 6.300 2.300 5.600z"/><path d="M21 2.500l.6 1.300 1.300.6-1.300.6-.6 1.300-.6-1.300-1.300-.6 1.300-.6z"/><path d="M20.500 17l.5 1.100 1.100.5-1.100.5-.5 1.100-.5-1.100-1.100-.5 1.100-.5z"/><path d="M2.500 17.500l.5 1 1 .5-1 .5-.5 1-.5-1-1-.5 1-.5z"/></g>';
+  function scene(s) {
+    const J = $('journey'), box = $('jScene'), still = !!s.keep_still, m = MOTION[s.id] || 'bob';
+    J.classList.toggle('quiet', still); J.classList.toggle('home', !church());
+    if (!ICON[s.id]) { box.innerHTML = ''; return; }
+    let art = ICON[s.id];
+    if (m === 'split') { const parts = art.split('/>').filter(Boolean); art = '<g class="sx-l">' + parts[0] + '/></g><g class="sx-r">' + parts.slice(1).join('/>') + '/></g>'; }
+    box.innerHTML = '<svg viewBox="-2 -2 28 28"><circle class="sx-halo" cx="12" cy="12" r="12.6"/>' + (still ? '' : (EXTRA[s.id] || '') + SPARK) +
+      '<g class="sx-art sx-' + (still ? 'still' : m) + '">' + art + '</g></svg>';
+  }
   function twoLines(name) {
     if (name.length <= 11 || name.indexOf(' ') < 0) return [name];
     const w = name.split(' '); let best = 1, gap = 1e9;

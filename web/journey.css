@@ -166,6 +166,86 @@
   @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 }
 
+
+/* ---------- Fun but calm: the stop's moving picture, the guide's hello, a sparkle trail ---------- */
+/* Church (default): slow and small. Home practice (.home): a little livelier. Holy moments (.quiet): no motion. */
+.journey { --spd: 1; --amp: 1; }
+.journey.home { --spd: .7; --amp: 1.8; }
+.j-scene { position: absolute; left: 1%; bottom: 26px; width: clamp(44px, min(18%, 17vh), 130px); aspect-ratio: 1; z-index: 0; pointer-events: none; }
+.j-scene svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.j-scene .sx-halo { fill: var(--navy-2); stroke: var(--gold); stroke-width: .7; opacity: .95; }
+.j-scene .sx-art, .j-scene .sx-art g { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 50%; }
+.j-scene .sx-wave, .j-scene .sx-smoke path { fill: none; stroke: #8E9BC9; stroke-width: 1.1; stroke-linecap: round; }
+.j-scene .sx-dots circle { fill: var(--gold); }
+.j-scene .sx-spark path { fill: #FFE7A3; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; animation: twinkle calc(3.2s * var(--spd)) ease-in-out infinite; }
+.j-scene .sx-spark path:nth-child(2) { animation-delay: .8s; } .j-scene .sx-spark path:nth-child(3) { animation-delay: 1.6s; } .j-scene .sx-spark path:nth-child(4) { animation-delay: 2.4s; }
+.journey:not(.home) .j-scene .sx-spark path:nth-child(n+3) { display: none; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 45% { opacity: .9; transform: scale(1); } }
+.sx-bob { animation: sxbob calc(3s * var(--spd)) ease-in-out infinite; }
+@keyframes sxbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-.6px * var(--amp))); } }
+.sx-flick { transform-origin: 50% 100% !important; animation: sxflick calc(1.6s * var(--spd)) ease-in-out infinite; }
+@keyframes sxflick { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(.97, calc(1 + .035 * var(--amp))); } 60% { transform: scale(1.02, .98); } }
+.j-scene .sx-smoke path { animation: smoke calc(3.4s * var(--spd)) ease-out infinite; } .j-scene .sx-smoke path + path { animation-delay: 1.7s; }
+@keyframes smoke { from { transform: translateY(2px); opacity: 0; } 30% { opacity: .8; } to { transform: translateY(-3px); opacity: 0; } }
+.sx-page { animation: sxpage calc(4s * var(--spd)) ease-in-out infinite; }
+@keyframes sxpage { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(calc(-3deg * var(--amp))); } }
+.sx-sail { animation: sxsail calc(3.6s * var(--spd)) ease-in-out infinite; }
+@keyframes sxsail { 0%, 100% { transform: rotate(calc(-2.5deg * var(--amp))) translateY(0); } 50% { transform: rotate(calc(2.5deg * var(--amp))) translateY(-.4px); } }
+.j-scene .sx-wave { animation: sea calc(3.6s * var(--spd)) ease-in-out infinite; }
+@keyframes sea { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-1.4px); } }
+.sx-glow3, .sx-glow, .sx-shine { animation: sxglow calc(3.4s * var(--spd)) ease-in-out infinite; }
+@keyframes sxglow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 210, 110, 0)); } 50% { filter: drop-shadow(0 0 1.4px rgba(255, 210, 110, .9)); } }
+.sx-still { filter: drop-shadow(0 0 1px rgba(255, 210, 110, .7)); }
+.j-scene .sx-dots circle { animation: dot calc(1.5s * var(--spd)) ease-in-out infinite; }
+.j-scene .sx-dots circle:nth-child(2) { animation-delay: .25s; } .j-scene .sx-dots circle:nth-child(3) { animation-delay: .5s; }
+@keyframes dot { 0%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.sx-turn { animation: sxturn calc(5s * var(--spd)) ease-in-out infinite; }
+@keyframes sxturn { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(calc(1 - .08 * var(--amp))); } }
+.sx-sway { transform-origin: 20% 95% !important; animation: sxsway calc(3.6s * var(--spd)) ease-in-out infinite; }
+@keyframes sxsway { 0%, 100% { transform: rotate(calc(-2.5deg * var(--amp))); } 50% { transform: rotate(calc(2.5deg * var(--amp))); } }
+.sx-lift { animation: sxbob calc(2.6s * var(--spd)) ease-in-out infinite; }
+.sx-split .sx-l { animation: sxl calc(3.4s * var(--spd)) ease-in-out infinite; } .sx-split .sx-r { animation: sxr calc(3.4s * var(--spd)) ease-in-out infinite; }
+@keyframes sxl { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(calc(-.5px * var(--amp))); } }
+@keyframes sxr { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(calc(.5px * var(--amp))); } }
+.sx-exit { animation: sxexit calc(2.8s * var(--spd)) ease-in-out infinite; }
+@keyframes sxexit { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(calc(.6px * var(--amp))); } }
+/* The picture arrives with the stop */
+.journey.mv .j-scene { animation: scenein .6s .25s cubic-bezier(.3, 1.3, .5, 1) both; }
+.journey.mv.home .j-scene { animation-duration: .7s; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
+.journey.mv.quiet .j-scene { animation: scenefade .6s .25s both; }
+@keyframes scenefade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scenein { from { transform: scale(.55); opacity: 0; } to { transform: none; opacity: 1; } }
+/* The guide says hello when it gets there: a small hop at home, a soft settle in church. A waving guide waves. */
+.journey.mv .j-guide:not(.roll) { animation: stepin .8s cubic-bezier(.3, .7, .3, 1) both, settle .5s .8s ease-out; }
+.journey.mv.back .j-guide:not(.roll) { animation: stepinb .8s cubic-bezier(.3, .7, .3, 1) both, settle .5s .8s ease-out; }
+.journey.mv.home .j-guide:not(.roll) { animation: stepin .8s cubic-bezier(.3, .7, .3, 1) both, hop .55s .8s ease-out; }
+.journey.mv.home.back .j-guide:not(.roll) { animation: stepinb .8s cubic-bezier(.3, .7, .3, 1) both, hop .55s .8s ease-out; }
+.journey.mv.quiet .j-guide:not(.roll) { animation: stepin .8s cubic-bezier(.3, .7, .3, 1) both; }
+.journey.mv.quiet.back .j-guide:not(.roll) { animation: stepinb .8s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes settle { 0% { transform: none; } 40% { transform: translateY(1.2%) scale(1.01, .985); } 100% { transform: none; } }
+@keyframes hop { 0% { transform: none; } 35% { transform: translateY(-7%); } 65% { transform: translateY(0) scale(1.03, .96); } 100% { transform: none; } }
+.journey.mv .wave-arm { transform-box: view-box; transform-origin: 136px 138px; animation: wave .7s .85s ease-in-out 1; }
+.journey.mv.home .wave-arm { animation-iteration-count: 3; }
+@keyframes wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+/* A short trail of gold sparkles behind the guide while it walks (3 faint in church, 5 at home) */
+.j-trail { position: absolute; left: 50%; bottom: 30px; width: 40%; height: 40px; margin-left: -40%; pointer-events: none; }
+.journey.back .j-trail { margin-left: 0; transform: scaleX(-1); }
+.j-trail i { position: absolute; bottom: 0; width: 12px; height: 12px; background: #FFE7A3; opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.j-trail i:nth-child(1) { left: 10%; bottom: 6px; } .j-trail i:nth-child(2) { left: 28%; bottom: 20px; } .j-trail i:nth-child(3) { left: 46%; bottom: 4px; }
+.j-trail i:nth-child(4) { left: 64%; bottom: 22px; } .j-trail i:nth-child(5) { left: 82%; bottom: 8px; }
+.journey:not(.home) .j-trail i:nth-child(2n) { display: none; }
+.journey.mv:not(.quiet) .j-trail i { animation: trail .9s ease-out both; }
+.journey.mv:not(.quiet) .j-trail i:nth-child(2) { animation-delay: .1s; } .journey.mv:not(.quiet) .j-trail i:nth-child(3) { animation-delay: .2s; }
+.journey.mv:not(.quiet) .j-trail i:nth-child(4) { animation-delay: .3s; } .journey.mv:not(.quiet) .j-trail i:nth-child(5) { animation-delay: .4s; }
+.journey.mv:not(.home) .j-trail i { --tmax: .55; }
+@keyframes trail { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: var(--tmax, .95); transform: scale(1); } 100% { opacity: 0; transform: translateY(-10px) scale(.5); } }
+.journey.waiting .j-scene, .journey.waiting .j-trail { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .j-scene *, .journey.mv .j-scene, .journey.mv .wave-arm, .j-trail i { animation: none !important; }
+  .journey.mv .j-guide:not(.roll) { animation: fadein .35s both !important; }
+}
+
 /* Did you know? */
 .bubble { position: relative; }
 .bubble::after { content: ''; display: block; clear: both; } .bubble #jLine { clear: none; }
