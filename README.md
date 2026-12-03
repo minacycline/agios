@@ -18,12 +18,27 @@ Agios is an iPad and iPhone app for children ages 7 to 12 in the Coptic Orthodox
 | Folder | What goes there |
 |---|---|
 | research/ | Diocese liturgy research, sources, permission email draft |
-| content/ | sections.json, pronunciation.json, approval_sheet.csv |
+| content/ | sections.json, other_lines.json, pronunciation.json, approval_sheet.csv |
 | design/ | Character art and design references |
 | web/ | The web app, version 1 (link, add to Home Screen) |
 | ios/ | Later native SwiftUI app (empty for now) |
 | listener/ | Whisper listener, phrase matcher, sequence tracker, test runner |
 | relay/ | Local Wi-Fi relay and Cloudflare Worker backup |
 | docs/ | iPad setup, privacy, servant guide |
+| tools/ | approval sheet builder and release check |
 
 Live test link: https://minacycline.github.io/agios/
+
+## Where things stand (2026-12-02, version 0.15, a test version)
+
+Built: start screen, pick your guide, the journey with a road map of 20 stops, listening on the device (English, spoken parts), practice at home, a grown-up area behind one PIN (servant controls and Parents' page), end screen, works offline after the first open.
+
+Not built yet: voice, seasonal changes, saints' stories and Saturday preview, wheelchair option, shared control of many devices.
+
+Not yet done by people: Abouna's approval of every line (content/approval_sheet.csv), the Diocese's permission (research/permission_request.md is a draft for Mina to send), a test with a real microphone in church, a test on iPhone and iPad.
+
+## Handy commands
+
+- `node listener/test_tracker.js` checks the place-finding logic on a pretend transcript.
+- `node tools/make_approval_sheet.js` rebuilds the sheet for Abouna from content/sections.json.
+- `node tools/release_check.js` fails until every line is APPROVED.
