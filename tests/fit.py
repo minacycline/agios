@@ -24,6 +24,18 @@ try:
     ok('voice off: no Start listening button, no Listen for setting', not s['listenBtn'] and not s['hear'], s)
     pg.click('#jNext'); pg.wait_for_timeout(2400); ok('servant taps Next on the iPad: stop 2', pg.evaluate('AgiosJourney.idx') == 1)
     ok('church stays calm (not the home look)', 'home' not in pg.evaluate("document.getElementById('journey').className"))
+    # TV mode: turned on behind the PIN, hides the map button, lock invisible but still opens the grown-up area
+    pg.click('#jLock'); pg.wait_for_timeout(200)
+    for c in '1234': pg.click(f'#gpPad button[data-k="{c}"]')
+    pg.wait_for_timeout(300)
+    for c in '1234': pg.click(f'#gpPad button[data-k="{c}"]')
+    pg.wait_for_timeout(400); pg.click('#sTV'); pg.click('#gpClose'); pg.wait_for_timeout(300)
+    v = pg.evaluate("({tv: document.documentElement.classList.contains('tv'), map: getComputedStyle(document.getElementById('jMapBtn')).display, lock: getComputedStyle(document.getElementById('jLock')).opacity, saved: localStorage.getItem('agiosTV')})")
+    ok('TV mode: map button hidden, lock invisible, remembered', v['tv'] and v['map'] == 'none' and v['lock'] == '0' and v['saved'] == '1', v)
+    pg.screenshot(path='/tmp/tv-mode.png')
+    pg.click('#jLock'); pg.wait_for_timeout(300); ok('TV mode: tapping the corner still asks for the PIN', 'PIN' in pg.inner_text('#gpHint'))
+    pg.click('#gpCancel'); pg.reload(); pg.wait_for_timeout(800)
+    ok('TV mode stays on after reload', pg.evaluate("document.documentElement.classList.contains('tv')"))
     for name, (w, h) in {'small iPhone with Safari bars': (375, 553), 'iPhone with Safari bars': (390, 664), 'iPhone sideways in Safari': (844, 340), 'iPhone full screen': (393, 852)}.items():
       pg.set_viewport_size({'width': w, 'height': h}); bad = {}
       for i in range(20):
