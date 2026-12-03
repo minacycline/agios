@@ -17,7 +17,8 @@ Agios listens so it can tell which part of the Liturgy is happening.
 - "Practice at home" does not use the microphone at all.
 
 ## What is kept on the device
-- The guide your child picked (clothes, skin tone and so on) is kept only until the Liturgy ends or the page closes.
+- The guide your child picked (clothes, skin tone and so on) is kept only on this device, so the child picks one time. It is never sent anywhere. "Reset this device" forgets it.
+- Church link (only if your church turns it on): the device sends its church code to the relay so it can follow the servant. A servant's device also sends the servant code and the stop number. Nothing about your child is sent: no name, no sound, no guide choice. The relay keeps only the scrambled servant code and which stop the Liturgy is on.
 - The grown-up PIN is kept on the device in scrambled form.
 - The app's own files and the hearing model are kept so it can work with no internet.
 
