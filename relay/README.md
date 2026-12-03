@@ -18,6 +18,7 @@ One small room per church code. A servant's taps reach every child's device in t
 - One room holds up to 500 devices.
 - A device sends one small "ping" a minute so it notices a dead link.
 - The servant can set the church's language; every device in the church gets it.
+- Servant devices are told how many devices and servants are connected whenever someone joins, leaves or taps.
 
 ## Measured on one computer (2026-12-03, `node tests/load.js 450 40 10`)
 - One church with 450 devices: a servant tap reached all 450 in under 70 ms.
