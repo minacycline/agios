@@ -363,7 +363,7 @@
   // The church link box in the grown-up area
   function linkText(extra) {
     if (!R || !R.enabled() || !$('sLink')) return;
-    $('sLink').hidden = false; const c = R.code(); $('lkOff').hidden = !!c; $('lkOn').hidden = !c; $('lkSend').hidden = $('lkCopy').hidden = !R.leading();
+    $('sLink').hidden = false; const c = R.code(); $('lkOff').hidden = !!c; $('lkOn').hidden = !c; $('lkSend').hidden = $('lkCopy').hidden = $('lkQR').hidden = !R.leading();
     $('lkStatus').textContent = extra || (!c ? 'Off. One servant can move every device in the church.' :
       'Church code: ' + c + '. ' + (R.leading() ? 'This device leads. ' : 'This device follows the servant. ') + (!linkOn ? '' : R.up ? (R.leading() && R.devices ? R.devices + (R.devices === 1 ? ' device connected.' : ' devices connected.') : 'Connected.') : 'Not connected right now. Trying again.'));
     if (window.AgiosChurchLine) window.AgiosChurchLine();
@@ -404,6 +404,7 @@
       $('lkCreate').addEventListener('click', () => linkForm('create')); $('lkJoin').addEventListener('click', () => linkForm('join'));
       $('lkCancel').addEventListener('click', () => { linkForm(''); linkText(); }); $('lkForm').addEventListener('submit', linkSubmit);
       $('lkSend').addEventListener('click', () => { const ok = R.send(idx); linkText(ok ? 'Sent: stop ' + (idx + 1) + ' to everyone.' : 'Not connected right now. It will be sent as soon as the link is back.'); });
+      $('lkQR').addEventListener('click', () => window.AgiosShowQR());
       $('lkCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(R.familyLink()); linkText('Family link copied. Send it to the families.'); } catch (e) { linkText('Family link: ' + R.familyLink()); } });
       $('lkLeave').addEventListener('click', () => { unfollow(); R.leave(); linkText(); if (church() && onJourney() && !TEST_NO_MIC) startListening(true); else nav(); });
       $('jLock').addEventListener('click', () => linkText()); linkText();
