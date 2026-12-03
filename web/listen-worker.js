@@ -2,13 +2,14 @@
 // Sound never leaves the device. The model files download once, then are kept by the browser.
 import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
 let asr = null;
+self.postMessage({ type: 'alive' });   // the library itself has arrived
 self.onmessage = async e => {
   const m = e.data;
   try {
     if (m.type === 'load') {
       asr = await pipeline('automatic-speech-recognition', m.model, {
         dtype: 'q8',
-        progress_callback: p => { if (p.status === 'progress' && /onnx/.test(p.file || '')) self.postMessage({ type: 'progress', pct: Math.round(p.progress || 0) }); }
+        progress_callback: p => { if (p.status === 'progress') self.postMessage(/onnx/.test(p.file || '') ? { type: 'progress', pct: Math.round(p.progress || 0) } : { type: 'alive' }); }
       });
       self.postMessage({ type: 'ready' });
     } else if (m.type === 'audio') {
