@@ -1,6 +1,6 @@
 # Agios servant guide
 
-For the servant or parent in charge of the devices. Version 0.17 (test version).
+For the servant or parent in charge of the devices. Version 0.19 (test version).
 
 ## Before the Liturgy
 1. Open https://minacycline.github.io/agios/ on each device while it has internet. Do this once at home or on church Wi-Fi.
