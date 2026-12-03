@@ -3,15 +3,15 @@
 (function () {
   const G = window.AgiosGuides, $ = id => document.getElementById(id);
   const DEF = { mode: 'both',
-    kiro: { outfit: 'tonia', skin: 'medium', hair: 'curly', eyes: 'round', glasses: false },
-    demi: { outfit: 'dress', skin: 'light', hair: 'curly', eyes: 'round', glasses: false, coverStyle: 'scarf', coverColor: 'white' } };
+    kiro: { outfit: 'tonia', skin: 'medium', hair: 'curly', eyes: 'round', glasses: false, wheelchair: false },
+    demi: { outfit: 'dress', skin: 'light', hair: 'curly', eyes: 'round', glasses: false, wheelchair: false, coverStyle: 'scarf', coverColor: 'white' } };
   const clone = o => JSON.parse(JSON.stringify(o));
   function get() { try { const s = JSON.parse(sessionStorage.getItem('agiosGuide')); if (s && s.kiro && s.demi) return s; } catch (e) {} return clone(DEF); }
   function save(s) { sessionStorage.setItem('agiosGuide', JSON.stringify(s)); }
   function draw(who, pose, label) { const s = get(); return G[who](Object.assign({}, s[who], { pose: pose || 'wave', label: label || (who === 'kiro' ? 'Kiro' : 'Demi') })); }
 
   const SKIN = [['light', 'Light', '#EBC09E'], ['medium', 'Medium', '#C68A5E'], ['brown', 'Brown', '#A0673F'], ['deep', 'Deep', '#6E4429']];
-  const SAME = [['skin', 'Skin', SKIN], ['hair', 'Hair', [['curly', 'Curly'], ['straight', 'Straight']]], ['eyes', 'Eyes', [['round', 'Round'], ['almond', 'Almond']]], ['glasses', 'Glasses', [[false, 'No glasses'], [true, 'Glasses']]]];
+  const SAME = [['skin', 'Skin', SKIN], ['hair', 'Hair', [['curly', 'Curly'], ['straight', 'Straight']]], ['eyes', 'Eyes', [['round', 'Round'], ['almond', 'Almond']]], ['glasses', 'Glasses', [[false, 'No glasses'], [true, 'Glasses']]], ['wheelchair', 'Wheelchair', [[false, 'No wheelchair'], [true, 'Wheelchair']]]];
   const ROWS = {
     kiro: [['outfit', 'Clothes', [['tonia', 'Tonia'], ['tonia-sash', 'Tonia with sash'], ['sunday', 'Sunday clothes']]]].concat(SAME),
     demi: [['outfit', 'Dress', [['dress', 'Sunday dress'], ['white', 'White dress'], ['burgundy', 'Dress with cardigan']]],
