@@ -48,6 +48,10 @@
     $('jLock').addEventListener('click', open); $('gpCancel').addEventListener('click', close); $('gpClose').addEventListener('click', close);
     $('tabServant').addEventListener('click', () => tab('Servant')); $('tabParents').addEventListener('click', () => tab('Parents'));
     $('sPin').addEventListener('click', () => ask('set1', 'Choose a new 4 digit PIN.'));
+    // Dim look for evening services. Remembered on this device until a grown-up turns it off.
+    const dim = on => { document.documentElement.classList.toggle('dim', on); $('sDim').setAttribute('aria-pressed', on); $('sDim').textContent = on ? 'Dim is on (tap for bright)' : 'Dim the screen'; try { localStorage.setItem('agiosDim', on ? '1' : ''); } catch (e) {} };
+    let wasDim = false; try { wasDim = localStorage.getItem('agiosDim') === '1'; } catch (e) {}
+    dim(wasDim); $('sDim').addEventListener('click', () => dim(!document.documentElement.classList.contains('dim')));
     $('gpPanel').addEventListener('click', () => { if (!$('grown').hidden) until = Date.now() + OPEN_FOR; });
   });
   window.AgiosGrown = { open, close, unlocked };
