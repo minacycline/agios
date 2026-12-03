@@ -148,7 +148,7 @@
   {
    "id": "join_hint",
    "where": "Join your church screen",
-   "text": "Type the 6 letter church code from your servant.",
+   "text": "Type the 4 letter church code from your servant.",
    "approval": "DRAFT"
   },
   {
