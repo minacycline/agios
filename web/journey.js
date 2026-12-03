@@ -4,9 +4,9 @@
 (function () {
   const G = window.AgiosGuides, $ = id => document.getElementById(id);
   let sections = [], idx = 0, tracker = null, demoTimer = null, waiting = false, starting = false, pendingAuto = false, quietCount = 0, lvl = 0;
-  let listenTok = 0, needTap = false, loadFailed = false;
+  let listenTok = 0, needTap = false, loadFailed = false, quietStart = false;
   const church = () => sessionStorage.getItem('agiosMode') !== 'home';
-  const busyListening = () => window.AgiosListen.on || starting;
+  const busyListening = () => window.AgiosListen.on || (starting && !quietStart);   // a quiet retry keeps the arrows until it really hears
   const onJourney = () => location.hash === '#journey';
   const TEST_NO_MIC = /[?&]nomic=1/.test(location.search);   // for screenshots and tests
 
@@ -42,6 +42,7 @@
     $('jRow').hidden = false;
     const kiroTurn = mode === 'kiro' ? true : mode === 'demi' ? false : idx % 2 === 0;   // both: take turns, one comment per stop
     g.innerHTML = window.AgiosGuide.draw(kiroTurn ? 'kiro' : 'demi', s.pose);
+    g.classList.toggle('roll', !!window.AgiosGuide.get()[kiroTurn ? 'kiro' : 'demi'].wheelchair);   // a wheelchair rolls in smoothly, it does not bob like walking
     g.classList.toggle('still', !!s.keep_still);
     // the same small picture as on the map, beside the stop name
     $('jName').innerHTML = (ICON[s.id] ? '<span class="j-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICON[s.id] + '</svg></span>' : '') + '<span>' + s.path_stop.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
@@ -178,6 +179,7 @@
       J.classList.add('mv', i < from ? 'back' : 'fwd'); if (far) J.classList.add('far'); if (heard) J.classList.add('heard'); };
     J.classList.remove(...MOVE);
     if (REDUCED) { closeMap(); enter(); } else travel(from, i, enter);
+    if (heard && navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }   // one soft tap on a section change (phones that allow it; iPhones do not)
     if (why) note(why);
   }
   function level(v) { const x = Math.min(1, v * 14); lvl += (x - lvl) * (x > lvl ? 0.6 : 0.2); $('journey').style.setProperty('--lvl', lvl.toFixed(2)); }
@@ -218,15 +220,18 @@
 
   // Listening: starts by itself when the journey opens. This device hears the
   // liturgy, finds the part, goes straight to it, and keeps following from there.
-  async function startListening() {
+  // keep = true: start again quietly and stay on the stop we are on (used after the hearing stopped by itself).
+  async function startListening(keep) {
     const L = window.AgiosListen;
     if (L.on || starting || !sections.length) return;
-    starting = true; const tok = ++listenTok;
+    keep = keep === true && !waiting;
+    starting = true; quietStart = keep; const tok = ++listenTok;
     if (demoTimer) demo();
     try {
       const cues = await fetch('../listener/cues.json').then(r => r.json());
       tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues, config: { locate: true, farSkip: true, notForLocating: cues.not_for_locating || [] } });
-      waiting = true; needTap = false; render(false); $('jListen').textContent = 'Stop listening'; $('journey').classList.add('mic');
+      if (!keep) { waiting = true; needTap = false; $('journey').classList.add('mic'); }
+      render(false); $('jListen').textContent = 'Stop listening';
       await L.start({
         status: t => { note(t); if (!/%$/.test(t)) logLine('STATUS  ' + t); const nt = /^Tap the screen/.test(t); if (nt !== needTap) { needTap = nt; if (waiting) render(false); } },
         quiet: () => { note('Listening... (quiet right now)'); quietCount++; },
@@ -240,26 +245,30 @@
           if (r.moved) setStop(r.index, null, true);
         },
         level,
-        lost: why => { logLine('PROBLEM hearing stopped: ' + why + '. Starting again.'); if (tok !== listenTok) return; const keep = waiting; L.stop(); starting = false; restart(keep); }
+        lost: why => { logLine('PROBLEM hearing stopped: ' + why + '. Starting again.'); if (tok !== listenTok) return; const wasWaiting = waiting; L.stop(); starting = false; quietStart = false; $('journey').classList.remove('mic'); nav(); restart(wasWaiting); }
       });
-      if (tok !== listenTok || !onJourney()) { L.stop(); starting = false; return; }   // the child left the journey while it was getting ready
-      $('journey').classList.add('mic'); starting = false; nav();
+      if (tok !== listenTok || !onJourney()) { L.stop(); starting = false; quietStart = false; return; }   // the child left the journey while it was getting ready
+      starting = false; quietStart = false; $('journey').classList.add('mic');
+      if (keep && tracker) tracker.jump(idx);   // we already know our place: keep it
+      nav();
     } catch (e) {
-      if (tok !== listenTok) { starting = false; return; }
-      L.stop(); starting = false; waiting = false; needTap = false; render(false); $('jListen').textContent = 'Start listening'; $('journey').classList.remove('mic');
+      if (tok !== listenTok) { starting = false; quietStart = false; return; }
+      L.stop(); starting = false; quietStart = false; waiting = false; needTap = false; render(false); $('jListen').textContent = 'Start listening'; $('journey').classList.remove('mic');
       note('Could not listen: ' + (e.message || e) + '. The arrows are on, so the child can follow by hand. It will try again by itself.'); logLine('PROBLEM could not listen: ' + (e.message || e));
       // try again quietly in a little while (for example when the internet comes back), keeping the child's place
-      clearTimeout(retryTimer); if (/microphone|Permission|NotAllowed|denied/i.test(String(e && (e.name + ' ' + e.message))) === false && ++restarts <= 6) retryTimer = setTimeout(() => { if (onJourney() && church() && !busyListening()) restart(false, true); }, API_RETRY);
+      const refused = /microphone|Permission|NotAllowed|denied/i.test(String(e && (e.name + ' ' + e.message)));
+      clearTimeout(retryTimer); if (!refused && ++restarts <= 12) retryTimer = setTimeout(() => { if (onJourney() && church() && !window.AgiosListen.on && !starting) startListening(true); }, RETRY_MS);
     }
   }
   // The hearing stopped by itself (phone was locked, another app took the microphone). Start again and keep our place.
-  let restarts = 0, retryTimer = null; const API_RETRY = 45000;
-  function restart(wasWaiting, counted) {
-    if (!onJourney() || (!counted && ++restarts > 6)) { $('journey').classList.remove('mic'); $('jListen').textContent = 'Start listening'; waiting = false; render(false); return; }
-    const at = idx; setTimeout(async () => { await startListening(); if (!wasWaiting && window.AgiosListen.on) { waiting = false; if (tracker) tracker.jump(at); render(false); } }, 800);
+  // At most 12 automatic tries per visit to the journey, so a device that keeps failing settles on the arrows instead of flickering.
+  let restarts = 0, retryTimer = null; const RETRY_MS = 45000;
+  function restart(wasWaiting) {
+    if (!onJourney() || ++restarts > 12) { $('jListen').textContent = 'Start listening'; waiting = false; render(false); return; }
+    setTimeout(() => { if (onJourney() && !window.AgiosListen.on && !starting) startListening(!wasWaiting); }, 800);
   }
   function stopListening() {
-    listenTok++; starting = false;
+    listenTok++; starting = false; quietStart = false;
     if (window.AgiosListen.on) window.AgiosListen.stop();
     if (demoTimer) demo();
     $('jListen').textContent = 'Start listening'; $('journey').classList.remove('mic');
