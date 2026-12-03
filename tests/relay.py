@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = shutil.which('google-chrome') or shutil.which('chromium') or None
 def relay_up():
+    shutil.rmtree(os.path.join(ROOT, 'relay', '.wrangler'), ignore_errors=True) if not globals().get('_started') else None; globals()['_started'] = True   # start each run with an empty relay
     p = subprocess.Popen(['npx', 'wrangler', 'dev', '--port', '8797', '--local'], cwd=os.path.join(ROOT, 'relay'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     import urllib.request
     for _ in range(60):
@@ -66,6 +67,21 @@ try:
     k2.wait_for_function("location.hash === '#end'", timeout=5000)
     k2.click('#eAgain'); k2.wait_for_timeout(300); k2.click('#go'); k2.wait_for_timeout(1500); s = k2.evaluate(J)
     ok('after the end, a child who starts again waits (no jump to the old stop)', s['waiting'] and s['hash'] == '#journey', s)
+    # easier joining: a family types the code on the start screen (no PIN), and the servant can show a QR code
+    k3 = device(); k3.goto(U); k3.wait_for_timeout(500)
+    ok('start screen offers Join your church when not joined', k3.evaluate("!document.getElementById('goJoin').hidden"))
+    k3.click('#goJoin'); k3.fill('#joinCode', 'zzzzzz'); k3.click('#joinOk'); k3.wait_for_timeout(800)
+    ok('typing a wrong church code says so kindly', 'no church' in k3.inner_text('#joinMsg'), k3.inner_text('#joinMsg'))
+    k3.fill('#joinCode', code.lower()); k3.click('#joinOk'); k3.wait_for_timeout(1000)
+    ok('typing the church code joins, the button goes away', k3.evaluate("AgiosRelay.code() + '|' + AgiosRelay.leading() + '|' + document.getElementById('join').hidden + '|' + document.getElementById('goJoin').hidden") == code + '|false|true|true')
+    sv.evaluate("AgiosShowQR()"); sv.wait_for_timeout(300); sv.locator('#qrPic').screenshot(path='/tmp/agios-qr.png')
+    try:
+        import cv2
+        val = cv2.QRCodeDetector().detectAndDecode(cv2.imread('/tmp/agios-qr.png'))[0]
+        ok('the QR code reads back as the family link', val == sv.evaluate("AgiosRelay.familyLink()") and ('church=' + code) in val, val)
+    except ImportError: print('note: QR read-back skipped (no reader on this computer)')
+    ok('the QR screen shows the church code in letters too', sv.inner_text('#qrCode') == code)
+    sv.click('#qrClose')
     # church language: the servant picks, the children's words follow
     import json as _json
     for pg_ in (sv, k1):
