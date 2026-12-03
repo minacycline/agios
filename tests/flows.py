@@ -101,7 +101,22 @@ try:
     ok('Reset this device: the next child picks again', pg3.evaluate("location.hash + AgiosGuide.get().mode") == '#guideboth')
     pg3.evaluate("setTimeout(() => { throw new Error('test break') }, 0)"); pg3.wait_for_timeout(200)
     ok('safety net: a broken part shows the calm line', pg3.evaluate("!document.getElementById('oops').hidden"))
-    ok('no page errors in all flows', not errs and not errs2 and errs3 == ['test break'], (errs + errs2 + errs3)[:3])
+    # ---- languages: a second language is one file plus one line in languages.json ----
+    import json as _json
+    stops = _json.load(open(os.path.join(ROOT, 'content', 'sections.json')))
+    for x in stops['sections']: x['path_stop'] = 'XX ' + x['path_stop']
+    c4 = b.new_context(viewport={'width': 393, 'height': 852}, is_mobile=True, has_touch=True)
+    c4.route('**/content/languages.json', lambda r: r.fulfill(status=200, content_type='application/json', body=_json.dumps({'languages': [{'code': 'en', 'name': 'English', 'file': 'sections.json', 'dir': 'ltr'}, {'code': 'xx', 'name': 'Test', 'file': 'sections.xx.json', 'dir': 'rtl'}, {'code': 'zz', 'name': 'Broken', 'file': 'missing.json', 'dir': 'ltr'}]})))
+    c4.route('**/content/sections.xx.json', lambda r: r.fulfill(status=200, content_type='application/json', body=_json.dumps(stops)))
+    pg4 = c4.new_page(); errs4 = []; pg4.on('pageerror', lambda e: errs4.append(str(e)))
+    pg4.goto(U + '?nomic=1'); pg4.wait_for_timeout(400); pg4.click('#goHome'); pg4.wait_for_timeout(300); pg4.evaluate("location.hash === '#guide' && document.getElementById('gGo').click()"); pg4.wait_for_timeout(500)
+    ok('languages: picker shows when there is more than one', pg4.evaluate("!document.getElementById('sLang').hidden && document.querySelectorAll('#sLangBtns button').length") == 3)
+    pg4.evaluate("AgiosJourney.manual(4)"); pg4.wait_for_timeout(2500); pg4.evaluate("document.querySelector('#sLangBtns [data-lang=xx]').click()"); pg4.wait_for_timeout(700)
+    ok('languages: choosing one changes the words, keeps the stop, right-to-left works', pg4.evaluate("AgiosJourney.lang + '|' + AgiosJourney.idx + '|' + document.getElementById('jName').dir + '|' + document.getElementById('jName').textContent.slice(0, 3)") == 'xx|4|rtl|XX ', pg4.evaluate("AgiosJourney.lang + '|' + AgiosJourney.idx + '|' + document.getElementById('jName').dir + '|' + document.getElementById('jName').textContent.slice(0, 3)"))
+    pg4.reload(); pg4.wait_for_timeout(700); ok('languages: the choice is remembered', pg4.evaluate("AgiosJourney.lang") == 'xx')
+    pg4.evaluate("AgiosJourney.setLang('zz', 'device')"); pg4.wait_for_timeout(700); ok('languages: a broken language file changes nothing', pg4.evaluate("AgiosJourney.lang + AgiosJourney.sections.length") == 'xx20')
+    ok('languages: with one language the picker is hidden', pg3.evaluate("document.getElementById('sLang').hidden"))
+    ok('no page errors in all flows', not errs and not errs2 and errs3 == ['test break'] and not errs4, (errs + errs2 + errs3 + errs4)[:3])
     b.close()
 finally: srv.terminate()
 print('\n'.join(res)); print(sum(r.startswith('PASS') for r in res), 'of', len(res), 'passed')
