@@ -9,7 +9,7 @@
   const rd = k => { try { const v = localStorage.getItem(k); return v === null ? (mem[k] || null) : v; } catch (e) { return mem[k] || null; } };
   const wr = (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} };
   const rm = k => { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} };
-  let ws = null, cb = {}, want = false, up = false, authed = false, backoff = 1000, timer = null, pingT = null, lastMsg = 0, devices = 0, pending = null, last = null;
+  let ws = null, cb = {}, want = false, up = false, authed = false, backoff = 1000, timer = null, pingT = null, lastMsg = 0, devices = 0, servants = 0, pending = null, last = null;
 
   const enabled = () => !!BASE;
   const code = () => (enabled() && CODE.test(rd('agiosChurch') || '')) ? rd('agiosChurch') : null;
@@ -31,7 +31,7 @@
       let m; try { m = JSON.parse(e.data); } catch (x) { return; }
       if (m.t === 'state') { last = m; cb.state && cb.state(m); }
       else if (m.t === 'auth') { authed = !!m.ok; if (m.devices) devices = m.devices; if (!m.ok && m.why === 'wrong') rm('agiosServant'); if (authed && pending !== null) { const p = pending; pending = null; send(p); } cb.auth && cb.auth(m); }
-      else if (m.t === 'ack') { devices = m.devices; cb.ack && cb.ack(m); }
+      else if (m.t === 'ack') { devices = m.devices; servants = m.servants || 0; cb.ack && cb.ack(m); }
     };
     s.onclose = s.onerror = () => { if (ws !== s) return; drop(); if (want) { cb.down && cb.down(); retry(); } };
   }
@@ -94,5 +94,5 @@
     try { const keep = code() === c ? rd('agiosServant') : null; await join(c, keep); return c; } catch (e) { return null; }
   })();
 
-  window.AgiosRelay = { enabled, code, leading, connect, disconnect, send, end, lang, create, join, leave, familyLink, fromLink, get up() { return up; }, get authed() { return authed; }, get devices() { return devices; }, get last() { return last; } };
+  window.AgiosRelay = { enabled, code, leading, connect, disconnect, send, end, lang, create, join, leave, familyLink, fromLink, get up() { return up; }, get authed() { return authed; }, get devices() { return devices; }, get servants() { return servants; }, get last() { return last; } };
 })();
