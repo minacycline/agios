@@ -3,7 +3,8 @@
    If the link is lost, the journey falls back to the arrows and keeps trying quietly. */
 (function () {
   const q = /[?&]relay=([^&]+)/.exec(location.search), local = ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0;
-  const BASE = String(local && q ? decodeURIComponent(q[1]) : (window.AGIOS_RELAY || '')).replace(/\/+$/, '');
+  // On a developer's own computer (localhost) the church link is off unless ?relay=... says where it is, so tests never touch the real relay.
+  const BASE = String(local ? (q ? decodeURIComponent(q[1]) : '') : (window.AGIOS_RELAY || '')).replace(/\/+$/, '');
   const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', CODE = /^[A-HJ-NP-Z2-9]{6}$/, PASS = /^\d{6}$/;
   const mem = {};
   const rd = k => { try { const v = localStorage.getItem(k); return v === null ? (mem[k] || null) : v; } catch (e) { return mem[k] || null; } };
