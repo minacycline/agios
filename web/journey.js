@@ -52,16 +52,87 @@
     sessionStorage.setItem('agiosStop', idx);
   }
 
-  // Going to a stop. A short, calm travel picture shows the move: the dots fill up to the new stop,
-  // the path slides, and the guide steps in. "heard" adds a soft gold ring: the app heard this part.
+  // ---------- Path map: the whole journey as one road with every stop on it ----------
+  let geo = null, mapTok = 0, mapL = 0;
+  const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function twoLines(name) {
+    if (name.length <= 11 || name.indexOf(' ') < 0) return [name];
+    const w = name.split(' '); let best = 1, gap = 1e9;
+    for (let k = 1; k < w.length; k++) { const g = Math.abs(w.slice(0, k).join(' ').length - w.slice(k).join(' ').length); if (g < gap) { gap = g; best = k; } }
+    return [w.slice(0, best).join(' '), w.slice(best).join(' ')];
+  }
+  function buildMap() {
+    const land = innerWidth > innerHeight, cols = land ? 7 : 4, rows = Math.ceil(sections.length / cols);
+    const cw = land ? 106 : 98, rh = land ? 124 : 126, mx = 54, my = 70;
+    const W = mx * 2 + cw * (cols - 1), H = my + rh * (rows - 1) + 60;
+    const pts = sections.map((s, i) => { const r = Math.floor(i / cols), c = i % cols; return [mx + cw * (r % 2 ? cols - 1 - c : c), my + rh * r]; });
+    const all = [[pts[0][0] - 36, pts[0][1]]].concat(pts), len = [0];
+    for (let i = 1; i < all.length; i++) len.push(len[i - 1] + Math.hypot(all[i][0] - all[i - 1][0], all[i][1] - all[i - 1][1]));
+    const d = 'M' + all.map(p => p.join(' ')).join('L'), total = len[len.length - 1];
+    let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Journey map">' +
+      '<path d="' + d + '" class="m-base"/><path d="' + d + '" class="m-done" id="mDone" stroke-dasharray="0 ' + total + '"/><path d="' + d + '" class="m-dash"/>';
+    sections.forEach((s, i) => {
+      const t = twoLines(s.path_stop), up = i % cols === cols - 1 && i < sections.length - 1, right = Math.floor(i / cols) % 2 === 0;   // at a turn the road goes down, so the name sits above the road, beside the stop
+      h += '<g class="m-stop" data-i="' + i + '" transform="translate(' + pts[i][0] + ' ' + pts[i][1] + ')" role="button" aria-label="Stop ' + (i + 1) + ': ' + s.path_stop + '">' +
+        '<circle r="28" class="m-hit"/><circle r="15" class="m-dot"/><text class="m-num" y="4.6">' + (i + 1) + '</text>' +
+        t.map((line, k) => '<text class="m-name"' + (up ? ' x="' + (right ? -23 : 23) + '" style="text-anchor:' + (right ? 'end' : 'start') + '"' : '') + ' y="' + (up ? -19 - (t.length - 1 - k) * 13.5 : 33 + k * 13.5) + '">' + line.replace(/&/g, '&amp;') + '</text>').join('') + '</g>';
+    });
+    h += '<g id="mMark"><circle r="19" class="m-ring"/><g id="mWho"></g></g></svg>';
+    $('mRoad').innerHTML = h;
+    geo = { len, total, land, base: $('mRoad').querySelector('.m-base') };
+    $('mRoad').querySelectorAll('.m-stop').forEach(g => g.addEventListener('click', () => { if ($('jMap').classList.contains('open')) { closeMap(); manual(+g.dataset.i); } }));
+  }
+  function mapWho(i) {
+    const mode = window.AgiosGuide.get().mode, who = mode === 'kiro' ? 'kiro' : mode === 'demi' ? 'demi' : (i < 0 || i % 2 === 0) ? 'kiro' : 'demi';
+    $('mWho').innerHTML = window.AgiosGuide.draw(who, 'listen').replace('<svg class="guide"', '<svg x="-21" y="-60" width="42" height="63" class="guide"');
+  }
+  // paint the map with the marker L units along the road; "at" is the stop we are standing on (or -1)
+  function mapPaint(L, at) {
+    mapL = L;
+    const p = geo.base.getPointAtLength(L);
+    $('mMark').setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+    $('mDone').setAttribute('stroke-dasharray', L.toFixed(1) + ' ' + geo.total);
+    $('mRoad').querySelectorAll('.m-stop').forEach((g, i) => { g.setAttribute('class', 'm-stop' + (i === at ? ' now' : geo.len[i + 1] <= L + 0.5 ? ' done' : '')); });
+  }
+  function openMap() {
+    const M = $('jMap'); mapTok++;
+    if (!geo || geo.land !== (innerWidth > innerHeight)) buildMap();
+    M.className = 'j-map open'; M.hidden = false;
+    $('mTitle').textContent = 'Our journey'; mapWho(waiting ? -1 : idx);
+    mapPaint(waiting ? 0 : geo.len[idx + 1], waiting ? -1 : idx);
+  }
+  function closeMap() { mapTok++; const M = $('jMap'); M.hidden = true; M.className = 'j-map'; }
+  // The marker walks along the road from where we were to the stop we are going to, then the map fades away.
+  function travel(from, to, after) {
+    const M = $('jMap'), tok = ++mapTok, wasShown = !M.hidden && M.classList.contains('auto');
+    if (!geo || geo.land !== (innerWidth > innerHeight)) buildMap();
+    const L0 = wasShown ? mapL : geo.len[from + 1], L1 = geo.len[to + 1], steps = Math.abs(to - from);
+    const dur = Math.max(650, Math.min(1400, 430 + steps * 110)), t0 = performance.now();
+    M.className = 'j-map auto'; M.hidden = false;
+    $('mTitle').textContent = sections[to].path_stop; mapWho(to); mapPaint(L0, -1);
+    (function tick(now) {
+      if (tok !== mapTok) return;
+      const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      mapPaint(L0 + (L1 - L0) * e, k === 1 ? to : -1);
+      if (k < 1) return requestAnimationFrame(tick);
+      M.classList.add('arrived');
+      setTimeout(() => { if (tok !== mapTok) return; M.classList.add('out');
+        setTimeout(() => { if (tok !== mapTok) return; M.hidden = true; M.className = 'j-map'; after(); }, 240); }, 430);
+    })(t0);
+  }
+
+  // Going to a stop. The map shows the walk along the road, then the stop opens with a short, calm entrance.
+  // "heard" adds a soft gold ring: the app heard this part.
   const MOVE = ['mv', 'fwd', 'back', 'far', 'heard'];
   function setStop(i, why, heard) {
     i = Math.max(0, Math.min(sections.length - 1, i)); if (i === idx && !waiting) return;
     const from = waiting ? -1 : idx, J = $('journey'), far = from < 0 || Math.abs(i - from) > 1;
-    [...$('jDots').children].forEach((d, k) => { d.style.transitionDelay = (k > from && k <= i) ? Math.min(360, (k - from) * (far ? 28 : 45)) + 'ms' : '0ms'; });
+    [...$('jDots').children].forEach((d, k) => { d.style.transitionDelay = '0ms'; });
     idx = i; waiting = false; render(false);
-    J.classList.remove(...MOVE); void J.offsetWidth;
-    J.classList.add('mv', i < from ? 'back' : 'fwd'); if (far) J.classList.add('far'); if (heard) J.classList.add('heard');
+    const enter = () => { J.classList.remove(...MOVE); void J.offsetWidth;
+      J.classList.add('mv', i < from ? 'back' : 'fwd'); if (far) J.classList.add('far'); if (heard) J.classList.add('heard'); };
+    J.classList.remove(...MOVE);
+    if (REDUCED) { closeMap(); enter(); } else travel(from, i, enter);
     if (why) note(why);
   }
   function level(v) { const x = Math.min(1, v * 14); lvl += (x - lvl) * (x > lvl ? 0.6 : 0.2); $('journey').style.setProperty('--lvl', lvl.toFixed(2)); }
@@ -147,12 +218,14 @@
   }
   // For screenshots and tests only: show the listening look without a microphone.
   function preview(on) { waiting = !!on; $('journey').classList.toggle('mic', !!on); render(false); if (on) level(0.05); }
-  window.AgiosJourney = { load, setStop, refresh, stopListening, preview, get sections() { return sections; } };
+  window.AgiosJourney = { load, setStop, refresh, stopListening, preview, openMap, closeMap, get sections() { return sections; } };
   document.addEventListener('DOMContentLoaded', () => {
     $('jBack').addEventListener('click', () => manual(idx - 1));
     $('jNext').addEventListener('click', () => { if (idx === sections.length - 1) location.hash = 'end'; else manual(idx + 1); });
     $('jDemo').addEventListener('click', demo); $('jDemo').hidden = !/[?&]test=1/.test(location.search);
     $('jReport').addEventListener('click', openReport); $('rCopy').addEventListener('click', copyReport); $('rClose').addEventListener('click', () => { $('report').hidden = true; });
+    $('jMapBtn').addEventListener('click', openMap); $('mClose').addEventListener('click', closeMap);
+    addEventListener('resize', () => { if (!$('jMap').hidden && $('jMap').classList.contains('open')) openMap(); });
     $('jListen').addEventListener('click', () => { if (window.AgiosListen.on || starting) stopListening(); else { window.AgiosListen.prime(); startListening(); } });
     note(baseNote); load();
     if (!TEST_NO_MIC) setTimeout(() => window.AgiosListen.preload(), 800);   // get the hearing ready early
