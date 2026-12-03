@@ -1,0 +1,19 @@
+{
+ "note": "Words a child or parent sees that are not part of a stop. Claude's own drafts. Abouna approves these too. The Bible verse is the King James Version (public domain).",
+ "lines": [
+  { "id": "tagline", "where": "Start screen", "text": "Walk the Divine Liturgy with Kiro and Demi.", "approval": "DRAFT" },
+  { "id": "start_button", "where": "Start screen", "text": "Hineni! Here I am", "approval": "DRAFT" },
+  { "id": "practice_button", "where": "Start screen", "text": "Practice at home", "approval": "DRAFT" },
+  { "id": "listening_one", "where": "Journey, while finding the place", "text": "I am listening to find where we are in the Liturgy.", "approval": "DRAFT" },
+  { "id": "listening_two", "where": "Journey, while finding the place", "text": "We are listening to find where we are in the Liturgy.", "approval": "DRAFT" },
+  { "id": "tap_once", "where": "Journey, if the phone needs a tap", "text": "Tap the screen one time so I can start listening.", "approval": "DRAFT" },
+  { "id": "end_title", "where": "End screen", "text": "Glory be to God!", "approval": "DRAFT" },
+  { "id": "end_today", "where": "End screen", "text": "Today you: Listened to the Gospel. Said Amen. Prayed for others.", "approval": "DRAFT" },
+  { "id": "end_ride", "where": "End screen", "text": "For the ride home: What was your favorite part of the Liturgy today?", "approval": "DRAFT" },
+  { "id": "parents_what", "where": "Parents' page", "text": "Agios walks your child through the Divine Liturgy while it is happening. It listens to the prayers, shows which part we are in, and gives one short sentence and one thing to do.", "approval": "DRAFT" },
+  { "id": "parents_verse", "where": "Parents' page", "text": "Train up a child in the way he should go: and when he is old, he will not depart from it. Proverbs 22:6 (King James Version)", "approval": "DRAFT" },
+  { "id": "parents_home", "where": "Parents' page", "text": "On Saturday, tap Practice at home and walk a few stops together. Pick one Say it with me line and practice it out loud. After church, ask the ride home question on the last screen.", "approval": "DRAFT" },
+  { "id": "stop_pictures", "where": "Map and stop screens", "text": "The 20 small pictures (bread, book, candle, chalice and so on). Objects only. Listed in docs/SERVANT_GUIDE.md.", "approval": "DRAFT" },
+  { "id": "veil_art", "where": "Demi", "text": "Demi's head covering drawn as a loose church veil. Kiro's sash option (the sash is normally for the reader rank and above: should it stay?).", "approval": "DRAFT" }
+ ]
+}
