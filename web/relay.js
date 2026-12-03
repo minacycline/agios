@@ -5,7 +5,7 @@
   const q = /[?&]relay=([^&]+)/.exec(location.search), local = ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0;
   // On a developer's own computer (localhost) the church link is off unless ?relay=... says where it is, so tests never touch the real relay.
   const BASE = String(local ? (q ? decodeURIComponent(q[1]) : '') : (window.AGIOS_RELAY || '')).replace(/\/+$/, '');
-  const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', CODE = /^[A-HJ-NP-Z2-9]{6}$/, PASS = /^\d{6}$/;
+  const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', CODE = /^[A-HJ-NP-Z2-9]{4}$/, PASS = /^\d{4}$/;
   const mem = {};
   const rd = k => { try { const v = localStorage.getItem(k); return v === null ? (mem[k] || null) : v; } catch (e) { return mem[k] || null; } };
   const wr = (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} };
@@ -50,9 +50,9 @@
 
   // Start a new church link. The relay picks nothing: this device makes a code and asks for it.
   async function create(pass) {
-    if (!PASS.test(pass)) throw new Error('The servant code must be 6 numbers.');
+    if (!PASS.test(pass)) throw new Error('The servant code must be 4 numbers.');
     for (let n = 0; n < 6; n++) {
-      let c = ''; const r = crypto.getRandomValues(new Uint8Array(6)); for (let i = 0; i < 6; i++) c += ABC[r[i] % 32];
+      let c = ''; const r = crypto.getRandomValues(new Uint8Array(4)); for (let i = 0; i < 4; i++) c += ABC[r[i] % 32];
       const res = await api(c, 'create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pass }) });
       if (res.ok) { wr('agiosChurch', c); wr('agiosServant', pass); return c; }
       if (res.why === 'limit') throw new Error('Too many new church links were made from here today. Please try again tomorrow.');
@@ -72,11 +72,11 @@
   }
   // Join a church. With a servant code this device can lead. Without it, it only follows.
   async function join(c, pass) {
-    c = clean(c); if (!CODE.test(c)) throw new Error('A church code has 6 letters or numbers.');
+    c = clean(c); if (!CODE.test(c)) throw new Error('A church code has 4 letters or numbers.');
     let info; try { info = await api(c, 'info'); } catch (e) { throw new Error('The church link cannot be reached right now.'); }
     if (!info.exists) throw new Error('There is no church with that code. Please check it.');
     if (pass) {
-      if (!PASS.test(pass)) throw new Error('The servant code must be 6 numbers.');
+      if (!PASS.test(pass)) throw new Error('The servant code must be 4 numbers.');
       const r = await check(c, pass);
       if (r === 'wait') throw new Error('Too many wrong tries. Please wait 5 minutes.');
       if (r !== 'ok') throw new Error(r === 'wrong' ? 'That is not the servant code.' : 'The church link cannot be reached right now.');
