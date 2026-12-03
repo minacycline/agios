@@ -1,6 +1,6 @@
 # Agios privacy, in plain words
 
-For parents. Last updated 2026-12-02 (version 0.17, a test version).
+For parents. Last updated 2026-12-02 (version 0.19, a test version).
 
 ## What Agios never does
 - No accounts, logins or names.
@@ -23,7 +23,7 @@ Agios listens so it can tell which part of the Liturgy is happening.
 
 ## What goes over the internet
 - The first time, the device downloads the app files from GitHub Pages, the hearing library from jsDelivr, and the hearing model from Hugging Face. Like any website visit, those companies' servers see the device's internet address when it asks for the files. Agios sends them nothing else.
-- After that first time, Agios is built to work with no internet. This has been checked in code review only, not yet on a real phone with the internet off.
+- After that first time, Agios works with no internet. This was tested on 2026-12-02 in Chrome on a Windows PC with the internet blocked inside the app (the screens loaded and the hearing understood a test clip). It has not yet been tested on an iPhone or iPad with the internet off.
 
 ## Honest limits
 - The PIN is a child lock, not strong security. Clearing the site's data in the browser removes it.
