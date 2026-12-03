@@ -26,8 +26,8 @@ try:
         c = b.new_context(viewport={'width': 393, 'height': 852}, is_mobile=True, has_touch=True); asked and c.add_init_script("try { localStorage.setItem('agiosAsked', '1') } catch (e) {}"); pg = c.new_page(); pg.errs = []; pg.on('pageerror', lambda e: pg.errs.append(str(e))); return pg
     sv, k1, k2 = device(), device(), device()
     sv.goto(U); sv.wait_for_timeout(500)
-    code = sv.evaluate("AgiosRelay.create('246810')")
-    ok('servant starts a church link and gets a 6 letter code', isinstance(code, str) and len(code) == 6, code)
+    code = sv.evaluate("AgiosRelay.create('2468')")
+    ok('servant starts a church link and gets a 4 letter code', isinstance(code, str) and len(code) == 4, code)
     # a child's device joins with the family link
     k1.goto(U + '&church=' + code); k1.wait_for_timeout(1200)
     ok('family link joins the child device, as a follower', k1.evaluate("AgiosRelay.code() + '|' + AgiosRelay.leading()") == code + '|false')
@@ -47,8 +47,8 @@ try:
     ok('a child device cannot move the church', sv.evaluate("AgiosJourney.idx") == 3 and k1.evaluate("AgiosJourney.idx") == 3)
     # late joiner
     k2.goto(U); k2.wait_for_timeout(400)
-    bad = k2.evaluate("AgiosRelay.join('%s', '111111').then(() => 'joined', e => e.message)" % code); ok('a wrong servant code is refused', 'not the servant code' in bad, bad)
-    nope = k2.evaluate("AgiosRelay.join('ZZZZZZ').then(() => 'joined', e => e.message)"); ok('a church code that does not exist is refused', 'no church' in nope, nope)
+    bad = k2.evaluate("AgiosRelay.join('%s', '1111').then(() => 'joined', e => e.message)" % code); ok('a wrong servant code is refused', 'not the servant code' in bad, bad)
+    nope = k2.evaluate("AgiosRelay.join('ZZZZ').then(() => 'joined', e => e.message)"); ok('a church code that does not exist is refused', 'no church' in nope, nope)
     k2.evaluate("AgiosRelay.join('%s')" % code.lower()); k2.click('#go'); k2.wait_for_timeout(200); k2.evaluate(PICK)
     k2.wait_for_function("AgiosJourney.idx === 3 && !AgiosJourney.waiting", timeout=6000); ok('a child who joins late goes straight to the current stop', True)
     sv.evaluate("AgiosJourney.manual(4)"); sv.wait_for_timeout(1500)
@@ -70,7 +70,7 @@ try:
     # easier joining: a family types the code on the start screen (no PIN), and the servant can show a QR code
     k3 = device(); k3.goto(U); k3.wait_for_timeout(500)
     ok('start screen offers Join your church when not joined', k3.evaluate("!document.getElementById('goJoin').hidden"))
-    k3.click('#goJoin'); k3.fill('#joinCode', 'zzzzzz'); k3.click('#joinOk'); k3.wait_for_timeout(800)
+    k3.click('#goJoin'); k3.fill('#joinCode', 'zzzz'); k3.click('#joinOk'); k3.wait_for_timeout(800)
     ok('typing a wrong church code says so kindly', 'no church' in k3.inner_text('#joinMsg'), k3.inner_text('#joinMsg'))
     k3.fill('#joinCode', code.lower()); k3.click('#joinOk'); k3.wait_for_timeout(1000)
     ok('typing the church code joins, the button goes away', k3.evaluate("AgiosRelay.code() + '|' + AgiosRelay.leading() + '|' + document.getElementById('join').hidden + '|' + document.getElementById('goJoin').hidden") == code + '|false|true|true')
@@ -88,7 +88,7 @@ try:
     k4.click('#joinCancel'); k4.reload(); k4.wait_for_timeout(900)
     ok('"Not now" is remembered: it does not ask again, the button stays', k4.evaluate("document.getElementById('join').hidden && !document.getElementById('goJoin').hidden"))
     # servant remote: a second servant device, opened from the start screen
-    s2 = device(); s2.goto(U); s2.wait_for_timeout(400); s2.evaluate("AgiosRelay.join('%s', '246810')" % code); s2.evaluate("AgiosChurchLine()")
+    s2 = device(); s2.goto(U); s2.wait_for_timeout(400); s2.evaluate("AgiosRelay.join('%s', '2468')" % code); s2.evaluate("AgiosChurchLine()")
     ok('a servant device shows Servant remote on the first screen, a child device does not', s2.evaluate("!document.getElementById('goRemote').hidden") and k3.evaluate("document.getElementById('goRemote').hidden"))
     k3.evaluate("location.hash = 'remote'"); k3.wait_for_timeout(300); ok('a child device cannot open the remote', k3.evaluate("!document.getElementById('remote').classList.contains('on')"))
     sv.evaluate("location.hash = 'journey'"); sv.wait_for_function("AgiosRelay.authed", timeout=8000)
@@ -125,9 +125,9 @@ try:
     # nobody can make church links without end
     import urllib.request, urllib.error
     def make(c):
-        try: return urllib.request.urlopen(urllib.request.Request('http://localhost:8797/room/%s/create' % c, data=b'{"pass":"111111"}', method='POST')).status
+        try: return urllib.request.urlopen(urllib.request.Request('http://localhost:8797/room/%s/create' % c, data=b'{"pass":"1111"}', method='POST')).status
         except urllib.error.HTTPError as e: return e.code
-    got = [make(c) for c in ('AAAAAA', 'BBBBBB', 'CCCCCC', 'DDDDDD')]
+    got = [make(c) for c in ('AAAA', 'BBBB', 'CCCC', 'DDDD')]
     ok('new church links are limited per day from one place', 429 in got and got[-1] == 429, got)
     ok('no page errors', not (sv.errs + k1.errs + k2.errs + off.errs), (sv.errs + k1.errs + k2.errs + off.errs)[:3])
     b.close()
