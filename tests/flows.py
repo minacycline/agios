@@ -101,6 +101,16 @@ try:
     ok('Reset this device: the next child picks again', pg3.evaluate("location.hash + AgiosGuide.get().mode") == '#guideboth')
     pg3.evaluate("setTimeout(() => { throw new Error('test break') }, 0)"); pg3.wait_for_timeout(200)
     ok('safety net: a broken part shows the calm line', pg3.evaluate("!document.getElementById('oops').hidden"))
+    # ---- Did you know? ----
+    pg3.evaluate("localStorage.setItem('agiosGuideSet', '1'); sessionStorage.setItem('agiosMode', 'home'); location.hash = 'journey'"); pg3.wait_for_timeout(800)
+    pg3.evaluate("AgiosJourney.manual(0)"); pg3.wait_for_timeout(2500)
+    ok('Did you know: button shows on a stop that has a fact', pg3.evaluate("!document.getElementById('jDyk').hidden"))
+    pg3.click('#jDyk'); pg3.wait_for_timeout(200)
+    ok('Did you know: tapping opens the card with the fact', pg3.evaluate("!document.getElementById('jDykCard').hidden && document.getElementById('jDykText').textContent === AgiosJourney.sections[0].did_you_know.text"))
+    pg3.click('#jDykOk'); pg3.wait_for_timeout(200); ok('Did you know: OK closes it', pg3.evaluate("document.getElementById('jDykCard').hidden"))
+    pg3.evaluate("AgiosJourney.manual(8)"); pg3.wait_for_timeout(2500); ok('Did you know: no button on a stop without a fact', pg3.evaluate("document.getElementById('jDyk').hidden"))
+    ok('Did you know: every fact names its Diocese source', pg3.evaluate("AgiosJourney.sections.every(s => !s.did_you_know || /Southern Diocese/.test(s.did_you_know.source))"))
+    pg3.evaluate("location.hash = ''"); pg3.wait_for_timeout(200)
     # ---- languages: a second language is one file plus one line in languages.json ----
     import json as _json
     stops = _json.load(open(os.path.join(ROOT, 'content', 'sections.json')))
