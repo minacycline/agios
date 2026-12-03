@@ -1,13 +1,21 @@
 /* Pick your guide! and the End screen.
-   Choices live only for this visit (shared iPad: they are forgotten at the end). */
+   The child picks a guide one time. The choice is kept on this device only (never sent anywhere).
+   A grown-up can change it in Settings, and "Reset this device" forgets it (for a shared iPad). */
 (function () {
   const G = window.AgiosGuides, $ = id => document.getElementById(id);
   const DEF = { mode: 'both',
     kiro: { outfit: 'tonia', skin: 'medium', hair: 'curly', eyes: 'round', glasses: false, wheelchair: false },
     demi: { outfit: 'dress', skin: 'light', hair: 'curly', eyes: 'round', glasses: false, wheelchair: false, coverStyle: 'scarf', coverColor: 'white' } };
   const clone = o => JSON.parse(JSON.stringify(o));
-  function get() { try { const s = JSON.parse(sessionStorage.getItem('agiosGuide')); if (s && s.kiro && s.demi) return s; } catch (e) {} return clone(DEF); }
-  function save(s) { sessionStorage.setItem('agiosGuide', JSON.stringify(s)); }
+  // Kept on the device. If the browser will not keep things (private mode), it lasts until the page closes.
+  const mem = {};
+  const rd = k => { try { const v = localStorage.getItem(k); return v === null ? (k in mem ? mem[k] : null) : v; } catch (e) { return k in mem ? mem[k] : null; } };
+  const wr = (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} };
+  const rm = k => { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} };
+  function get() { try { const s = JSON.parse(rd('agiosGuide')); if (s && s.kiro && s.demi) return s; } catch (e) {} return clone(DEF); }
+  function save(s) { wr('agiosGuide', JSON.stringify(s)); }
+  const chosen = () => rd('agiosGuideSet') === '1';            // the child has picked already
+  const editing = () => sessionStorage.getItem('agiosGuideEdit') === '1';   // opened from Settings
   function draw(who, pose, label) { const s = get(); return G[who](Object.assign({}, s[who], { pose: pose || 'wave', label: label || (who === 'kiro' ? 'Kiro' : 'Demi') })); }
 
   const SKIN = [['light', 'Light', '#EBC09E'], ['medium', 'Medium', '#C68A5E'], ['brown', 'Brown', '#A0673F'], ['deep', 'Deep', '#6E4429']];
@@ -50,12 +58,22 @@
     $('eGuides').innerHTML = show.map(w => '<div class="g-fig">' + draw(w, 'wave') + '</div>').join('');
     clearTimeout(endTimer); endTimer = setTimeout(reset, 120000);   // shared iPad: back to the start after 2 minutes
   }
-  function reset() { clearTimeout(endTimer); sessionStorage.removeItem('agiosGuide'); sessionStorage.removeItem('agiosStop'); location.hash = ''; }
+  // Back to the start. The guide choice stays.
+  function reset() { clearTimeout(endTimer); sessionStorage.removeItem('agiosStop'); sessionStorage.removeItem('agiosGuideEdit'); location.hash = ''; }
+  // Reset this device (grown-ups): also forget the guide, so the next child picks again.
+  function forget() { rm('agiosGuide'); rm('agiosGuideSet'); reset(); }
+  // Settings: change the guide, then come back to the same stop.
+  function edit() { sessionStorage.setItem('agiosGuideEdit', '1'); location.hash = 'guide'; }
 
-  window.AgiosGuide = { get, draw, render, showEnd, reset };
+  window.AgiosGuide = { get, draw, render, showEnd, reset, forget, edit, chosen, editing };
   document.addEventListener('DOMContentLoaded', () => {
     $('gOptions').addEventListener('click', onTap);
-    $('gGo').addEventListener('click', () => { window.AgiosListen.prime(); sessionStorage.setItem('agiosStop', 0); location.hash = 'journey'; });
+    $('gGo').addEventListener('click', () => {
+      window.AgiosListen.prime(); save(get()); wr('agiosGuideSet', '1');
+      if (editing()) { sessionStorage.removeItem('agiosGuideEdit'); sessionStorage.setItem('agiosKeep', '1'); }   // from Settings: keep the place
+      else sessionStorage.setItem('agiosStop', 0);
+      location.hash = 'journey';
+    });
     $('eAgain').addEventListener('click', reset);
   });
 })();
