@@ -55,6 +55,29 @@
   // ---------- Path map: the whole journey as one road with every stop on it ----------
   let geo = null, mapTok = 0, mapL = 0;
   const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // One small line picture per stop, so a child can find a stop without reading. Objects only: no people, no holy figures.
+  const ICON = {
+    offering: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+    thanksgiving: '<path d="M12 4c-3 4-5 8-5 12l5 4 5-4c0-4-2-8-5-12z"/><path d="M12 4v16"/>',
+    pauline: '<rect x="5" y="4.5" width="14" height="15" rx="2"/><path d="M8.5 9h7M8.5 12h7M8.5 15h4"/>',
+    catholic: '<rect x="4" y="6.5" width="16" height="11" rx="2"/><path d="M4.5 8l7.5 5.5L19.5 8"/>',
+    acts: '<path d="M4 15h16l-2.5 4h-11z"/><path d="M12 15V4l6 8h-6"/>',
+    synaxarion: '<path d="M6 4h11a1 1 0 0 1 1 1v15H7.5A1.500 1.500 0 0 1 6 18.500z"/><path d="M12 8l1 2.100 2.300.300-1.700 1.600.400 2.300-2-1.100-2 1.100.400-2.300-1.700-1.600 2.300-.300z"/>',
+    trisagion: '<path d="M5.500 9v7M3 11.500h5M12 6v9M9 9h6M18.500 9v7M16 11.500h5"/>',
+    gospel: '<path d="M12 7c-2-1.600-5-2-8-1.500v12c3-.500 6-.100 8 1.500 2-1.600 5-2 8-1.500v-12c-3-.500-6-.100-8 1.500z"/><path d="M12 7v12M16 9.500v4M14.300 11h3.400"/>',
+    sermon: '<path d="M5 6h14a1.500 1.500 0 0 1 1.500 1.500v7A1.500 1.500 0 0 1 19 16h-7l-4 3.500V16H5a1.500 1.500 0 0 1-1.500-1.500v-7A1.500 1.500 0 0 1 5 6z"/>',
+    litanies: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c-3 2.500-3 13.500 0 16M12 4c3 2.500 3 13.500 0 16"/>',
+    creed: '<path d="M12 3.500l7 2.500v5.500c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M12 8v7M9.200 10.500h5.600"/>',
+    reconciliation: '<path d="M5 19c4-2 9-7 13-14"/><path d="M9 15.500c-2.500-.500-3.500-2-3.500-4 2 .200 3.500 1.500 3.500 4zM12.500 12c-2.300-.800-3-2.400-2.600-4.400 1.900.600 3 2.200 2.600 4.400zM11 15c.600 2.300 2.200 3.200 4.200 3-.400-1.900-1.900-3.200-4.200-3zM14.500 11c1 2.100 2.700 2.700 4.600 2.200-.700-1.800-2.400-2.800-4.600-2.200z"/>',
+    anaphora: '<path d="M12 21s-6-3.800-6-7.800a3.400 3.400 0 0 1 6-2 3.400 3.400 0 0 1 6 2c0 4-6 7.800-6 7.800z"/><path d="M12 8V2.500M9.500 5L12 2.500 14.500 5"/>',
+    institution: '<circle cx="7.500" cy="14" r="4.500"/><path d="M7.500 12v4M5.500 14h4M14 7h6.500c0 3.500-1.300 5.500-3.250 5.500S14 10.500 14 7zM17.250 12.500V18M15 18.500h4.500"/>',
+    epiclesis: '<path d="M12 3v9M9 9.500l3 3 3-3M5 4l3 6M19 4l-3 6M6 19c2-2 10-2 12 0"/>',
+    commemoration: '<rect x="9.500" y="10" width="5" height="10" rx="1"/><path d="M12 10V8M12 3c-2 2.200-2 3.800 0 5 2-1.200 2-2.800 0-5z"/>',
+    fraction: '<path d="M10.500 5a7 7 0 0 0 0 14l-1.500-3.500 1.500-2.200-1.500-3 1.500-2.300z"/><path d="M13.500 5a7 7 0 0 1 0 14l1.200-3.200-1.200-2.300 1.200-3z"/>',
+    confession: '<path d="M12 3.500v17M6.500 9h11"/>',
+    communion: '<path d="M6.500 4h11c0 5-2.200 8-5.500 8s-5.500-3-5.500-8zM12 12v6.500M8.500 20h7"/>',
+    dismissal: '<path d="M5 20V5a1 1 0 0 1 1-1h7.500v16M3.500 20h12M14 12h7M18.500 9.500L21 12l-2.500 2.500"/>'
+  };
   function twoLines(name) {
     if (name.length <= 11 || name.indexOf(' ') < 0) return [name];
     const w = name.split(' '); let best = 1, gap = 1e9;
@@ -63,8 +86,8 @@
   }
   function buildMap() {
     const land = innerWidth > innerHeight, cols = land ? 7 : 4, rows = Math.ceil(sections.length / cols);
-    const cw = land ? 106 : 98, rh = land ? 124 : 126, mx = 54, my = 70;
-    const W = mx * 2 + cw * (cols - 1), H = my + rh * (rows - 1) + 60;
+    const cw = land ? 106 : 98, rh = land ? 128 : 132, mx = 54, my = 74;
+    const W = mx * 2 + cw * (cols - 1), H = my + rh * (rows - 1) + 66;
     const pts = sections.map((s, i) => { const r = Math.floor(i / cols), c = i % cols; return [mx + cw * (r % 2 ? cols - 1 - c : c), my + rh * r]; });
     const all = [[pts[0][0] - 36, pts[0][1]]].concat(pts), len = [0];
     for (let i = 1; i < all.length; i++) len.push(len[i - 1] + Math.hypot(all[i][0] - all[i - 1][0], all[i][1] - all[i - 1][1]));
@@ -74,17 +97,19 @@
     sections.forEach((s, i) => {
       const t = twoLines(s.path_stop), up = i % cols === cols - 1 && i < sections.length - 1, right = Math.floor(i / cols) % 2 === 0;   // at a turn the road goes down, so the name sits above the road, beside the stop
       h += '<g class="m-stop" data-i="' + i + '" transform="translate(' + pts[i][0] + ' ' + pts[i][1] + ')" role="button" aria-label="Stop ' + (i + 1) + ': ' + s.path_stop + '">' +
-        '<circle r="28" class="m-hit"/><circle r="15" class="m-dot"/><text class="m-num" y="4.6">' + (i + 1) + '</text>' +
-        t.map((line, k) => '<text class="m-name"' + (up ? ' x="' + (right ? -23 : 23) + '" style="text-anchor:' + (right ? 'end' : 'start') + '"' : '') + ' y="' + (up ? -19 - (t.length - 1 - k) * 13.5 : 33 + k * 13.5) + '">' + line.replace(/&/g, '&amp;') + '</text>').join('') + '</g>';
+        '<circle r="30" class="m-hit"/><circle r="19" class="m-dot"/>' +
+        (ICON[s.id] ? '<g class="m-ico" transform="translate(-11.4 -11.4) scale(0.95)">' + ICON[s.id] + '</g>' : '') +
+        '<circle cx="-16" cy="-16" r="8.500" class="m-badge"/><text class="m-num" x="-16" y="-12.200">' + (i + 1) + '</text>' +
+        t.map((line, k) => '<text class="m-name"' + (up ? ' x="' + (right ? -29 : 29) + '" style="text-anchor:' + (right ? 'end' : 'start') + '"' : '') + ' y="' + (up ? -29 - (t.length - 1 - k) * 13.5 : 38 + k * 13.5) + '">' + line.replace(/&/g, '&amp;') + '</text>').join('') + '</g>';
     });
-    h += '<g id="mMark"><circle r="19" class="m-ring"/><g id="mWho"></g></g></svg>';
+    h += '<g id="mMark"><circle r="23" class="m-ring"/><g id="mWho"></g></g></svg>';
     $('mRoad').innerHTML = h;
     geo = { len, total, land, base: $('mRoad').querySelector('.m-base') };
     $('mRoad').querySelectorAll('.m-stop').forEach(g => g.addEventListener('click', () => { if ($('jMap').classList.contains('open')) { closeMap(); manual(+g.dataset.i); } }));
   }
   function mapWho(i) {
     const mode = window.AgiosGuide.get().mode, who = mode === 'kiro' ? 'kiro' : mode === 'demi' ? 'demi' : (i < 0 || i % 2 === 0) ? 'kiro' : 'demi';
-    $('mWho').innerHTML = window.AgiosGuide.draw(who, 'listen').replace('<svg class="guide"', '<svg x="-21" y="-60" width="42" height="63" class="guide"');
+    $('mWho').innerHTML = window.AgiosGuide.draw(who, 'listen').replace('<svg class="guide"', '<svg x="-21" y="-66" width="42" height="63" class="guide"');
   }
   // paint the map with the marker L units along the road; "at" is the stop we are standing on (or -1)
   function mapPaint(L, at) {
