@@ -37,10 +37,12 @@
 .m-base { stroke: var(--path); stroke-width: 15; } .m-done { stroke: #8E9BC9; stroke-width: 15; }
 .m-dash { stroke: rgba(255, 255, 255, .28); stroke-width: 2; stroke-dasharray: 5 11; }
 .m-hit { fill: transparent; } .m-dot { fill: var(--navy); stroke: var(--path); stroke-width: 4; }
-.m-num { fill: #A9B4DA; font: 900 13px var(--font); text-anchor: middle; }
+.m-num { fill: #C9D2F0; font: 900 10.500px var(--font); text-anchor: middle; }
+.m-badge { fill: var(--navy-2); stroke: var(--path); stroke-width: 2; }
+.m-ico { fill: none; stroke: #A9B4DA; stroke-width: 1.900; stroke-linecap: round; stroke-linejoin: round; }
 .m-name { fill: #C9D2F0; font: 800 12px var(--font); text-anchor: middle; }
-.m-stop.done .m-dot { fill: #8E9BC9; stroke: #8E9BC9; } .m-stop.done .m-num { fill: var(--navy); } .m-stop.done .m-name { fill: #8E9BC9; }
-.m-stop.now .m-dot { fill: var(--gold); stroke: var(--white); } .m-stop.now .m-num { fill: var(--ink); } .m-stop.now .m-name { fill: var(--gold); font-size: 13px; }
+.m-stop.done .m-dot { fill: #8E9BC9; stroke: #8E9BC9; } .m-stop.done .m-ico { stroke: var(--navy); } .m-stop.done .m-name { fill: #8E9BC9; }
+.m-stop.now .m-dot { fill: var(--gold); stroke: var(--white); } .m-stop.now .m-ico { stroke: var(--ink); } .m-stop.now .m-badge { stroke: var(--gold); } .m-stop.now .m-name { fill: var(--gold); font-size: 13px; }
 .j-map.open .m-stop { cursor: pointer; }
 .m-ring { fill: none; stroke: var(--gold); stroke-width: 3.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .j-map.arrived .m-ring { animation: mring .5s ease-out both; }
