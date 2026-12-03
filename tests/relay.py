@@ -66,11 +66,24 @@ try:
     k2.wait_for_function("location.hash === '#end'", timeout=5000)
     k2.click('#eAgain'); k2.wait_for_timeout(300); k2.click('#go'); k2.wait_for_timeout(1500); s = k2.evaluate(J)
     ok('after the end, a child who starts again waits (no jump to the old stop)', s['waiting'] and s['hash'] == '#journey', s)
+    # church language: the servant picks, the children's words follow
+    import json as _json
+    for pg_ in (sv, k1):
+        pg_.evaluate("(() => { const en = AgiosJourney.langs[0]; AgiosJourney.langs.push({code: 'xx', name: 'Test', file: en.file, dir: 'rtl'}); })()")
+    sv.evaluate("location.hash = 'journey'"); k1.evaluate("document.getElementById('eAgain').click()"); k1.wait_for_timeout(300); k1.click('#go'); k1.wait_for_function("AgiosRelay.up", timeout=8000); sv.wait_for_function("AgiosRelay.authed", timeout=8000)
+    sv.evaluate("AgiosJourney.setLang('xx', 'device')"); k1.wait_for_function("AgiosJourney.lang === 'xx'", timeout=6000); ok('servant picks the church language, a child device follows it', k1.evaluate("document.getElementById('jName').dir") == 'rtl')
     # leave
     k2.evaluate("document.getElementById('lkLeave').click()"); k2.wait_for_timeout(300); ok('leaving the church link forgets the code', k2.evaluate("AgiosRelay.code()") is None)
     # link off: nothing shows
     off = device(); off.goto('http://localhost:8796/web/index.html?nomic=1'); off.wait_for_timeout(400)
     ok('with no relay set, the church link is hidden and off', off.evaluate("!AgiosRelay.enabled() && document.getElementById('sLink').hidden && document.getElementById('sChurch').hidden"))
+    # nobody can make church links without end
+    import urllib.request, urllib.error
+    def make(c):
+        try: return urllib.request.urlopen(urllib.request.Request('http://localhost:8797/room/%s/create' % c, data=b'{"pass":"111111"}', method='POST')).status
+        except urllib.error.HTTPError as e: return e.code
+    got = [make(c) for c in ('AAAAAA', 'BBBBBB', 'CCCCCC', 'DDDDDD')]
+    ok('new church links are limited per day from one place', 429 in got and got[-1] == 429, got)
     ok('no page errors', not (sv.errs + k1.errs + k2.errs + off.errs), (sv.errs + k1.errs + k2.errs + off.errs)[:3])
     b.close()
 finally:
