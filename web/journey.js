@@ -63,7 +63,7 @@
       tryText();
       $('jRow').hidden = true; $('jSayBox').hidden = true; $('jDyk').hidden = true; $('jDykCard').hidden = true;
       [...$('jDots').children].forEach(d => d.className = '');
-      $('jPrevStop').hidden = $('jNextStop').hidden = true; $('jScene').innerHTML = ''; J.classList.remove('quiet');
+      $('jPrevStop').hidden = $('jNextStop').hidden = true; if (window.AgiosFilm) AgiosFilm.stop(); $('jScene').innerHTML = ''; J.classList.remove('quiet', 'film');
       J.setAttribute('aria-label', 'Listening for the Liturgy'); nav();
       return;
     }
@@ -174,6 +174,11 @@
   function scene(s) {
     const J = $('journey'), box = $('jScene'), still = !!s.keep_still, m = MOTION[s.id] || 'bob';
     J.classList.toggle('quiet', still); J.classList.toggle('home', !church());
+    // The film: a real picture of what is happening at this stop, with a moving camera. The guide becomes a small
+    // narrator in the corner. If the film cannot load (no picture kept yet), the small gold picture below is used.
+    const film = !!(window.AgiosFilm && AgiosFilm.has(s.id));
+    J.classList.toggle('film', film);
+    if (film) { AgiosFilm.play(box, s.id, { still: still }); return; }
     if (!ICON[s.id]) { box.innerHTML = ''; return; }
     let art = ICON[s.id];
     if (m === 'split') { const parts = art.split('/>').filter(Boolean); art = '<g class="sx-l">' + parts[0] + '/></g><g class="sx-r">' + parts.slice(1).join('/>') + '/></g>'; }

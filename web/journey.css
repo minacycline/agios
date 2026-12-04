@@ -323,3 +323,19 @@ html.tv .j-lock { opacity: 0; }
   border: 3px solid var(--gold); animation: bloom 1s .45s ease-out both; }
 @keyframes bloom { from { transform: scale(.6); opacity: .9; } to { transform: scale(4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .jb-flame, .jb-glow, .jb-motes circle, .journey.mv.zoomin .j-back, .journey.mv.zoomin .j-name, .journey.mv.zoomin .j-stage .j-stop.now::after { animation: none !important; } .jb-motes circle { opacity: 0; } }
+
+/* ---- The film (0.35): the scene fills the stage, the guide is a small narrator in the corner ---- */
+.journey.film .j-scene { left: 0; right: 0; top: 0; bottom: 14px; width: auto; aspect-ratio: auto; display: flex; align-items: flex-end; justify-content: center; animation: none; container-type: size; }
+.fm-frame { position: relative; width: min(100cqw, 133.33cqh); aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #E6D7BC; box-shadow: 0 6px 22px rgba(0, 0, 0, .35), 0 0 0 3px rgba(247, 201, 72, .35); }
+.fm-layer { position: absolute; inset: 0; opacity: 1; transition: opacity .6s ease; animation: fmin .6s ease both; }
+.fm-layer.out { opacity: 0; }
+.fm-layer svg, .fm-layer img, .fm-layer video { width: 100%; height: 100%; display: block; object-fit: cover; transform-origin: 0 0; }
+@keyframes fmin { from { opacity: 0; } to { opacity: 1; } }
+.journey.film .j-back, .journey.film .j-stop, .journey.film .j-waves, .journey.film .j-trail { display: none; }
+.journey.film .j-stage { min-height: min(34vh, 60vw); }
+.journey.film .j-guide { position: absolute; left: 0; bottom: 4px; height: 28%; max-height: none; z-index: 2; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .45)); }
+.journey.film .j-guide.duo { width: auto; height: 26%; aspect-ratio: 4 / 3; }
+.journey.mv.film .j-scene .fm-frame { animation: scenein .6s .2s cubic-bezier(.3, 1.2, .5, 1) both; }
+.journey.mv.quiet.film .j-scene .fm-frame { animation: scenefade .6s .2s both; }
+@media (prefers-reduced-motion: reduce) { .fm-layer, .journey.mv.film .j-scene .fm-frame { animation: none; } }
+@media (orientation: landscape) { .journey.film { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
