@@ -8,9 +8,10 @@ srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8786', '-d', ROOT]
 res = []
 def ok(n, c, x=''): res.append(('PASS' if c else 'FAIL') + '  ' + n + ('  ' + str(x) if x and not c else ''))
 CHK = """(() => { const out = [], vw = innerWidth, vh = innerHeight, J = document.getElementById('journey');
-  for (const e of J.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height || e.closest('.j-back, #jMap')) continue; const cs = getComputedStyle(e);
+  for (const e of J.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height || e.closest('.j-back, #jMap, .fm-layer')) continue; const cs = getComputedStyle(e);
     if (cs.visibility === 'hidden' || cs.display === 'none') continue; if (r.bottom > vh + 1 || r.right > vw + 1 || r.left < -1) out.push((e.id || e.tagName) + ' off screen'); }
   const a = J.querySelector('.j-top').getBoundingClientRect(), w = J.querySelector('.j-words').getBoundingClientRect(), s = J.querySelector('.j-stage').getBoundingClientRect();
+  const fm = J.querySelector('.fm-frame'); if (fm) { const f = fm.getBoundingClientRect(); if (f.width < 150 || f.height < 110) out.push('film too small ' + Math.round(f.width) + 'x' + Math.round(f.height)); if (Math.abs(f.width / f.height - 4 / 3) > .03) out.push('film not 4:3'); } else out.push('no film');
   if (w.top < a.bottom - 2) out.push('words over the title'); if (s.height < 80) out.push('guide area too small');
   return [...new Set(out)].slice(0, 4); })()"""
 try:

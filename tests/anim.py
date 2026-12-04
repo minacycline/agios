@@ -12,7 +12,7 @@ try:
     b = p.chromium.launch(executable_path=CHROME); errs = []
     def open_(mode):
       pg = b.new_page(viewport={'width': 393, 'height': 852}); pg.on('pageerror', lambda e: errs.append(str(e)))
-      pg.goto('http://localhost:8783/web/index.html?nomic=1')
+      pg.goto('http://localhost:8783/web/index.html?nomic=1&film=0')
       pg.evaluate(f"localStorage.setItem('agiosGuideSet','1'); localStorage.setItem('agiosAsked','1'); sessionStorage.setItem('agiosMode','{mode}'); location.hash='journey'"); pg.wait_for_timeout(900); return pg
     pg = open_('home')
     s = pg.evaluate(S); ok('home: stop 1 has a moving picture with sparkles', 'sx-bob' in s['art'] and s['spark'] and 'home' in s['cls'], s)
@@ -28,7 +28,7 @@ try:
     s = pg2.evaluate(S); spd = pg2.evaluate("getComputedStyle(document.getElementById('journey')).getPropertyValue('--spd').trim()")
     ok('church: calm (slow speed, not home)', 'home' not in s['cls'] and spd == '1', [s, spd])
     ok('church: only 2 sparkles show', pg2.evaluate("[...document.querySelectorAll('#jScene .sx-spark path')].filter(e => getComputedStyle(e).display !== 'none').length") == 2)
-    pg3 = b.new_page(viewport={'width': 393, 'height': 852}, reduced_motion='reduce'); pg3.goto('http://localhost:8783/web/index.html?nomic=1')
+    pg3 = b.new_page(viewport={'width': 393, 'height': 852}, reduced_motion='reduce'); pg3.goto('http://localhost:8783/web/index.html?nomic=1&film=0')
     pg3.evaluate("localStorage.setItem('agiosGuideSet','1'); sessionStorage.setItem('agiosMode','home'); location.hash='journey'"); pg3.wait_for_timeout(900)
     ok('reduce motion setting: picture does not move', pg3.evaluate("getComputedStyle(document.querySelector('#jScene .sx-art')).animationName") == 'none')
     for v in [(393, 852), (852, 393), (820, 1180), (1180, 820)]:
