@@ -23,6 +23,8 @@ jobs:
         run: python tests/offline.py
       - name: Moving pictures test
         run: python tests/anim.py
+      - name: The film at each stop
+        run: python tests/film.py
       - name: One iPad on the TV and iPhone fit
         run: python tests/fit.py
       - name: Church link
