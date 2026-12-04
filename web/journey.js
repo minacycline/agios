@@ -206,7 +206,7 @@
     });
     h += '<g id="mMark"><circle r="23" class="m-ring"/><g id="mWho"></g></g></svg>';
     $('mRoad').innerHTML = h;
-    geo = { len, total, land, base: $('mRoad').querySelector('.m-base') };
+    geo = { len, total, land, W, H, pts, base: $('mRoad').querySelector('.m-base'), svg: $('mRoad').querySelector('svg') };
     $('mRoad').querySelectorAll('.m-stop').forEach(g => g.addEventListener('click', () => { if ($('jMap').classList.contains('jump')) { closeMap(); manual(+g.dataset.i); } }));
   }
   function mapWho(i) {
@@ -225,32 +225,51 @@
     const M = $('jMap'); mapTok++; if (allowJump !== true && allowJump !== false) allowJump = M.classList.contains('jump') && !M.hidden;   // (a resize keeps what it was)
     if (!geo || geo.land !== (innerWidth > innerHeight)) buildMap();
     M.className = 'j-map open' + (allowJump || !busyListening() ? ' jump' : ''); M.hidden = false;
-    $('mTitle').textContent = 'Our journey'; mapWho(waiting ? -1 : idx);
+    $('mTitle').textContent = 'Our journey'; mapWho(waiting ? -1 : idx); cam(0, 0, geo.W, geo.H); M.style.opacity = '';
     mapPaint(waiting ? 0 : geo.len[idx + 1], waiting ? -1 : idx);
   }
-  function closeMap() { mapTok++; const M = $('jMap'); M.hidden = true; M.className = 'j-map'; }
-  // The marker walks along the road from where we were to the stop we are going to, then the map fades away.
-  function travel(from, to, after) {
+  function closeMap() { mapTok++; const M = $('jMap'); M.hidden = true; M.className = 'j-map'; M.style.opacity = ''; }
+  function cam(x, y, w, h) { if (geo && geo.svg) geo.svg.setAttribute('viewBox', x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1)); }
+  // The whole map first, the guide walks along the road to the new stop, then the camera zooms into that stop
+  // and the stop opens out of it. "intro" (opening the journey): the map stays a moment longer before the walk.
+  const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  function travel(from, to, after, intro) {
     const M = $('jMap'), tok = ++mapTok, wasShown = !M.hidden && M.classList.contains('auto');
     if (!geo || geo.land !== (innerWidth > innerHeight)) buildMap();
     const L0 = wasShown ? mapL : geo.len[from + 1], L1 = geo.len[to + 1], steps = Math.abs(to - from);
-    const dur = Math.max(650, Math.min(1400, 430 + steps * 110)), t0 = performance.now();
-    M.className = 'j-map auto'; M.hidden = false;
-    $('mTitle').textContent = sections[to].path_stop; mapWho(to); mapPaint(L0, -1);
-    (function tick(now) {
+    const calm = church(), dur = Math.max(650, Math.min(1500, 430 + steps * 110)) * (calm ? 1.15 : 1), hold = intro ? 700 : 250, zoom = calm ? 1000 : 850;
+    M.className = 'j-map auto'; M.style.opacity = ''; M.hidden = false; cam(0, 0, geo.W, geo.H);
+    $('mTitle').textContent = intro ? 'Our journey' : sections[to].path_stop; mapWho(to); mapPaint(L0, -1);
+    const t0 = performance.now() + hold;
+    (function walk(now) {
       if (tok !== mapTok) return;
-      const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      mapPaint(L0 + (L1 - L0) * e, k === 1 ? to : -1);
-      if (k < 1) return requestAnimationFrame(tick);
-      M.classList.add('arrived');
-      setTimeout(() => { if (tok !== mapTok) return; M.classList.add('out');
-        setTimeout(() => { if (tok !== mapTok) return; M.hidden = true; M.className = 'j-map'; after(); }, 240); }, 430);
-    })(t0);
+      const k = Math.min(1, Math.max(0, (now - t0) / dur));
+      mapPaint(L0 + (L1 - L0) * ease(k), k === 1 ? to : -1);
+      if (k < 1) return requestAnimationFrame(walk);
+      M.classList.add('arrived'); $('mTitle').textContent = sections[to].path_stop;
+      const [px, py] = geo.pts[to], zw = geo.W / (geo.land ? 4.2 : 3.2), zh = zw * geo.H / geo.W, z0 = performance.now() + 250;
+      (function dive(n) {
+        if (tok !== mapTok) return;
+        const q = Math.min(1, Math.max(0, (n - z0) / zoom)), e = ease(q);
+        const w = geo.W + (zw - geo.W) * e, h = geo.H + (zh - geo.H) * e;
+        cam((px - w / 2) * e, (py - h / 2 + h * 0.08) * e, w, h);   // the stop comes to the middle as the camera closes in
+        M.style.opacity = q < 0.55 ? '' : String(1 - (q - 0.55) / 0.45);
+        if (q === 0.55 || (q > 0.55 && !M.dataset.landed)) { M.dataset.landed = '1'; after(); }   // the stop starts opening while the map is still fading
+        if (q < 1) return requestAnimationFrame(dive);
+        delete M.dataset.landed; M.hidden = true; M.className = 'j-map'; M.style.opacity = ''; cam(0, 0, geo.W, geo.H);
+      })(performance.now());
+    })(performance.now());
   }
-
+  // Opening the journey: start on the whole map, walk to the stop, zoom in.
+  function intro() {
+    if (REDUCED || !sections.length || waiting || !onJourney()) return;
+    const J = $('journey'); J.classList.remove(...MOVE);
+    travel(-1, idx, () => { void J.offsetWidth; J.classList.add('mv', 'fwd', 'far', 'zoomin'); }, true);
+  }
+  addEventListener('hashchange', () => { if (location.hash === '#journey') setTimeout(intro, 60); });
   // Going to a stop. The map shows the walk along the road, then the stop opens with a short, calm entrance.
   // "heard" adds a soft gold ring: the app heard this part.
-  const MOVE = ['mv', 'fwd', 'back', 'far', 'heard'];
+  const MOVE = ['mv', 'fwd', 'back', 'far', 'heard', 'zoomin'];
   function setStop(i, why, heard) {
     if (!sections.length) return;
     i = Math.max(0, Math.min(sections.length - 1, i)); if (i === idx && !waiting) return;
@@ -258,7 +277,7 @@
     [...$('jDots').children].forEach((d, k) => { d.style.transitionDelay = '0ms'; });
     idx = i; waiting = false; render(false);
     const enter = () => { J.classList.remove(...MOVE); void J.offsetWidth;
-      J.classList.add('mv', i < from ? 'back' : 'fwd'); if (far) J.classList.add('far'); if (heard) J.classList.add('heard'); };
+      J.classList.add('mv', 'zoomin', i < from ? 'back' : 'fwd'); if (far) J.classList.add('far'); if (heard) J.classList.add('heard'); };
     J.classList.remove(...MOVE);
     if (REDUCED) { closeMap(); enter(); } else travel(from, i, enter);
     if (heard && navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }   // one soft tap on a section change (phones that allow it; iPhones do not)

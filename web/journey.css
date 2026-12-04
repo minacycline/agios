@@ -288,3 +288,38 @@
 /* TV mode (grown-up area): a clean picture for one iPad shown on the TV. The lock is invisible but still opens the grown-up area. */
 html.tv .j-mapbtn { display: none; }
 html.tv .j-lock { opacity: 0; }
+
+/* ---------- Richer scene (Mina, 2026-12-04: "animation can be so much better"; "start with map then zoom") ---------- */
+/* While the map walks and zooms, taps go through to the buttons underneath (Next during a walk starts the next walk). */
+.j-map.auto { pointer-events: none; }
+.j-map.auto .m-road svg { overflow: hidden; }
+/* A soft church backdrop behind the guide: an arch with a lit window, two candles, slow golden light motes. Objects only. */
+.j-back { position: absolute; inset: 0 0 18px; z-index: 0; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 62%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 80% at 50% 62%, #000 60%, transparent 100%); }
+.j-back svg { width: 100%; height: 100%; display: block; }
+.jb-arch { fill: none; stroke: #2E3A6B; stroke-width: 6; } .jb-arch.in { stroke: #26315C; stroke-width: 3; }
+.jb-win path { fill: rgba(247, 201, 72, .16); stroke: rgba(247, 201, 72, .35); stroke-width: 2; }
+.jb-candle rect { fill: #E9DFC8; opacity: .55; }
+.jb-flame { fill: #FFD36B; transform-box: fill-box; transform-origin: 50% 100%; animation: jbflame calc(1.8s * var(--spd)) ease-in-out infinite; filter: drop-shadow(0 0 4px rgba(255, 200, 90, .8)); }
+.jb-candle.r .jb-flame { animation-delay: .7s; }
+@keyframes jbflame { 0%, 100% { transform: scale(1, 1); } 35% { transform: scale(.92, 1.12); } 70% { transform: scale(1.05, .94); } }
+.jb-glow { animation: jbglow calc(6s * var(--spd)) ease-in-out infinite; }
+@keyframes jbglow { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.jb-motes circle { fill: #FFE7A3; opacity: 0; animation: mote calc(9s * var(--spd)) linear infinite; }
+.jb-motes circle:nth-child(2) { animation-delay: -1.5s; } .jb-motes circle:nth-child(3) { animation-delay: -3s; } .jb-motes circle:nth-child(4) { animation-delay: -4.5s; }
+.jb-motes circle:nth-child(5) { animation-delay: -6s; } .jb-motes circle:nth-child(6) { animation-delay: -7.5s; }
+@keyframes mote { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .7; } 70% { opacity: .5; } 100% { transform: translate(calc(14px * var(--amp)), -190px); opacity: 0; } }
+.journey:not(.home) .jb-motes circle:nth-child(n+5) { display: none; }   /* church: fewer motes */
+.journey.quiet .jb-motes circle { animation-duration: 16s; }           /* holy moments: slower */
+.j-stage > .j-stop, .j-stage > .j-trail, .j-stage > .j-waves { z-index: 1; } .j-scene { z-index: 1; } .j-guide { z-index: 2; }
+/* Arriving from the map: the stop grows out of the zoom, words follow a beat later. */
+.journey.mv.zoomin .j-back { animation: backin .9s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes backin { from { transform: scale(1.35); opacity: 0; } to { transform: none; opacity: 1; } }
+.journey.mv.zoomin .j-name { animation: namein .6s .1s cubic-bezier(.3, 1.3, .5, 1) both; }
+@keyframes namein { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+/* A gold glow ring blooms where the guide lands */
+.j-stage .j-stop.now { z-index: 1; }
+.journey.mv.zoomin .j-stage .j-stop.now::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  border: 3px solid var(--gold); animation: bloom 1s .45s ease-out both; }
+@keyframes bloom { from { transform: scale(.6); opacity: .9; } to { transform: scale(4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .jb-flame, .jb-glow, .jb-motes circle, .journey.mv.zoomin .j-back, .journey.mv.zoomin .j-name, .journey.mv.zoomin .j-stage .j-stop.now::after { animation: none !important; } .jb-motes circle { opacity: 0; } }
