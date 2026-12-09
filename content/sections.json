@@ -1,24 +1,207 @@
 {
- "note": "DRAFT kid lines. Nothing here is approved by Abouna yet. Only APPROVED lines may ship.",
+ "note": "DRAFT kid lines. Nothing here is approved by Abouna yet. Only APPROVED lines may ship. 2026-12-09: the journey is a bus ride with 5 bus stops (stations); each stop has a \"station\" number 1 to 5.",
+ "stations": [
+  {
+   "n": 1,
+   "id": "ready",
+   "name": "Getting Ready",
+   "bus": "Boarding the bus",
+   "first": "ready"
+  },
+  {
+   "n": 2,
+   "id": "lamb",
+   "name": "The Lamb",
+   "bus": "Loading our gift",
+   "first": "offering"
+  },
+  {
+   "n": 3,
+   "id": "word",
+   "name": "God Speaks",
+   "bus": "The radio turns on",
+   "first": "pauline"
+  },
+  {
+   "n": 4,
+   "id": "faithful",
+   "name": "Lift Up Your Hearts",
+   "bus": "The road goes up",
+   "first": "litanies"
+  },
+  {
+   "n": 5,
+   "id": "light",
+   "name": "Eyes Opened",
+   "bus": "Back home to shine",
+   "first": "communion"
+  }
+ ],
  "sections": [
   {
-   "id": "offering",
-   "path_stop": "Offering of the Lamb",
+   "id": "ready",
+   "station": 1,
+   "path_stop": "Your Ticket: A Ready Heart",
    "who_speaks": [
     "priest",
     "deacon",
     "people"
    ],
-   "posture": "bow",
-   "pose": "pray",
-   "kiro_line": "Abouna chooses the bread, called the Lamb, to offer to God for us.",
-   "demi_line": "Abouna raises the Lamb and carries it around the altar, and we bow.",
-   "look_up": "Look at Abouna carrying the Lamb.",
-   "your_turn": "Bow your head as the Lamb goes by.",
+   "posture": "stand",
+   "pose": "wave",
+   "kiro_line": "Before we ride, we need a ticket, and our ticket is a heart that is ready for Jesus.",
+   "demi_line": "We get ready by fasting before Communion, going to confession, and coming to church early.",
+   "look_up": "Look at your church as you walk in.",
+   "your_turn": "Make the sign of the cross as you come in.",
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": false,
    "order": 1,
+   "audio": {
+    "kiro": "ready_kiro.m4a",
+    "demi": "ready_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
+   ],
+   "checked": {
+    "confirmed_by_diocese": [],
+    "not_in_diocese_pages": [
+     "Whole stop is general Coptic practice: fasting before Communion, confession, coming early, crossing yourself when you enter"
+    ]
+   },
+   "ask_abouna": "Is \"Make the sign of the cross as you come in\" how you want children to enter? Should fasting be explained in more detail for ages 7 to 12?"
+  },
+  {
+   "id": "vespers",
+   "station": 1,
+   "path_stop": "Vespers: Evening Incense",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "pray",
+   "kiro_line": "The night before, Abouna offers incense, and our prayers go up to God like the smoke.",
+   "demi_line": "At Vespers we hear a Psalm and a Gospel, so our hearts start getting ready for tomorrow.",
+   "look_up": "Look at the incense going up.",
+   "your_turn": "Stand and pray with the church.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 2,
+   "audio": {
+    "kiro": "vespers_kiro.m4a",
+    "demi": "vespers_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
+   ],
+   "checked": {
+    "confirmed_by_diocese": [],
+    "not_in_diocese_pages": [
+     "Vespers Raising of Incense with a Psalm and Gospel is general knowledge (not in S1, S2 or S3)"
+    ]
+   },
+   "did_you_know": {
+    "text": "The Bible says: \"Let my prayer be set forth before thee as incense.\"",
+    "source": "Psalm 141:2, King James Version (public domain)"
+   }
+  },
+  {
+   "id": "matins",
+   "station": 1,
+   "path_stop": "Matins: Morning Incense",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "pray",
+   "kiro_line": "In the morning, Abouna offers incense again, so we start our day with God.",
+   "demi_line": "We hear another Psalm and another Gospel, just like last night.",
+   "look_up": "Look at the censer swinging.",
+   "your_turn": "Stand and pray quietly.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 3,
+   "audio": {
+    "kiro": "matins_kiro.m4a",
+    "demi": "matins_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
+   ],
+   "checked": {
+    "confirmed_by_diocese": [],
+    "not_in_diocese_pages": [
+     "Matins Raising of Incense with a Psalm and Gospel is general knowledge (not in S1, S2 or S3)"
+    ]
+   }
+  },
+  {
+   "id": "hours",
+   "station": 1,
+   "path_stop": "The Agpeya Hours",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "listen",
+   "kiro_line": "Before the Liturgy, we pray from the Agpeya, the Church's book of prayers for the hours of the day.",
+   "demi_line": "The Third Hour remembers the Holy Spirit coming, and the Sixth Hour remembers Jesus on the cross.",
+   "look_up": "Look at the people praying.",
+   "your_turn": "Pray along or listen quietly.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 4,
+   "audio": {
+    "kiro": "hours_kiro.m4a",
+    "demi": "hours_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
+   ],
+   "checked": {
+    "confirmed_by_diocese": [],
+    "not_in_diocese_pages": [
+     "Agpeya hours before the Selection of the Lamb, and what the Third and Sixth Hours remember, are general knowledge"
+    ]
+   },
+   "ask_abouna": "On fasting days more hours are prayed. Should the app say which ones?"
+  },
+  {
+   "id": "offering",
+   "path_stop": "Choosing the Lamb",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "point",
+   "kiro_line": "The bread is brought to Abouna in an odd number, like 3 or 5, and he chooses the very best one.",
+   "demi_line": "The bread he chooses is called the Lamb, and it must have no blemish, just like the Passover lamb.",
+   "look_up": "Look at the basket of bread.",
+   "your_turn": "Watch quietly.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 5,
    "audio": {
     "kiro": "offering_kiro.m4a",
     "demi": "offering_demi.m4a"
@@ -27,16 +210,58 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: offering of the bread (Lamb)"
+    ],
+    "not_in_diocese_pages": [
+     "Odd number of loaves and choosing the best one: general knowledge",
+     "Posture \"watch quietly\" before the procession"
+    ]
+   },
+   "did_you_know": {
+    "text": "God told His people the Passover lamb must be \"without blemish.\"",
+    "source": "Exodus 12:5, King James Version (public domain)"
+   },
+   "station": 2
+  },
+  {
+   "id": "procession",
+   "station": 2,
+   "path_stop": "Around the Altar",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "bow",
+   "pose": "pray",
+   "kiro_line": "Abouna raises the Lamb and carries it around the altar, and we bow.",
+   "demi_line": "The Lamb is our gift to God, and now it goes all the way around the altar.",
+   "look_up": "Look at Abouna carrying the Lamb.",
+   "your_turn": "Bow your head as the Lamb goes by.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 6,
+   "audio": {
+    "kiro": "procession_kiro.m4a",
+    "demi": "procession_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "research/LITURGY_MAP.md",
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
      "S1 Southern Diocese wiki, Coptic Liturgies: offering of the Lamb, the circuit",
      "S3 Southern Diocese Grade 11, Liturgy of the Catechumens: priest raises the Lamb and circles the altar; people bow and sing"
     ],
-    "not_in_diocese_pages": [
-     "That the bread chosen is \"the Lamb\" wording for kids"
-    ]
+    "not_in_diocese_pages": []
    },
    "did_you_know": {
     "text": "Abouna lifts the Lamb high over his head and walks all the way around the altar with it.",
@@ -64,7 +289,7 @@
    },
    "think_about": null,
    "keep_still": false,
-   "order": 2,
+   "order": 7,
    "audio": {
     "kiro": "thanksgiving_kiro.m4a",
     "demi": "thanksgiving_demi.m4a"
@@ -73,7 +298,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -87,7 +312,48 @@
    "did_you_know": {
     "text": "Right after this prayer, we ask Saint Mary, the angels and the saints to pray with us.",
     "source": "S1 Southern Diocese wiki, Coptic Liturgies"
-   }
+   },
+   "station": 2
+  },
+  {
+   "id": "gift_circle",
+   "station": 2,
+   "path_stop": "God's Gift Circle",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "point",
+   "kiro_line": "God gave us the wheat and the grapes, we made bread and wine, and now we give them back to Him.",
+   "demi_line": "We give God back His own gifts, and soon He gives Himself back to us in Holy Communion!",
+   "look_up": "Look at the bread on the altar.",
+   "your_turn": "",
+   "say_it_with_me": null,
+   "think_about": "Listen later for Abouna to say: \"We offer unto You from what is Yours.\"",
+   "keep_still": false,
+   "order": 8,
+   "audio": {
+    "kiro": "gift_circle_kiro.m4a",
+    "demi": "gift_circle_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
+   ],
+   "checked": {
+    "confirmed_by_diocese": [],
+    "not_in_diocese_pages": [
+     "A thinking stop, not a prayer said here. The words \"from what is Yours\" are prayed later in the Anaphora (St. Basil), general knowledge"
+    ]
+   },
+   "did_you_know": {
+    "text": "King David prayed this long ago: \"Of thine own have we given thee.\"",
+    "source": "1 Chronicles 29:14, King James Version (public domain)"
+   },
+   "ask_abouna": "Mina asked for this as something we think about here, with the real words heard later. OK?"
   },
   {
    "id": "pauline",
@@ -98,13 +364,13 @@
    "posture": "sit",
    "pose": "listen",
    "kiro_line": "Now we hear a letter Saint Paul wrote to teach the first Christians.",
-   "demi_line": "Saint Paul wrote letters to churches long ago, and we still read them.",
+   "demi_line": "First the messengers speak, and last of all, Jesus the King speaks in the Gospel.",
    "look_up": "Look at the reader.",
    "your_turn": "Sit and listen.",
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": false,
-   "order": 3,
+   "order": 9,
    "audio": {
     "kiro": "pauline_kiro.m4a",
     "demi": "pauline_demi.m4a"
@@ -113,7 +379,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -127,7 +393,8 @@
    "did_you_know": {
     "text": "While the letter is read, Abouna is praying quietly and offering incense.",
     "source": "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
-   }
+   },
+   "station": 3
   },
   {
    "id": "catholic",
@@ -144,7 +411,7 @@
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": false,
-   "order": 4,
+   "order": 10,
    "audio": {
     "kiro": "catholic_kiro.m4a",
     "demi": "catholic_demi.m4a"
@@ -153,7 +420,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -168,11 +435,12 @@
    "did_you_know": {
     "text": "Four apostles wrote these letters: James, Peter, Jude and John.",
     "source": "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
-   }
+   },
+   "station": 3
   },
   {
    "id": "acts",
-   "path_stop": "Acts of the Apostles",
+   "path_stop": "Acts (Praxis)",
    "who_speaks": [
     "reader"
    ],
@@ -185,7 +453,7 @@
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": false,
-   "order": 5,
+   "order": 11,
    "audio": {
     "kiro": "acts_kiro.m4a",
     "demi": "acts_demi.m4a"
@@ -194,7 +462,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -205,24 +473,24 @@
      "Posture \"sit\" (S3 gives no posture for the readings)"
     ]
    },
-   "did_you_know": null
+   "station": 3
   },
   {
    "id": "synaxarion",
-   "path_stop": "Synaxarion",
+   "path_stop": "Synaxarium",
    "who_speaks": [
     "reader"
    ],
    "posture": "sit",
    "pose": "listen",
-   "kiro_line": "The Synaxarion tells the story of a saint we remember on this day.",
-   "demi_line": "Every day the Church remembers heroes of faith, and today we hear one.",
+   "kiro_line": "The Synaxarium tells the story of a saint we remember on this day.",
+   "demi_line": "The saints keep the story of Acts going, all the way to today!",
    "look_up": "Look at the reader.",
    "your_turn": "Sit and listen.",
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": false,
-   "order": 6,
+   "order": 12,
    "audio": {
     "kiro": "synaxarion_kiro.m4a",
     "demi": "synaxarion_demi.m4a"
@@ -231,7 +499,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -245,7 +513,8 @@
    "did_you_know": {
     "text": "Every day of the year has its own saints, so this story changes every day.",
     "source": "S1 Southern Diocese wiki, Coptic Liturgies"
-   }
+   },
+   "station": 3
   },
   {
    "id": "trisagion",
@@ -266,7 +535,7 @@
    },
    "think_about": null,
    "keep_still": false,
-   "order": 7,
+   "order": 13,
    "audio": {
     "kiro": "trisagion_kiro.m4a",
     "demi": "trisagion_demi.m4a"
@@ -275,7 +544,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -290,11 +559,12 @@
    "did_you_know": {
     "text": "This hymn is very, very old. The Church connects it to Joseph and Nicodemus, the two men who buried Jesus.",
     "source": "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
-   }
+   },
+   "station": 3
   },
   {
    "id": "gospel",
-   "path_stop": "Gospel",
+   "path_stop": "Psalm and Gospel",
    "who_speaks": [
     "deacon",
     "priest",
@@ -302,8 +572,8 @@
    ],
    "posture": "stand",
    "pose": "listen",
-   "kiro_line": "The Gospel tells what Jesus said and did, so we stand to listen.",
-   "demi_line": "We stand up tall now because we are hearing the words of Jesus.",
+   "kiro_line": "First we sing a Psalm from the Old Testament, then we hear the Gospel from the New Testament.",
+   "demi_line": "It is the same God in both: the Psalm points to Jesus, and the Gospel shows Him to us.",
    "look_up": "Look at the Gospel book.",
    "your_turn": "Stand still and listen.",
    "say_it_with_me": {
@@ -313,7 +583,7 @@
    },
    "think_about": null,
    "keep_still": true,
-   "order": 8,
+   "order": 14,
    "audio": {
     "kiro": "gospel_kiro.m4a",
     "demi": "gospel_demi.m4a"
@@ -322,7 +592,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -336,7 +606,8 @@
    "did_you_know": {
     "text": "Before the Gospel, Abouna walks around the altar with incense while we sing a psalm.",
     "source": "S3 Southern Diocese Grade 11, Liturgy of the Catechumens"
-   }
+   },
+   "station": 3
   },
   {
    "id": "sermon",
@@ -347,13 +618,13 @@
    "posture": "sit",
    "pose": "listen",
    "kiro_line": "Abouna is teaching us now. Listen closely!",
-   "demi_line": "Abouna helps us see how to live what we just heard in the Gospel.",
+   "demi_line": "On the road to Emmaus, two friends' hearts burned when Jesus explained the Bible to them.",
    "look_up": "Look at Abouna.",
    "your_turn": "Sit and listen.",
    "say_it_with_me": null,
    "think_about": "What is one thing Abouna said that you can do this week?",
    "keep_still": false,
-   "order": 9,
+   "order": 15,
    "audio": {
     "kiro": "sermon_kiro.m4a",
     "demi": "sermon_demi.m4a"
@@ -362,7 +633,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [],
@@ -371,7 +642,11 @@
      "Posture \"sit\""
     ]
    },
-   "did_you_know": null
+   "did_you_know": {
+    "text": "They said: \"Did not our heart burn within us, while he talked with us by the way?\"",
+    "source": "Luke 24:32, King James Version (public domain)"
+   },
+   "station": 3
   },
   {
    "id": "litanies",
@@ -394,7 +669,7 @@
    },
    "think_about": null,
    "keep_still": false,
-   "order": 10,
+   "order": 16,
    "audio": {
     "kiro": "litanies_kiro.m4a",
     "demi": "litanies_demi.m4a"
@@ -403,7 +678,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -417,7 +692,8 @@
    "did_you_know": {
     "text": "We even pray for the president and the leaders of our country.",
     "source": "S1 Southern Diocese wiki, Coptic Liturgies"
-   }
+   },
+   "station": 4
   },
   {
    "id": "creed",
@@ -438,7 +714,7 @@
    },
    "think_about": null,
    "keep_still": false,
-   "order": 11,
+   "order": 17,
    "audio": {
     "kiro": "creed_kiro.m4a",
     "demi": "creed_demi.m4a"
@@ -447,7 +723,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -460,11 +736,12 @@
    "did_you_know": {
     "text": "The Creed we say is called the Nicene Creed.",
     "source": "S1 Southern Diocese wiki, Coptic Liturgies"
-   }
+   },
+   "station": 4
   },
   {
    "id": "reconciliation",
-   "path_stop": "Prayer of Peace",
+   "path_stop": "Make Peace",
    "who_speaks": [
     "priest",
     "deacon",
@@ -472,14 +749,14 @@
    ],
    "posture": "stand",
    "pose": "wave",
-   "kiro_line": "Jesus made peace between us and God, so we share peace too.",
-   "demi_line": "We greet each other kindly because God wants us to love one another.",
+   "kiro_line": "Before the bus goes up, we make peace, because Jesus made peace between us and God.",
+   "demi_line": "Jesus said if someone is upset with you, go make peace first, then bring your gift.",
    "look_up": "Look at the people near you.",
    "your_turn": "Greet your neighbors gently.",
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": false,
-   "order": 12,
+   "order": 18,
    "audio": {
     "kiro": "reconciliation_kiro.m4a",
     "demi": "reconciliation_demi.m4a"
@@ -488,7 +765,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -498,7 +775,11 @@
      "Greeting your neighbors"
     ]
    },
-   "did_you_know": null
+   "did_you_know": {
+    "text": "Jesus said: \"First be reconciled to thy brother, and then come and offer thy gift.\"",
+    "source": "Matthew 5:24, King James Version (public domain)"
+   },
+   "station": 4
   },
   {
    "id": "anaphora",
@@ -509,8 +790,53 @@
    ],
    "posture": "stand",
    "pose": "point",
-   "kiro_line": "Now the most special part begins, so we lift our hearts to God.",
-   "demi_line": "We join the angels in heaven and sing that God is holy.",
+   "kiro_line": "Abouna calls, \"Lift up your hearts!\" and we answer that our hearts are with the Lord.",
+   "demi_line": "Anaphora means \"carrying up.\" Now God lifts our hearts up to heaven, like a bus climbing into the sky!",
+   "look_up": "Look at the altar.",
+   "your_turn": "Stand and sing.",
+   "say_it_with_me": {
+    "text": "We have them with the Lord",
+    "sound": null,
+    "meaning": null
+   },
+   "think_about": null,
+   "keep_still": false,
+   "order": 19,
+   "audio": {
+    "kiro": "anaphora_kiro.m4a",
+    "demi": "anaphora_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S1 Southern Diocese wiki, Coptic Liturgies: Holy Holy Holy",
+     "S2 Southern Diocese lesson, Liturgy of the Believers: Anaphora and Sanctus"
+    ],
+    "not_in_diocese_pages": [
+     "Posture \"stand\""
+    ]
+   },
+   "station": 4,
+   "ask_abouna": "Which English answer does your church use after \"Lift up your hearts\": \"We have them with the Lord\" or \"They are with the Lord\"?"
+  },
+  {
+   "id": "holy",
+   "station": 4,
+   "path_stop": "With the Angels",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "point",
+   "kiro_line": "We sing with the angels, and Abouna says, \"Agios, Agios, Agios!\" That means Holy, Holy, Holy.",
+   "demi_line": "We sing, \"The Cherubim worship You, and the Seraphim glorify You,\" because we are with the angels now!",
    "look_up": "Look at the altar.",
    "your_turn": "Stand and sing.",
    "say_it_with_me": {
@@ -520,24 +846,23 @@
    },
    "think_about": null,
    "keep_still": false,
-   "order": 13,
+   "order": 20,
    "audio": {
-    "kiro": "anaphora_kiro.m4a",
-    "demi": "anaphora_demi.m4a"
+    "kiro": "holy_kiro.m4a",
+    "demi": "holy_demi.m4a"
    },
    "season_variants": {},
    "approval": "DRAFT",
    "sources": [
-    "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "research/LITURGY_MAP.md",
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
-     "S1 Southern Diocese wiki, Coptic Liturgies: Holy Holy Holy",
-     "S2 Southern Diocese lesson, Liturgy of the Believers: Anaphora and Sanctus"
+     "S2 Southern Diocese lesson, Liturgy of the Believers: \"Holy, Holy, Holy\" (Sanctus)"
     ],
     "not_in_diocese_pages": [
-     "Posture \"stand\""
+     "The Cherubim hymn wording for kids"
     ]
    },
    "did_you_know": {
@@ -554,8 +879,8 @@
    ],
    "posture": "stand",
    "pose": "pray",
-   "kiro_line": "Abouna says the words Jesus said at the Last Supper with His disciples.",
-   "demi_line": "Jesus gave bread and wine to His friends and said to remember Him.",
+   "kiro_line": "Abouna says the words Jesus said at the Last Supper, then prays, \"We offer unto You from what is Yours.\"",
+   "demi_line": "Jesus gave bread and wine to His friends. Listen for our gift circle: \"from what is Yours\"!",
    "look_up": "Look at the altar.",
    "your_turn": "Stand very still.",
    "say_it_with_me": {
@@ -565,7 +890,7 @@
    },
    "think_about": null,
    "keep_still": true,
-   "order": 14,
+   "order": 21,
    "audio": {
     "kiro": "institution_kiro.m4a",
     "demi": "institution_demi.m4a"
@@ -574,7 +899,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -589,7 +914,9 @@
    "did_you_know": {
     "text": "Abouna takes the covers off the bread and the cup before this prayer.",
     "source": "S2 Southern Diocese lesson, Liturgy of the Believers"
-   }
+   },
+   "station": 4,
+   "ask_abouna": "Is it right that \"We offer unto You from what is Yours\" comes right after the words of the Last Supper, before the Holy Spirit prayer?"
   },
   {
    "id": "epiclesis",
@@ -601,14 +928,14 @@
    ],
    "posture": "kneel",
    "pose": "pray",
-   "kiro_line": "Abouna asks the Holy Spirit to come upon the bread and the wine.",
-   "demi_line": "This is a very holy moment, so we kneel and pray quietly.",
+   "kiro_line": "Abouna asks the Holy Spirit to come, and the bread and wine become the Body and Blood of Jesus.",
+   "demi_line": "The bread and wine become the Holy Body and Precious Blood of Jesus, so we kneel.",
    "look_up": "Face the altar.",
    "your_turn": "Kneel and pray quietly.",
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": true,
-   "order": 15,
+   "order": 22,
    "audio": {
     "kiro": "epiclesis_kiro.m4a",
     "demi": "epiclesis_demi.m4a"
@@ -617,7 +944,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "decided": "Kneel. Decided by Mina on 2026-12-02 (matches the Diocese lesson).",
    "checked": {
@@ -627,7 +954,7 @@
     ],
     "not_in_diocese_pages": []
    },
-   "did_you_know": null
+   "station": 4
   },
   {
    "id": "commemoration",
@@ -650,7 +977,7 @@
    },
    "think_about": null,
    "keep_still": false,
-   "order": 16,
+   "order": 23,
    "audio": {
     "kiro": "commemoration_kiro.m4a",
     "demi": "commemoration_demi.m4a"
@@ -659,7 +986,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -673,7 +1000,8 @@
    "did_you_know": {
     "text": "The Church even prays for the waters, the plants and the crops of the earth.",
     "source": "S1 Southern Diocese wiki, Coptic Liturgies"
-   }
+   },
+   "station": 4
   },
   {
    "id": "fraction",
@@ -695,7 +1023,7 @@
    },
    "think_about": null,
    "keep_still": false,
-   "order": 17,
+   "order": 24,
    "audio": {
     "kiro": "fraction_kiro.m4a",
     "demi": "fraction_demi.m4a"
@@ -704,7 +1032,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "ask_abouna": "S2: people kneel at \"the Holy Body\" and say \"Lord have mercy\" at the crossing; all say the Lord's Prayer aloud, but S2 gives no posture for it. Do the children stand up again for the Our Father?",
    "checked": {
@@ -720,7 +1048,8 @@
    "did_you_know": {
     "text": "Abouna breaks the holy Bread into pieces, then puts it back together so it is whole again.",
     "source": "S2 Southern Diocese lesson, Liturgy of the Believers"
-   }
+   },
+   "station": 4
   },
   {
    "id": "confession",
@@ -739,7 +1068,7 @@
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": true,
-   "order": 18,
+   "order": 25,
    "audio": {
     "kiro": "confession_kiro.m4a",
     "demi": "confession_demi.m4a"
@@ -748,7 +1077,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -760,7 +1089,8 @@
    "did_you_know": {
     "text": "The deacon holds a cloth in front of his face, as if covering it from God's glory.",
     "source": "S2 Southern Diocese lesson, Liturgy of the Believers"
-   }
+   },
+   "station": 4
   },
   {
    "id": "communion",
@@ -772,14 +1102,14 @@
    ],
    "posture": "stand",
    "pose": "pray",
-   "kiro_line": "People go quietly to receive Holy Communion while we sing praises to God.",
-   "demi_line": "This is a holy and quiet time, so we wait and sing softly.",
+   "kiro_line": "We receive Holy Communion, and Jesus comes to live inside us.",
+   "demi_line": "We sing Psalm 150, a happy song of praise, because we are now one with God!",
    "look_up": "Look at the people singing.",
    "your_turn": "Stay close to your family.",
    "say_it_with_me": null,
    "think_about": null,
    "keep_still": true,
-   "order": 19,
+   "order": 26,
    "audio": {
     "kiro": "communion_kiro.m4a",
     "demi": "communion_demi.m4a"
@@ -788,7 +1118,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -802,11 +1132,49 @@
    "did_you_know": {
     "text": "The psalm we sing now is Psalm 150, the very last psalm in the Bible.",
     "source": "S1 Southern Diocese wiki, Coptic Liturgies"
+   },
+   "station": 5
+  },
+  {
+   "id": "water",
+   "station": 5,
+   "path_stop": "The Angel Flies Up",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "wave",
+   "kiro_line": "Abouna sprinkles blessed water on all of us.",
+   "demi_line": "The Church tells us the angel of this Liturgy now flies back up to heaven, and we ask him to remember us.",
+   "look_up": "Look up at the water.",
+   "your_turn": "Let the water bless you.",
+   "say_it_with_me": null,
+   "think_about": null,
+   "keep_still": false,
+   "order": 27,
+   "audio": {
+    "kiro": "water_kiro.m4a",
+    "demi": "water_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
+   ],
+   "checked": {
+    "confirmed_by_diocese": [
+     "S2 Southern Diocese lesson, Liturgy of the Believers: the priest sprinkles blessed water"
+    ],
+    "not_in_diocese_pages": [
+     "The angel of the sacrifice flying up is Church tradition, general knowledge"
+    ]
    }
   },
   {
    "id": "dismissal",
-   "path_stop": "Go in Peace",
+   "path_stop": "Blessed Bread: Go in Peace",
    "who_speaks": [
     "priest",
     "people"
@@ -814,7 +1182,7 @@
    "posture": "stand",
    "pose": "wave",
    "kiro_line": "Abouna blesses us, and we carry God's love home with us today.",
-   "demi_line": "Abouna sprinkles blessed water on us and gives out the blessed bread.",
+   "demi_line": "Abouna gives out the blessed bread, and we go home in peace.",
    "look_up": "Look at Abouna giving the blessing.",
    "your_turn": "Bow for the blessing.",
    "say_it_with_me": {
@@ -824,7 +1192,7 @@
    },
    "think_about": null,
    "keep_still": false,
-   "order": 20,
+   "order": 28,
    "audio": {
     "kiro": "dismissal_kiro.m4a",
     "demi": "dismissal_demi.m4a"
@@ -833,7 +1201,7 @@
    "approval": "DRAFT",
    "sources": [
     "research/LITURGY_MAP.md (checked against 3 Southern Diocese sources on 2026-12-03)",
-    "Kid wording is Claude's own draft. Not yet approved by Abouna."
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
    ],
    "checked": {
     "confirmed_by_diocese": [
@@ -848,6 +1216,47 @@
    "did_you_know": {
     "text": "The blessed bread is called the Eulogia, which means blessing.",
     "source": "S2 Southern Diocese lesson, Liturgy of the Believers"
+   },
+   "station": 5
+  },
+  {
+   "id": "light",
+   "station": 5,
+   "path_stop": "Run and Tell!",
+   "who_speaks": [
+    "priest",
+    "deacon",
+    "people"
+   ],
+   "posture": "stand",
+   "pose": "wave",
+   "kiro_line": "The Emmaus friends' eyes were opened when Jesus broke the bread, and they hurried back that same hour to tell the others.",
+   "demi_line": "Our eyes are open too, so now we carry Jesus' light everywhere we go!",
+   "look_up": "Look at your family and friends.",
+   "your_turn": "",
+   "say_it_with_me": null,
+   "think_about": "Who will you tell about Jesus this week?",
+   "keep_still": false,
+   "order": 29,
+   "audio": {
+    "kiro": "light_kiro.m4a",
+    "demi": "light_demi.m4a"
+   },
+   "season_variants": {},
+   "approval": "DRAFT",
+   "sources": [
+    "Luke 24:30-35",
+    "Kid wording is Claude's own draft (bus journey version, 2026-12-09). Not yet approved by Abouna."
+   ],
+   "checked": {
+    "confirmed_by_diocese": [],
+    "not_in_diocese_pages": [
+     "A sending-out stop after the Liturgy ends, not a prayer"
+    ]
+   },
+   "did_you_know": {
+    "text": "They did not wait: \"they rose up the same hour\" and went back to Jerusalem.",
+    "source": "Luke 24:33, King James Version (public domain)"
    }
   }
  ]

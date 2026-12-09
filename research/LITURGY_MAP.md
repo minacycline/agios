@@ -11,7 +11,10 @@ Research started 2026-12-02. This file records ORDER and STRUCTURE only, in our 
 
 I read these through a summarizing tool, not the full pages line by line. Anything below marked [general] is from Claude's general knowledge and has NO opened source yet.
 
-## Order, and how the app's 20 stops line up
+## 2026-12-09: bus ride with 5 bus stops
+The stops below are now grouped into 5 bus stops and 9 stops were added: ready, vespers, matins, hours (bus stop 1), procession and gift_circle (bus stop 2, the old Offering stop split in two), holy (bus stop 4, "Holy, Holy, Holy" moved out of Lift Up Your Hearts), water and light (bus stop 5). Vespers, Matins, the Agpeya hours, the odd number of loaves, the angel of the sacrifice and "from what is Yours" are [general] knowledge, not in S1, S2 or S3; each stop's "checked" field says so for Abouna.
+
+## Order, and how the app's first 20 stops lined up (before 2026-12-09)
 
 | # | App stop | What the sources call it | Source |
 |---|---|---|---|

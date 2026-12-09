@@ -4,7 +4,8 @@ Each stop shows a picture from web/film/ with a moving camera. Nothing here need
 
 Which picture each stop uses
 - The list is at the top of web/film.js (FILMS). Each stop has one or more clips. A clip names a picture (art) and a camera path.
-- Today: offering.svg, incense.svg (Thanksgiving), reading.svg (Pauline, Catholic, Acts, Synaxarion), cymbals.svg (Trisagion), gospel.svg, sermon.svg, back.svg (Litanies, Commemoration), haikal.svg (Creed, Lift Up Your Hearts), altar.svg (Reconciliation, Holy Spirit), vessels.svg (Words of the Last Supper, Communion), fraction.svg, amen.svg (Confession), then paten.svg, water.svg and sprinkle.svg for the last stop.
+- 2026-12-09 new stops reuse pictures: back.svg (Your Ticket, Agpeya Hours), incense.svg (Vespers, Matins), paten.svg (Around the Altar, Blessed Bread), offering.svg (Choosing the Lamb, Gift Circle), haikal.svg (With the Angels), water.svg then sprinkle.svg (The Angel Flies Up), sprinkle.svg (Run and Tell). New drawings can replace any of these.
+- Before 2026-12-09: offering.svg, incense.svg (Thanksgiving), reading.svg (Pauline, Catholic, Acts, Synaxarion), cymbals.svg (Trisagion), gospel.svg, sermon.svg, back.svg (Litanies, Commemoration), haikal.svg (Creed, Lift Up Your Hearts), altar.svg (Reconciliation, Holy Spirit), vessels.svg (Words of the Last Supper, Communion), fraction.svg, amen.svg (Confession), then paten.svg, water.svg and sprinkle.svg for the last stop.
 
 To replace a picture with your own
 1. Make it 4 wide by 3 tall (for example 1600 x 1200).

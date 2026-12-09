@@ -1,7 +1,8 @@
 # One iPad on the TV (voice off) and iPhone fit: church mode shows Back/Next with no listening,
 # and every stop fits on small iPhones with Safari's bars, upright and sideways.
-import subprocess, sys, time, os, shutil
+import json, subprocess, sys, time, os, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+N = len(json.load(open(os.path.join(ROOT, 'content', 'sections.json')))['sections'])   # how many stops the journey has
 CHROME = shutil.which('google-chrome') or shutil.which('chromium') or None
 from playwright.sync_api import sync_playwright
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8786', '-d', ROOT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
@@ -24,7 +25,7 @@ try:
     vb = []
     for _ in range(12): pg.wait_for_timeout(250); vb.append(pg.evaluate("(document.querySelector('#mRoad svg')||{getAttribute:()=>''}).getAttribute('viewBox')"))
     m2 = pg.evaluate("document.getElementById('jMap').hidden")
-    ok('opening: whole map first ("Our journey"), then it zooms in and goes away', m1['shown'] and m1['title'] == 'Our journey' and len(set(vb)) > 3 and m2, [m1, len(set(vb)), m2])
+    ok('opening: whole map first ("Our bus ride"), then it zooms in and goes away', m1['shown'] and m1['title'] == 'Our bus ride' and len(set(vb)) > 3 and m2, [m1, len(set(vb)), m2])
     fresh = b.new_page(viewport={'width': 1180, 'height': 820}); fresh.goto('http://localhost:8786/web/index.html'); fresh.wait_for_timeout(1500)
     c = fresh.evaluate("({join: !document.getElementById('join').hidden, goJoin: !document.getElementById('goJoin').hidden, goRemote: !document.getElementById('goRemote').hidden})")
     ok('church link off: no "Join your church" question or buttons on first open', not any(c.values()), c); fresh.close()
@@ -47,10 +48,10 @@ try:
     ok('TV mode stays on after reload', pg.evaluate("document.documentElement.classList.contains('tv')"))
     for name, (w, h) in {'small iPhone with Safari bars': (375, 553), 'iPhone with Safari bars': (390, 664), 'iPhone sideways in Safari': (844, 340), 'iPhone full screen': (393, 852)}.items():
       pg.set_viewport_size({'width': w, 'height': h}); bad = {}
-      for i in range(20):
+      for i in range(N):
         pg.evaluate(f'AgiosJourney.manual({i})'); pg.wait_for_timeout(3000); r = pg.evaluate(CHK)
         if r: bad[i] = r
-      ok(f'{name} ({w}x{h}): all 20 stops fit', not bad, bad)
+      ok(f'{name} ({w}x{h}): all ' + str(N) + ' stops fit', not bad, bad)
     ok('no page errors', not errs, errs)
 finally: srv.kill()
 print('\n'.join(res)); print(sum(r.startswith('PASS') for r in res), 'of', len(res), 'passed')

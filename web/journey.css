@@ -4,10 +4,15 @@
   grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: 1fr; gap: 10px; }
 .j-top { text-align: center; }
 .j-name { margin: 0; font-size: clamp(24px, 4.4vmin, 40px); font-weight: 900; color: var(--gold); line-height: 1.1; text-wrap: balance; }
-.j-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
-.j-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--path); transition: background .22s ease, transform .22s ease; }
+.j-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: min(5px, .8vw); margin-top: 8px; min-width: 0; }
+.j-dots i { width: min(9px, 1.9vw); height: min(9px, 1.9vw); flex: none; border-radius: 50%; background: var(--path); transition: background .22s ease, transform .22s ease; }
 .j-dots i.done { background: #8E9BC9; }
 .j-dots i.now { background: var(--gold); transform: scale(1.35); }
+.j-dots i.gap { margin-left: min(9px, 1.6vw); }
+.j-top { min-width: 0; }
+/* Which bus stop we are at, small above the stop name */
+.j-station { margin: 0 0 2px; padding: 0 58px; font-size: clamp(14px, 2.2vmin, 19px); font-weight: 900; letter-spacing: .02em; color: #A9B4DA; line-height: 1.2; }
+.j-station:empty { display: none; }
 
 .j-stage { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: 0; padding-bottom: 8px; }
 .j-stage::before { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 16px; border-radius: 8px; background: var(--path); }
@@ -55,7 +60,22 @@
 .m-name { fill: #C9D2F0; font: 800 12px var(--font); text-anchor: middle; }
 .m-stop.done .m-dot { fill: #8E9BC9; stroke: #8E9BC9; } .m-stop.done .m-ico { stroke: var(--navy); } .m-stop.done .m-name { fill: #8E9BC9; }
 .m-stop.now .m-dot { fill: var(--gold); stroke: var(--white); } .m-stop.now .m-ico { stroke: var(--ink); } .m-stop.now .m-badge { stroke: var(--gold); } .m-stop.now .m-name { fill: var(--gold); font-size: 13px; }
-.j-map.jump .m-stop { cursor: pointer; }
+.j-map.jump .m-stop, .j-map.jump .m-sign { cursor: pointer; }
+/* Bus stop signs */
+.m-pole { stroke: #A9B4DA; stroke-width: 3.500; stroke-linecap: round; }
+.m-board { fill: var(--navy-2); stroke: #A9B4DA; stroke-width: 2.500; }
+.m-snum { fill: #C9D2F0; font: 900 17px var(--font); text-anchor: middle; }
+.m-sdot { fill: var(--navy); stroke: #A9B4DA; stroke-width: 3; }
+.m-sname { fill: #C9D2F0; font: 900 15px var(--font); }
+.m-sign.done .m-board, .m-sign.done .m-sdot { stroke: #8E9BC9; } .m-sign.done .m-sname { fill: #8E9BC9; }
+.m-sign.now .m-board { fill: var(--gold); stroke: var(--white); } .m-sign.now .m-snum { fill: var(--ink); } .m-sign.now .m-pole { stroke: var(--gold); }
+.m-sign.now .m-sdot { stroke: var(--gold); } .m-sign.now .m-sname { fill: var(--gold); }
+/* Bus stop 4: the road goes up into the sky */
+.m-skyglow { fill: rgba(140, 170, 255, .09); }
+.m-cloud ellipse { fill: rgba(255, 255, 255, .13); }
+/* The bus */
+.bus-body { fill: var(--gold); stroke: var(--white); stroke-width: 1.500; }
+.bus-win { fill: #DDE6FF; } .bus-stripe { fill: #C8481E; } .bus-wheel { fill: #1B2140; stroke: #C9D2F0; stroke-width: 2; }
 .m-ring { fill: none; stroke: var(--gold); stroke-width: 3.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .j-map.arrived .m-ring { animation: mring .5s ease-out both; }
 @keyframes mring { from { transform: scale(.8); opacity: .95; } to { transform: scale(2.3); opacity: 0; } }

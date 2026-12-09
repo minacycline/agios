@@ -1,5 +1,6 @@
 import subprocess, sys, time, json, os, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+N = len(json.load(open(os.path.join(ROOT, 'content', 'sections.json')))['sections'])   # how many stops the journey has
 CHROME = shutil.which('google-chrome') or shutil.which('chromium') or None
 from playwright.sync_api import sync_playwright
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8780', '-d', ROOT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
@@ -32,7 +33,7 @@ try:
     pg.evaluate("document.querySelector('.m-stop[data-i=\"15\"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))"); pg.wait_for_timeout(2600); s = pg.evaluate(J)
     ok('home: tapping a stop on the map goes there', s['idx'] == 15, s)
     # last stop: The end
-    pg.evaluate("AgiosJourney.manual(19)"); pg.wait_for_timeout(2600); s = pg.evaluate(J)
+    pg.evaluate("AgiosJourney.manual(" + str(N - 1) + ")"); pg.wait_for_timeout(2600); s = pg.evaluate(J)
     ok('last stop shows The end, Next is off', s['fin'] and pg.evaluate("document.getElementById('jNext').disabled"), s)
     pg.click('#jFinish'); pg.wait_for_timeout(300); ok('The end opens the end screen', pg.evaluate('location.hash') == '#end')
     pg.click('#eAgain'); pg.wait_for_timeout(300); ok('Start again returns to start, forgets the stop, keeps the guide', pg.evaluate("location.hash + '|' + localStorage.getItem('agiosGuideSet') + '|' + sessionStorage.getItem('agiosStop')") in ('|1|null', '#|1|null'))
@@ -49,7 +50,7 @@ try:
     pin('1235'); ok('mismatch starts over', 'did not match' in pg.inner_text('#gpHint'))
     pin('1234'); pin('1234'); ok('PIN set opens the panel', pg.evaluate("!document.getElementById('gpPanel').hidden"))
     ok('PIN is not stored in plain form', '1234' not in (pg.evaluate("localStorage.getItem('agiosPin')") or ''))
-    pg.click('#sNext'); pg.wait_for_timeout(2400); ok('servant Next moves', pg.evaluate('AgiosJourney.idx') == 1 and 'Stop 2 of 20' in pg.inner_text('#sWhere'), pg.inner_text('#sWhere'))
+    pg.click('#sNext'); pg.wait_for_timeout(2400); ok('servant Next moves', pg.evaluate('AgiosJourney.idx') == 1 and 'Stop 2 of ' + str(N) in pg.inner_text('#sWhere'), pg.inner_text('#sWhere'))
     pg.click('#tabParents'); ok('Parents page shows the verse', 'Train up a child' in pg.inner_text('#paneParents'))
     pg.click('#gpClose'); ok('panel closes', pg.evaluate("document.getElementById('grown').hidden"))
     pg.click('#jLock'); pg.wait_for_timeout(200); ok('closing locks it: asks for the PIN again', 'Type the grown-up PIN' in pg.inner_text('#gpHint')); pg.click('#gpCancel')
@@ -85,8 +86,8 @@ try:
       route.abort() if n['c'] <= 1 else route.continue_()
     pg2.route('**/content/sections.json', blk)
     pg2.goto(U + '&nomic=1#journey'); pg2.wait_for_timeout(700)
-    ok('content missing: calm message or kept copy, no crash', ('I need the internet one time' in pg2.inner_text('#jLine') or pg2.evaluate('AgiosJourney.sections.length') == 20) and not errs2, errs2)
-    pg2.wait_for_timeout(4800); ok('content comes back by itself', pg2.evaluate("AgiosJourney.sections.length") == 20 and 'Offering' in pg2.inner_text('#jName'))
+    ok('content missing: calm message or kept copy, no crash', ('I need the internet one time' in pg2.inner_text('#jLine') or pg2.evaluate('AgiosJourney.sections.length') == N) and not errs2, errs2)
+    pg2.wait_for_timeout(4800); ok('content comes back by itself', pg2.evaluate("AgiosJourney.sections.length") == N and 'Ticket' in pg2.inner_text('#jName'))
     # ---- guide: change in Settings, reset forgets ----
     pg3 = ctx.new_page(); errs3 = []; pg3.on('pageerror', lambda e: errs3.append(str(e)))
     pg3.goto(U + '&nomic=1'); pg3.wait_for_timeout(400); pg3.click('#goHome'); pg3.wait_for_timeout(300)
@@ -103,13 +104,13 @@ try:
     ok('safety net: a broken part shows the calm line', pg3.evaluate("!document.getElementById('oops').hidden"))
     # ---- Did you know? ----
     pg3.evaluate("localStorage.setItem('agiosGuideSet', '1'); sessionStorage.setItem('agiosMode', 'home'); location.hash = 'journey'"); pg3.wait_for_timeout(800)
-    pg3.evaluate("AgiosJourney.manual(0)"); pg3.wait_for_timeout(2500)
+    pg3.evaluate("AgiosJourney.manual(AgiosJourney.sections.findIndex(s => s.did_you_know))"); pg3.wait_for_timeout(2500)
     ok('Did you know: button shows on a stop that has a fact', pg3.evaluate("!document.getElementById('jDyk').hidden"))
     pg3.click('#jDyk'); pg3.wait_for_timeout(200)
-    ok('Did you know: tapping opens the card with the fact', pg3.evaluate("!document.getElementById('jDykCard').hidden && document.getElementById('jDykText').textContent === AgiosJourney.sections[0].did_you_know.text"))
+    ok('Did you know: tapping opens the card with the fact', pg3.evaluate("!document.getElementById('jDykCard').hidden && document.getElementById('jDykText').textContent === AgiosJourney.sections[AgiosJourney.idx].did_you_know.text"))
     pg3.click('#jDykOk'); pg3.wait_for_timeout(200); ok('Did you know: OK closes it', pg3.evaluate("document.getElementById('jDykCard').hidden"))
-    pg3.evaluate("AgiosJourney.manual(8)"); pg3.wait_for_timeout(2500); ok('Did you know: no button on a stop without a fact', pg3.evaluate("document.getElementById('jDyk').hidden"))
-    ok('Did you know: every fact names its Diocese source', pg3.evaluate("AgiosJourney.sections.every(s => !s.did_you_know || /Southern Diocese/.test(s.did_you_know.source))"))
+    pg3.evaluate("AgiosJourney.manual(AgiosJourney.sections.findIndex((s, i) => i > 4 && !s.did_you_know))"); pg3.wait_for_timeout(2500); ok('Did you know: no button on a stop without a fact', pg3.evaluate("document.getElementById('jDyk').hidden"))
+    ok('Did you know: every fact names its source (a Diocese page or a Bible verse)', pg3.evaluate("AgiosJourney.sections.every(s => !s.did_you_know || /Southern Diocese|King James Version/.test(s.did_you_know.source))"))
     pg3.evaluate("location.hash = ''"); pg3.wait_for_timeout(200)
     # ---- languages: a second language is one file plus one line in languages.json ----
     import json as _json
@@ -124,7 +125,7 @@ try:
     pg4.evaluate("AgiosJourney.manual(4)"); pg4.wait_for_timeout(2500); pg4.evaluate("document.querySelector('#sLangBtns [data-lang=xx]').click()"); pg4.wait_for_timeout(700)
     ok('languages: choosing one changes the words, keeps the stop, right-to-left works', pg4.evaluate("AgiosJourney.lang + '|' + AgiosJourney.idx + '|' + document.getElementById('jName').dir + '|' + document.getElementById('jName').textContent.slice(0, 3)") == 'xx|4|rtl|XX ', pg4.evaluate("AgiosJourney.lang + '|' + AgiosJourney.idx + '|' + document.getElementById('jName').dir + '|' + document.getElementById('jName').textContent.slice(0, 3)"))
     pg4.reload(); pg4.wait_for_timeout(700); ok('languages: the choice is remembered', pg4.evaluate("AgiosJourney.lang") == 'xx')
-    pg4.evaluate("AgiosJourney.setLang('zz', 'device')"); pg4.wait_for_timeout(700); ok('languages: a broken language file changes nothing', pg4.evaluate("AgiosJourney.lang + AgiosJourney.sections.length") == 'xx20')
+    pg4.evaluate("AgiosJourney.setLang('zz', 'device')"); pg4.wait_for_timeout(700); ok('languages: a broken language file changes nothing', pg4.evaluate("AgiosJourney.lang + AgiosJourney.sections.length") == 'xx' + str(N))
     ok('languages: with one language the picker is hidden', pg3.evaluate("document.getElementById('sLang').hidden"))
     ok('no page errors in all flows', not errs and not errs2 and errs3 == ['test break'] and not errs4, (errs + errs2 + errs3 + errs4)[:3])
     b.close()

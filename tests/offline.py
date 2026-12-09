@@ -1,5 +1,6 @@
-import subprocess, sys, time, os, shutil
+import json, subprocess, sys, time, os, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+N = len(json.load(open(os.path.join(ROOT, 'content', 'sections.json')))['sections'])   # how many stops the journey has
 CHROME = shutil.which('google-chrome') or shutil.which('chromium') or None
 from playwright.sync_api import sync_playwright
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8790', '-d', ROOT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
@@ -23,9 +24,9 @@ try:
     pg.goto('http://localhost:8790/'); pg.wait_for_timeout(2000)
     ok('OFFLINE: the front link still opens the app', pg.url.endswith('/web/') and pg.evaluate("!!document.getElementById('go')"), pg.url)
     pg.click('#goHome'); pg.evaluate("location.hash === '#guide' && document.getElementById('gGo').click()"); pg.wait_for_timeout(1200)
-    ok('OFFLINE: practice journey loads its 20 stops', pg.evaluate("AgiosJourney.sections.length") == 20 and 'Offering' in pg.inner_text('#jName'), pg.inner_text('#jName'))
+    ok('OFFLINE: practice journey loads its ' + str(N) + ' stops', pg.evaluate("AgiosJourney.sections.length") == N and 'Ticket' in pg.inner_text('#jName'), pg.inner_text('#jName'))
     pg.click('#jNext'); pg.wait_for_timeout(2400); ok('OFFLINE: arrows move', pg.evaluate("AgiosJourney.idx") == 1)
-    pg.click('#jMapBtn'); pg.wait_for_timeout(300); ok('OFFLINE: map opens with 20 stops', pg.evaluate("document.querySelectorAll('.m-stop').length") == 20); pg.evaluate("AgiosJourney.closeMap()")
+    pg.click('#jMapBtn'); pg.wait_for_timeout(300); ok('OFFLINE: map opens with ' + str(N) + ' stops', pg.evaluate("document.querySelectorAll('.m-stop').length") == N); pg.evaluate("AgiosJourney.closeMap()")
     pg.reload(); pg.wait_for_timeout(1500); ok('OFFLINE: reload keeps the place', pg.evaluate("AgiosJourney.idx") == 1 and pg.evaluate("location.hash") == '#journey')
     ok('OFFLINE: the kept hearing model was not deleted', 'transformers-cache' in pg.evaluate("caches.keys()"))
     ok('no page errors', not errs, errs[:3])

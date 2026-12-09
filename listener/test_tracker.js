@@ -1,7 +1,8 @@
 // Run: node listener/test_tracker.js   (pretend transcript only, not real audio)
 const T = require('./tracker.js'), fs = require('fs'), path = require('path');
-const order = JSON.parse(fs.readFileSync(path.join(__dirname, '../content/sections.json'))).sections.map(s => s.id);
 const cues = JSON.parse(fs.readFileSync(path.join(__dirname, 'cues.json'))).cues;
+// Only stops with hearing phrases can be heard (the app skips the others, like the getting-ready and thinking stops).
+const order = JSON.parse(fs.readFileSync(path.join(__dirname, '../content/sections.json'))).sections.map(s => s.id).filter(id => (cues[id] || []).length);
 const demo = JSON.parse(fs.readFileSync(path.join(__dirname, 'demo_transcript.json'))).lines;
 const tr = T.create({ order, cues });
 const visited = [];

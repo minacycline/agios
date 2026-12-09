@@ -3,7 +3,7 @@
    manual backup. */
 (function () {
   const G = window.AgiosGuides, $ = id => document.getElementById(id);
-  let sections = [], idx = 0, tracker = null, demoTimer = null, waiting = false, starting = false, pendingAuto = false, quietCount = 0, lvl = 0;
+  let sections = [], stations = [], idx = 0, tracker = null, demoTimer = null, waiting = false, starting = false, pendingAuto = false, quietCount = 0, lvl = 0;
   let listenTok = 0, needTap = false, loadFailed = false, quietStart = false;
   let trying = { phase: 'ready', pct: '', heard: '', pieces: 0, since: 0 };   // what the listening screen tells the child while it looks for the place
   const church = () => sessionStorage.getItem('agiosMode') !== 'home';
@@ -18,7 +18,13 @@
   let langs = [{ code: 'en', name: 'English', file: 'sections.json', dir: 'ltr' }], lang = 'en', churchLang = null;
   const ownLang = () => { try { return localStorage.getItem('agiosLang'); } catch (e) { return null; } };
   const langOf = code => langs.find(l => l.code === code);
-  async function fetchStops(L) { const r = await fetch('../content/' + L.file); const j = await r.json(); if (!j.sections || !j.sections.length) throw new Error('empty'); return j.sections; }
+  async function fetchStops(L) { const r = await fetch('../content/' + L.file); const j = await r.json(); if (!j.sections || !j.sections.length) throw new Error('empty'); j.sections.stations = j.stations || []; return j.sections; }
+  function useStops(list) { sections = list; stations = list.stations || []; }
+  // The bus stops (stations). A stop with no station number rides with the one before it.
+  const stationOf = i => { const s = sections[i]; return s && s.station ? stations.find(x => x.n === s.station) || null : null; };
+  const firstOfStation = i => i === 0 || (sections[i] && sections[i - 1] && sections[i].station !== sections[i - 1].station);
+  function dotsHTML() { return sections.map((s, i) => '<i' + (i && firstOfStation(i) ? ' class="gap"' : '') + '></i>').join(''); }
+  function paintDots(fn) { [...$('jDots').children].forEach((d, i) => { d.className = (fn ? fn(i) : '') + (i && firstOfStation(i) ? ' gap' : ''); }); }
   function applyDir(L) { const d = L.dir === 'rtl' ? 'rtl' : 'ltr'; document.querySelector('#journey .j-words').dir = d; $('jName').dir = d; $('journey').lang = L.code; }
   // from: 'device' (a grown-up chose it here; it wins and is remembered) or 'church' (the servant chose it for everyone)
   async function setLang(code, from) {
@@ -26,7 +32,7 @@
     const L = langOf(code); if (!L) return;
     if (from === 'device') { try { localStorage.setItem('agiosLang', code); } catch (e) {} if (linkOn && R.leading()) R.lang(code); }
     if (code === lang && sections.length) return langBox();
-    try { const next = await fetchStops(L); sections = next; lang = L.code; applyDir(L); idx = Math.min(idx, sections.length - 1); geo = null; $('jDots').innerHTML = sections.map(() => '<i></i>').join(''); render(false); logLine('LANGUAGE ' + L.name + ' (' + from + ')'); }
+    try { const next = await fetchStops(L); useStops(next); lang = L.code; applyDir(L); idx = Math.min(idx, sections.length - 1); geo = null; $('jDots').innerHTML = dotsHTML(); render(false); logLine('LANGUAGE ' + L.name + ' (' + from + ')'); }
     catch (e) { logLine('PROBLEM language ' + code + ' could not be loaded, staying on ' + lang); }
     langBox();
   }
@@ -39,7 +45,7 @@
     try {
       try { const j = await (await fetch('../content/languages.json')).json(); if (j.languages && j.languages.length) langs = j.languages; } catch (e) { /* older copy or no internet: English */ }
       const L = langOf(ownLang()) || langOf(churchLang) || langs[0];
-      try { sections = await fetchStops(L); lang = L.code; applyDir(L); } catch (e) { if (L === langs[0]) throw e; sections = await fetchStops(langs[0]); lang = langs[0].code; applyDir(langs[0]); }
+      try { useStops(await fetchStops(L)); lang = L.code; applyDir(L); } catch (e) { if (L === langs[0]) throw e; useStops(await fetchStops(langs[0])); lang = langs[0].code; applyDir(langs[0]); }
       loadFailed = false; langBox();
     }
     catch (e) {   // first open with no internet: say so calmly and try again by itself
@@ -47,7 +53,7 @@
       $('jRow').hidden = true; $('jSayBox').hidden = true; setTimeout(load, 4000); return;
     }
     idx = Math.min(sections.length - 1, Math.max(0, +(sessionStorage.getItem('agiosStop') || 0)));
-    $('jDots').innerHTML = sections.map(() => '<i></i>').join('');
+    $('jDots').innerHTML = dotsHTML();
     render(false);
     if (pendingAuto) { pendingAuto = false; if (church() && onJourney()) { if (linked()) follow(); else if (!TEST_NO_MIC) startListening(); } }
   }
@@ -62,7 +68,7 @@
       $('jWho').textContent = who.length === 2 ? 'Kiro and Demi' : who[0] === 'kiro' ? 'Kiro' : 'Demi';
       tryText();
       $('jRow').hidden = true; $('jSayBox').hidden = true; $('jDyk').hidden = true; $('jDykCard').hidden = true;
-      [...$('jDots').children].forEach(d => d.className = '');
+      paintDots(); $('jStation').textContent = '';
       $('jPrevStop').hidden = $('jNextStop').hidden = true; if (window.AgiosFilm) AgiosFilm.stop(); $('jScene').innerHTML = ''; J.classList.remove('quiet', 'film');
       J.setAttribute('aria-label', 'Listening for the Liturgy'); nav();
       return;
@@ -87,10 +93,11 @@
     const say = s.say_it_with_me;
     $('jSayBox').hidden = !say;
     if (say) { $('jSay').textContent = say.text; $('jSound').textContent = say.sound ? 'Say: ' + say.sound + (say.meaning ? '  (' + say.meaning + ')' : '') : ''; $('jSound').hidden = !say.sound; }
-    [...$('jDots').children].forEach((d, i) => d.className = i < idx ? 'done' : i === idx ? 'now' : '');
+    paintDots(i => i < idx ? 'done' : i === idx ? 'now' : '');
+    const st = stationOf(idx); $('jStation').textContent = st ? 'Bus Stop ' + st.n + ': ' + st.name : '';
     $('jPrevStop').hidden = idx === 0; $('jNextStop').hidden = idx === sections.length - 1;
     nav();
-    $('journey').setAttribute('aria-label', 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + s.path_stop);
+    $('journey').setAttribute('aria-label', (st ? 'Bus stop ' + st.n + ', ' + st.name + '. ' : '') + 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + s.path_stop);
     sessionStorage.setItem('agiosStop', idx);
   }
 
@@ -138,7 +145,13 @@
   const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // One small line picture per stop, so a child can find a stop without reading. Objects only: no people, no holy figures.
   const ICON = {
+    ready: '<path d="M3.500 7h17v3.200a1.800 1.800 0 0 0 0 3.600V17h-17v-3.200a1.800 1.800 0 0 0 0-3.600z"/><path d="M14.500 7.500v1.500M14.500 11.250v1.500M14.500 15v1.500"/>',
+    vespers: '<path d="M15.500 4.500a7.500 7.500 0 1 0 4.500 12.500 6.300 6.300 0 0 1-4.500-12.500z"/>',
+    matins: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.200M12 18.800V21M3 12h2.200M18.800 12H21M5.600 5.600l1.600 1.600M16.800 16.800l1.600 1.600M5.600 18.400l1.600-1.600M16.800 7.200l1.600-1.600"/>',
+    hours: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.300 2.200"/>',
     offering: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+    procession: '<path d="M18.500 8.500A7.500 7.500 0 1 0 19.500 14"/><path d="M19 3.800v4.900h-4.900"/><circle cx="12" cy="12" r="2.500"/>',
+    gift_circle: '<path d="M12 15.800s-3.600-2.200-3.600-4.600a2 2 0 0 1 3.600-1.200 2 2 0 0 1 3.600 1.200c0 2.400-3.600 4.600-3.600 4.600z"/><path d="M4.800 11.500a7.200 7.200 0 0 1 12.300-5M19.200 12.500a7.200 7.200 0 0 1-12.300 5"/><path d="M17.400 3.200v3.500h-3.500M6.600 20.800v-3.500h3.500"/>',
     thanksgiving: '<path d="M12 4c-3 4-5 8-5 12l5 4 5-4c0-4-2-8-5-12z"/><path d="M12 4v16"/>',
     pauline: '<rect x="5" y="4.5" width="14" height="15" rx="2"/><path d="M8.5 9h7M8.5 12h7M8.5 15h4"/>',
     catholic: '<rect x="4" y="6.5" width="16" height="11" rx="2"/><path d="M4.5 8l7.5 5.5L19.5 8"/>',
@@ -150,6 +163,7 @@
     litanies: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c-3 2.500-3 13.500 0 16M12 4c3 2.500 3 13.500 0 16"/>',
     creed: '<path d="M12 3.500l7 2.500v5.500c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M12 8v7M9.200 10.500h5.600"/>',
     reconciliation: '<path d="M5 19c4-2 9-7 13-14"/><path d="M9 15.500c-2.500-.500-3.500-2-3.500-4 2 .200 3.500 1.500 3.500 4zM12.500 12c-2.300-.800-3-2.400-2.600-4.400 1.900.600 3 2.200 2.600 4.400zM11 15c.600 2.300 2.200 3.200 4.200 3-.400-1.900-1.900-3.200-4.200-3zM14.500 11c1 2.100 2.700 2.700 4.600 2.200-.700-1.800-2.400-2.800-4.600-2.200z"/>',
+    holy: '<path d="M12 10C10 5.500 6 4 2.500 5c1 4.500 4.500 7.500 9.500 7.500S20.500 9.500 21.500 5C18 4 14 5.500 12 10z"/><path d="M12 12.500v8M9 16.500h6"/>',
     anaphora: '<path d="M12 21s-6-3.800-6-7.800a3.400 3.400 0 0 1 6-2 3.400 3.400 0 0 1 6 2c0 4-6 7.800-6 7.800z"/><path d="M12 8V2.500M9.500 5L12 2.500 14.500 5"/>',
     institution: '<circle cx="7.500" cy="14" r="4.500"/><path d="M7.500 12v4M5.500 14h4M14 7h6.500c0 3.500-1.300 5.500-3.250 5.500S14 10.500 14 7zM17.250 12.500V18M15 18.500h4.500"/>',
     epiclesis: '<path d="M12 3v9M9 9.500l3 3 3-3M5 4l3 6M19 4l-3 6M6 19c2-2 10-2 12 0"/>',
@@ -157,12 +171,14 @@
     fraction: '<path d="M10.500 5a7 7 0 0 0 0 14l-1.500-3.500 1.500-2.200-1.500-3 1.500-2.300z"/><path d="M13.500 5a7 7 0 0 1 0 14l1.200-3.200-1.200-2.300 1.200-3z"/>',
     confession: '<path d="M12 3.500v17M6.500 9h11"/>',
     communion: '<path d="M6.500 4h11c0 5-2.200 8-5.500 8s-5.500-3-5.500-8zM12 12v6.500M8.500 20h7"/>',
-    dismissal: '<path d="M5 20V5a1 1 0 0 1 1-1h7.500v16M3.500 20h12M14 12h7M18.500 9.500L21 12l-2.500 2.500"/>'
+    water: '<path d="M12 3.500c-3.200 4.600-5.200 7.300-5.200 10.200a5.200 5.200 0 0 0 10.400 0c0-2.900-2-5.600-5.200-10.200z"/><path d="M9.800 14.500a2.300 2.300 0 0 0 2.200 2.200"/>',
+    dismissal: '<path d="M5 20V5a1 1 0 0 1 1-1h7.500v16M3.500 20h12M14 12h7M18.500 9.500L21 12l-2.500 2.500"/>',
+    light: '<path d="M12 2.800c-2 2.300-2 4.100 0 5.600 2-1.500 2-3.300 0-5.600z"/><rect x="8.500" y="10" width="7" height="10.500" rx="1.500"/><path d="M6 20.500h12"/>'
   };
   // A bigger moving picture of the same object beside the guide. Objects only: no people, no holy figures.
   // Calm in church (slow, small moves); a little more playful when practicing at home.
   // Holy moments (keep_still): no motion and no sparkles, only a soft steady glow.
-  const MOTION = { offering: 'bob', thanksgiving: 'flick', pauline: 'page', catholic: 'bob', acts: 'sail', synaxarion: 'page', trisagion: 'glow3',
+  const MOTION = { ready: 'bob', vespers: 'flick', matins: 'shine', hours: 'turn', procession: 'turn', gift_circle: 'turn', holy: 'glow3', water: 'bob', light: 'shine', offering: 'bob', thanksgiving: 'flick', pauline: 'page', catholic: 'bob', acts: 'sail', synaxarion: 'page', trisagion: 'glow3',
     gospel: 'glow', sermon: 'talk', litanies: 'turn', creed: 'shine', reconciliation: 'sway', anaphora: 'lift', institution: 'glow', epiclesis: 'glow',
     commemoration: 'flick', fraction: 'split', confession: 'glow', communion: 'glow', dismissal: 'exit' };
   const EXTRA = {
@@ -191,32 +207,59 @@
     for (let k = 1; k < w.length; k++) { const g = Math.abs(w.slice(0, k).join(' ').length - w.slice(k).join(' ').length); if (g < gap) { gap = g; best = k; } }
     return [w.slice(0, best).join(' '), w.slice(best).join(' ')];
   }
+  // The map is one road with 5 bus stops (the stations). Each bus stop has a sign with its number and name,
+  // and its small stops come after it as small circles with their pictures. The road snakes back and forth, one row
+  // per bus stop. Bus stop 4 (Lift Up Your Hearts) rides through the clouds: the road goes up.
   function buildMap() {
-    const land = innerWidth > innerHeight, cols = land ? 7 : 4, rows = Math.ceil(sections.length / cols);
-    const cw = land ? 106 : 98, rh = land ? 128 : 132, mx = 54, my = 74;
-    const W = mx * 2 + cw * (cols - 1), H = my + rh * (rows - 1) + 66;
-    const pts = sections.map((s, i) => { const r = Math.floor(i / cols), c = i % cols; return [mx + cw * (r % 2 ? cols - 1 - c : c), my + rh * r]; });
-    const all = [[pts[0][0] - 36, pts[0][1]]].concat(pts), len = [0];
-    for (let i = 1; i < all.length; i++) len.push(len[i - 1] + Math.hypot(all[i][0] - all[i - 1][0], all[i][1] - all[i - 1][1]));
-    const d = 'M' + all.map(p => p.join(' ')).join('L'), total = len[len.length - 1];
-    let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Journey map">' +
-      '<path d="' + d + '" class="m-base"/><path d="' + d + '" class="m-done" id="mDone" stroke-dasharray="0 ' + total + '"/><path d="' + d + '" class="m-dash"/>';
-    sections.forEach((s, i) => {
-      const t = twoLines(s.path_stop), up = i % cols === cols - 1 && i < sections.length - 1, right = Math.floor(i / cols) % 2 === 0;   // at a turn the road goes down, so the name sits above the road, beside the stop
-      h += '<g class="m-stop" data-i="' + i + '" transform="translate(' + pts[i][0] + ' ' + pts[i][1] + ')" role="button" aria-label="Stop ' + (i + 1) + ': ' + s.path_stop + '">' +
-        '<circle r="30" class="m-hit"/><circle r="19" class="m-dot"/>' +
-        (ICON[s.id] ? '<g class="m-ico" transform="translate(-11.4 -11.4) scale(0.95)">' + ICON[s.id] + '</g>' : '') +
-        '<circle cx="-16" cy="-16" r="8.500" class="m-badge"/><text class="m-num" x="-16" y="-12.200">' + (i + 1) + '</text>' +
-        t.map((line, k) => '<text class="m-name"' + (up ? ' x="' + (right ? -29 : 29) + '" style="text-anchor:' + (right ? 'end' : 'start') + '"' : '') + ' y="' + (up ? -29 - (t.length - 1 - k) * 13.5 : 38 + k * 13.5) + '">' + line.replace(/&/g, '&amp;') + '</text>').join('') + '</g>';
+    const land = innerWidth > innerHeight, n = sections.length;
+    let groups = stations.map(st => sections.map((s, i) => i).filter(i => sections[i].station === st.n)).filter(g => g.length);
+    if (!groups.length || groups.reduce((a, g) => a + g.length, 0) !== n) groups = [sections.map((s, i) => i)];   // no stations: one row
+    const W = land ? 780 : 400, mx = land ? 60 : 40, gap = land ? 64 : 50, rh = land ? 96 : 122, my = land ? 82 : 92, r0 = land ? 14 : 11.5;
+    const H = my + rh * (groups.length - 1) + 44;
+    const pts = [], signs = [], all = [], stopAt = [];
+    groups.forEach((g, r) => {
+      const fwd = r % 2 === 0, y = my + rh * r, sx = fwd ? mx : W - mx, x0 = fwd ? mx + gap : W - mx - gap, x1 = fwd ? W - mx : mx;
+      if (r === 0) all.push([sx + (fwd ? -34 : 34), y]);
+      signs.push({ x: sx, y, fwd, st: stations.find(x => x.n === sections[g[0]].station) || null, first: g[0], last: g[g.length - 1] });
+      all.push([sx, y]);
+      g.forEach((i, k) => { pts[i] = [g.length === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * k / (g.length - 1), y]; stopAt[i] = all.length; all.push(pts[i]); });
     });
-    h += '<g id="mMark"><circle r="23" class="m-ring"/><g id="mWho"></g></g></svg>';
+    const len = [0];
+    for (let i = 1; i < all.length; i++) len.push(len[i - 1] + Math.hypot(all[i][0] - all[i - 1][0], all[i][1] - all[i - 1][1]));
+    const sl = stopAt.map(k => len[k]), signL = []; signs.forEach(sg => { signL.push(len[stopAt[sg.first] - 1]); });
+    const d = 'M' + all.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), total = len[len.length - 1];
+    let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Journey map: a bus ride with ' + signs.length + ' bus stops">';
+    signs.forEach(sg => { if (sg.st && sg.st.id === 'faithful') {   // the road goes up into the sky
+      let c = '<g class="m-sky" aria-hidden="true"><rect x="' + (mx - 30) + '" y="' + (sg.y - 58) + '" width="' + (W - 2 * mx + 60) + '" height="96" rx="40" class="m-skyglow"/>';
+      for (let q = 0; q < (land ? 7 : 4); q++) { const cx = mx + 20 + (W - 2 * mx - 40) * (q + 0.5) / (land ? 7 : 4), cy = sg.y + (q % 2 ? 22 : -36);
+        c += '<g class="m-cloud" transform="translate(' + cx.toFixed(1) + ' ' + cy + ')"><ellipse rx="22" ry="8"/><ellipse cx="-9" cy="-5" rx="10" ry="8"/><ellipse cx="7" cy="-7" rx="12" ry="10"/></g>'; }
+      h += c + '</g>'; } });
+    h += '<path d="' + d + '" class="m-base"/><path d="' + d + '" class="m-done" id="mDone" stroke-dasharray="0 ' + total + '"/><path d="' + d + '" class="m-dash"/>';
+    signs.forEach((sg, r) => {
+      const name = sg.st ? sg.st.name : 'Our journey', num = sg.st ? sg.st.n : r + 1, tx = sg.fwd ? 20 : -20;
+      h += '<g class="m-sign" data-i="' + sg.first + '" data-last="' + sg.last + '" transform="translate(' + sg.x + ' ' + sg.y + ')" role="button" aria-label="Bus stop ' + num + ': ' + name + '">' +
+        '<circle r="30" class="m-hit"/><path d="M0 0V-34" class="m-pole"/><rect x="-15" y="-62" width="30" height="30" rx="8" class="m-board"/>' +
+        '<text class="m-snum" y="-40.500">' + num + '</text><circle r="9" class="m-sdot"/>' +
+        '<text class="m-sname" x="' + tx + '" y="-44" style="text-anchor:' + (sg.fwd ? 'start' : 'end') + '">' + name.replace(/&/g, '&amp;') + '</text></g>';
+    });
+    sections.forEach((s, i) => {
+      h += '<g class="m-stop" data-i="' + i + '" transform="translate(' + pts[i][0].toFixed(1) + ' ' + pts[i][1] + ')" role="button" aria-label="Stop ' + (i + 1) + ': ' + s.path_stop + '">' +
+        '<circle r="' + (r0 + 5) + '" class="m-hit"/><circle r="' + r0 + '" class="m-dot"/>' +
+        (ICON[s.id] ? '<g class="m-ico" transform="translate(' + (-r0 * 0.75).toFixed(2) + ' ' + (-r0 * 0.75).toFixed(2) + ') scale(' + (r0 * 0.0625).toFixed(3) + ')">' + ICON[s.id] + '</g>' : '') + '</g>';
+    });
+    h += '<g id="mMark"><circle r="26" class="m-ring"/><g id="mWho"></g></g></svg>';
     $('mRoad').innerHTML = h;
-    geo = { len, total, land, W, H, pts, base: $('mRoad').querySelector('.m-base'), svg: $('mRoad').querySelector('svg') };
-    $('mRoad').querySelectorAll('.m-stop').forEach(g => g.addEventListener('click', () => { if ($('jMap').classList.contains('jump')) { closeMap(); manual(+g.dataset.i); } }));
+    geo = { sl, signL, total, land, W, H, pts, at: i => i < 0 ? 0 : sl[i], base: $('mRoad').querySelector('.m-base'), svg: $('mRoad').querySelector('svg') };
+    $('mRoad').querySelectorAll('.m-stop, .m-sign').forEach(g => g.addEventListener('click', () => { if ($('jMap').classList.contains('jump')) { closeMap(); manual(+g.dataset.i); } }));
   }
+  // The marker is the bus: the guide looks out of the front window.
   function mapWho(i) {
     const mode = window.AgiosGuide.get().mode, who = mode === 'kiro' ? 'kiro' : mode === 'demi' ? 'demi' : (i < 0 || i % 2 === 0) ? 'kiro' : 'demi';
-    $('mWho').innerHTML = window.AgiosGuide.draw(who, 'listen').replace('<svg class="guide"', '<svg x="-21" y="-66" width="42" height="63" class="guide"');
+    const face = window.AgiosGuide.draw(who, 'listen').replace('<svg class="guide"', '<svg x="-28.500" y="-29" width="34" height="51" class="guide"');
+    $('mWho').innerHTML = '<g class="m-bus" transform="translate(0 -15)"><rect x="-27" y="-30" width="54" height="27" rx="8" class="bus-body"/>' +
+      '<rect x="-22" y="-26" width="21" height="13" rx="3" class="bus-win"/><rect x="3" y="-26" width="9" height="13" rx="2.500" class="bus-win"/><rect x="14" y="-26" width="8" height="13" rx="2.500" class="bus-win"/>' +
+      '<clipPath id="mBusWin"><rect x="-22" y="-26" width="21" height="13" rx="3"/></clipPath><g clip-path="url(#mBusWin)">' + face + '</g>' +
+      '<rect x="-27" y="-9" width="54" height="4" class="bus-stripe"/><circle cx="-15" cy="-3" r="5" class="bus-wheel"/><circle cx="15" cy="-3" r="5" class="bus-wheel"/></g>';
   }
   // paint the map with the marker L units along the road; "at" is the stop we are standing on (or -1)
   function mapPaint(L, at) {
@@ -224,14 +267,15 @@
     const p = geo.base.getPointAtLength(L);
     $('mMark').setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
     $('mDone').setAttribute('stroke-dasharray', L.toFixed(1) + ' ' + geo.total);
-    $('mRoad').querySelectorAll('.m-stop').forEach((g, i) => { g.setAttribute('class', 'm-stop' + (i === at ? ' now' : geo.len[i + 1] <= L + 0.5 ? ' done' : '')); });
+    $('mRoad').querySelectorAll('.m-stop').forEach((g, i) => { g.setAttribute('class', 'm-stop' + (i === at ? ' now' : geo.sl[i] <= L + 0.5 ? ' done' : '')); });
+    $('mRoad').querySelectorAll('.m-sign').forEach((g, r) => { const here = at >= +g.dataset.i && at <= +g.dataset.last; g.setAttribute('class', 'm-sign' + (here ? ' now' : geo.signL[r] <= L + 0.5 ? ' done' : '')); });
   }
   function openMap(allowJump) {
     const M = $('jMap'); mapTok++; if (allowJump !== true && allowJump !== false) allowJump = M.classList.contains('jump') && !M.hidden;   // (a resize keeps what it was)
     if (!geo || geo.land !== (innerWidth > innerHeight)) buildMap();
     M.className = 'j-map open' + (allowJump || !busyListening() ? ' jump' : ''); M.hidden = false;
-    $('mTitle').textContent = 'Our journey'; mapWho(waiting ? -1 : idx); cam(0, 0, geo.W, geo.H); M.style.opacity = '';
-    mapPaint(waiting ? 0 : geo.len[idx + 1], waiting ? -1 : idx);
+    $('mTitle').textContent = 'Our bus ride'; mapWho(waiting ? -1 : idx); cam(0, 0, geo.W, geo.H); M.style.opacity = '';
+    mapPaint(waiting ? 0 : geo.at(idx), waiting ? -1 : idx);
   }
   function closeMap() { mapTok++; const M = $('jMap'); M.hidden = true; M.className = 'j-map'; M.style.opacity = ''; }
   function cam(x, y, w, h) { if (geo && geo.svg) geo.svg.setAttribute('viewBox', x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1)); }
@@ -241,10 +285,10 @@
   function travel(from, to, after, intro) {
     const M = $('jMap'), tok = ++mapTok, wasShown = !M.hidden && M.classList.contains('auto');
     if (!geo || geo.land !== (innerWidth > innerHeight)) buildMap();
-    const L0 = wasShown ? mapL : geo.len[from + 1], L1 = geo.len[to + 1], steps = Math.abs(to - from);
+    const L0 = wasShown ? mapL : geo.at(from), L1 = geo.at(to), steps = Math.abs(to - from);
     const calm = church(), dur = Math.max(650, Math.min(1500, 430 + steps * 110)) * (calm ? 1.15 : 1), hold = intro ? 700 : 250, zoom = calm ? 1000 : 850;
     M.className = 'j-map auto'; M.style.opacity = ''; M.hidden = false; cam(0, 0, geo.W, geo.H);
-    $('mTitle').textContent = intro ? 'Our journey' : sections[to].path_stop; mapWho(to); mapPaint(L0, -1);
+    $('mTitle').textContent = intro ? 'Our bus ride' : sections[to].path_stop; mapWho(to); mapPaint(L0, -1);
     const t0 = performance.now() + hold;
     (function walk(now) {
       if (tok !== mapTok) return;
@@ -309,11 +353,20 @@
   }
   const baseNote = 'Test version. Words are drafts, not yet approved by Abouna.';
 
+  // The listener only follows stops that have hearing phrases (cues). Stops with none (getting ready, the thinking
+  // stops) are skipped by the hearing and reached with Next. Indexes going in and out are the journey's own.
+  function makeTracker(cueMap, config) {
+    const heard = sections.map((s, i) => i).filter(i => (cueMap[sections[i].id] || []).length);
+    const t = window.AgiosTracker.create({ order: heard.map(i => sections[i].id), cues: cueMap, config });
+    const out = r => { if (r && r.section) r.index = sections.findIndex(s => s.id === r.section); return r; };
+    return { feed: (text, at) => out(t.feed(text, at)), jump: (i, at) => { let k = -1; heard.forEach((h, j) => { if (h <= i) k = j; }); t.jump(k, at); return i; },
+      log: t.log, get index() { return t.index < 0 ? -1 : heard[t.index]; }, get section() { return t.section; } };
+  }
   // Pretend liturgy: plays a made-up transcript through the real listener logic.
   async function demo() {
     if (demoTimer) { clearInterval(demoTimer); demoTimer = null; $('jDemo').textContent = 'Pretend'; note(baseNote); return; }
     const [cues, lines] = await Promise.all([fetch('../listener/cues.json').then(r => r.json()), fetch('../listener/demo_transcript.json').then(r => r.json())]);
-    tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: cues.cues });
+    tracker = makeTracker(cues.cues);
     if (window.AgiosListen.on) stopListening();
     idx = 0; waiting = false; render(false); let k = 0; $('jDemo').textContent = 'Stop pretend';
     demoTimer = setInterval(() => {
@@ -335,7 +388,7 @@
     if (demoTimer) demo();
     try {
       const cues = await fetch('../listener/cues.json').then(r => r.json());
-      tracker = window.AgiosTracker.create({ order: sections.map(s => s.id), cues: withArabic(cues), config: { locate: true, farSkip: true, skipThreshold: 0.85, notForLocating: cues.not_for_locating || [] } });
+      tracker = makeTracker(withArabic(cues), { locate: true, farSkip: true, skipThreshold: 0.85, notForLocating: cues.not_for_locating || [] });
       if (!keep) { waiting = true; needTap = false; trying = { phase: 'ready', pct: '', heard: '', pieces: 0, since: 0 }; $('journey').classList.add('mic'); }
       render(false); $('jListen').textContent = 'Stop listening';
       await L.start({
