@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.37">
+<meta name="build" content="agios-web-0.38">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -186,7 +186,7 @@ button { font-family: inherit; }
   <div class="j-map" id="jMap" hidden>
     <h3 class="m-title" id="mTitle"></h3>
     <div class="m-road" id="mRoad"></div>
-    <div class="m-foot"><p class="m-hint">Tap a stop to ride there</p><button type="button" class="m-close" id="mClose">Back to the stop</button></div>
+    <div class="m-foot"><p class="m-hint">Tap a stop to see its name</p><div class="m-pick"><b id="mPickName" aria-live="polite"></b><button type="button" class="m-go" id="mGo">Ride there</button></div><button type="button" class="m-close" id="mClose">Back to the stop</button></div>
   </div>
   <footer class="j-nav" id="jNav">
     <button type="button" class="n-arrow" id="jBack" aria-label="Back one stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

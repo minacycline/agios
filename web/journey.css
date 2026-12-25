@@ -391,3 +391,12 @@ html.tv .j-lock { opacity: 0; }
 @media (orientation: portrait) and (max-height: 760px) { .n-next { min-height: 54px; font-size: 22px; } .pose-chip { font-size: 12px; margin-top: -2px; } .pose-chip svg { width: 20px; height: 20px; } }
 @media (orientation: portrait) and (max-height: 600px) { .n-next { min-height: 48px; font-size: 20px; } .j-prog { margin-top: 2px; } }
 @media (orientation: landscape) and (max-height: 420px) { .n-next { min-height: 44px; font-size: 18px; } .j-prog { margin-top: 2px; } }
+/* 0.38: the tapped stop's name, then Ride there */
+.m-pick { display: none; }
+.j-map.open.jump.picked .m-foot { grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 6px 10px; }
+.j-map.open.jump.picked .m-pick { display: contents; } .j-map.open.jump.picked .m-hint { display: none; }
+.j-map.picked .m-pick b { grid-column: 1 / -1; }
+.m-pick b { font-size: clamp(18px, 3vmin, 24px); font-weight: 900; color: var(--gold); text-align: center; }
+.m-go { min-height: 50px; padding: 0 24px; border: 0; border-radius: 25px; background: var(--gold); color: var(--ink); font: 900 20px var(--font); box-shadow: 0 4px 0 var(--gold-deep); touch-action: manipulation; }
+.j-map.picked .m-close { min-height: 50px; padding: 0 16px; background: var(--navy-2); color: var(--white); border: 2px solid var(--path); font-size: 16px; }
+.m-stop.pick .m-dot { stroke: var(--gold); stroke-width: 6; }

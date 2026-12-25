@@ -259,13 +259,16 @@
     const land = innerWidth > innerHeight, n = sections.length;
     let groups = stations.map(st => sections.map((s, i) => i).filter(i => sections[i].station === st.n)).filter(g => g.length);
     if (!groups.length || groups.reduce((a, g) => a + g.length, 0) !== n) groups = [sections.map((s, i) => i)];   // no stations: one row
-    const W = land ? 780 : 400, mx = land ? 60 : 40, gap = land ? 64 : 50, rh = land ? 96 : 122, my = land ? 82 : 92, r0 = land ? 14 : 11.5;
-    const H = my + rh * (groups.length - 1) + 44;
+    // Upright phone: a bus stop with more than 7 small stops takes two rows of the road, so every stop is wide enough for a finger (Mina, 2026-12-24).
+    const rows = []; groups.forEach(g => { const parts = !land && g.length > 7 ? [g.slice(0, Math.ceil(g.length / 2)), g.slice(Math.ceil(g.length / 2))] : [g];
+      parts.forEach((p, k) => rows.push({ g: p, head: k === 0, all: g, n: parts.length })); });
+    const W = land ? 780 : 400, mx = land ? 60 : 40, gap = land ? 64 : 50, rh = land ? 96 : rows.length > 5 ? 104 : 122, my = land ? 82 : 92, r0 = land ? 14 : 11.5;
+    const H = my + rh * (rows.length - 1) + 44;
     const pts = [], signs = [], all = [], stopAt = [], hitW = [];   // hitW: how wide a finger target each stop gets (as wide as the road allows)
-    groups.forEach((g, r) => {
-      const fwd = r % 2 === 0, y = my + rh * r, sx = fwd ? mx : W - mx, x0 = fwd ? mx + gap : W - mx - gap, x1 = fwd ? W - mx : mx;
+    rows.forEach((row, r) => {
+      const g = row.g, fwd = r % 2 === 0, y = my + rh * r, sx = fwd ? mx : W - mx, x0 = fwd ? mx + gap : W - mx - gap, x1 = fwd ? W - mx : mx;
       if (r === 0) all.push([sx + (fwd ? -34 : 34), y]);
-      signs.push({ x: sx, y, fwd, st: stations.find(x => x.n === sections[g[0]].station) || null, first: g[0], last: g[g.length - 1] });
+      if (row.head) signs.push({ x: sx, y, fwd, st: stations.find(x => x.n === sections[g[0]].station) || null, first: row.all[0], last: row.all[row.all.length - 1], rows: row.n });
       all.push([sx, y]);
       g.forEach((i, k) => { pts[i] = [g.length === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * k / (g.length - 1), y]; hitW[i] = g.length === 1 ? 60 : Math.min(60, Math.abs(x1 - x0) / (g.length - 1)); stopAt[i] = all.length; all.push(pts[i]); });
     });
@@ -275,7 +278,7 @@
     const d = 'M' + all.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), total = len[len.length - 1];
     let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Journey map: a bus ride with ' + signs.length + ' bus stops">';
     signs.forEach(sg => { if (sg.st && sg.st.id === 'faithful') {   // the road goes up into the sky
-      let c = '<g class="m-sky" aria-hidden="true"><rect x="' + (mx - 30) + '" y="' + (sg.y - 58) + '" width="' + (W - 2 * mx + 60) + '" height="96" rx="40" class="m-skyglow"/>';
+      let c = '<g class="m-sky" aria-hidden="true"><rect x="' + (mx - 30) + '" y="' + (sg.y - 58) + '" width="' + (W - 2 * mx + 60) + '" height="' + (96 + rh * ((sg.rows || 1) - 1)) + '" rx="40" class="m-skyglow"/>';
       for (let q = 0; q < (land ? 7 : 4); q++) { const cx = mx + 20 + (W - 2 * mx - 40) * (q + 0.5) / (land ? 7 : 4), cy = sg.y + (q % 2 ? 22 : -36);
         c += '<g class="m-cloud" transform="translate(' + cx.toFixed(1) + ' ' + cy + ')"><ellipse rx="22" ry="8"/><ellipse cx="-9" cy="-5" rx="10" ry="8"/><ellipse cx="7" cy="-7" rx="12" ry="10"/></g>'; }
       h += c + '</g>'; } });
@@ -295,9 +298,18 @@
     h += '<g id="mMark"><circle r="26" class="m-ring"/><g id="mWho"></g></g></svg>';
     $('mRoad').innerHTML = h;
     geo = { sl, signL, total, land, W, H, pts, at: i => i < 0 ? 0 : sl[i], base: $('mRoad').querySelector('.m-base'), svg: $('mRoad').querySelector('svg') };
-    $('mRoad').querySelectorAll('.m-stop, .m-sign').forEach(g => g.addEventListener('click', () => { if ($('jMap').classList.contains('jump')) { closeMap(); manual(+g.dataset.i); } }));
+    $('mRoad').querySelectorAll('.m-stop, .m-sign').forEach(g => g.addEventListener('click', () => mapPick(+g.dataset.i)));
   }
   // The marker is the bus: the guide looks out of the front window.
+  // Tapping a stop on the map shows its name first; "Ride there" (or a second tap on the same stop) goes.
+  let pick = -1;
+  function mapPick(i) {
+    const M = $('jMap'); if (!M.classList.contains('jump') || !sections[i]) return;
+    if (pick === i) return mapGo();
+    pick = i; $('mRoad').querySelectorAll('.m-stop').forEach((g, k) => g.classList.toggle('pick', k === i));
+    $('mPickName').textContent = (i + 1) + '. ' + sections[i].path_stop; M.classList.add('picked');
+  }
+  function mapGo() { const i = pick; pick = -1; if (i < 0 || !$('jMap').classList.contains('jump')) return; closeMap(); manual(i); }
   function mapWho(i) {
     const mode = window.AgiosGuide.get().mode, who = mode === 'kiro' ? 'kiro' : mode === 'demi' ? 'demi' : (i < 0 || i % 2 === 0) ? 'kiro' : 'demi';
     const face = window.AgiosGuide.draw(who, 'listen').replace('<svg class="guide"', '<svg x="-28.500" y="-29" width="34" height="51" class="guide"');
@@ -316,7 +328,7 @@
     $('mRoad').querySelectorAll('.m-sign').forEach((g, r) => { const here = at >= +g.dataset.i && at <= +g.dataset.last; g.setAttribute('class', 'm-sign' + (here ? ' now' : geo.signL[r] <= L + 0.5 ? ' done' : '')); });
   }
   function openMap(allowJump) {
-    const M = $('jMap'); mapTok++; if (allowJump !== true && allowJump !== false) allowJump = M.classList.contains('jump') && !M.hidden;   // (a resize keeps what it was)
+    const M = $('jMap'); mapTok++; pick = -1; if (allowJump !== true && allowJump !== false) allowJump = M.classList.contains('jump') && !M.hidden;   // (a resize keeps what it was)
     if (!geo || geo.land !== (innerWidth > innerHeight)) buildMap();
     M.className = 'j-map open' + (allowJump || !busyListening() ? ' jump' : ''); M.hidden = false;
     $('mTitle').textContent = 'Our bus ride'; mapWho(waiting ? -1 : idx); cam(0, 0, geo.W, geo.H); M.style.opacity = '';
@@ -591,7 +603,7 @@
     $('sGuide').addEventListener('click', () => { window.AgiosGrown.close(); window.AgiosGuide.edit(); });
     $('jDemo').addEventListener('click', demo); $('jDemo').hidden = !/[?&]test=1/.test(location.search);
     $('jReport').addEventListener('click', openReport); $('rCopy').addEventListener('click', copyReport); $('rClose').addEventListener('click', () => { $('report').hidden = true; });
-    $('jMapBtn').addEventListener('click', () => openMap(false)); $('mClose').addEventListener('click', closeMap);
+    $('jMapBtn').addEventListener('click', () => openMap(false)); $('mClose').addEventListener('click', closeMap); $('mGo').addEventListener('click', mapGo);
     addEventListener('resize', () => { if (!$('jMap').hidden && $('jMap').classList.contains('open')) openMap(); });
     $('jListen').addEventListener('click', () => { if (window.AgiosListen.on || starting) stopListening(); else { restarts = 0; window.AgiosListen.prime(); startListening(); } });
     note(baseNote); load();
