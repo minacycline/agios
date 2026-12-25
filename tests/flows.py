@@ -30,8 +30,8 @@ try:
     pg.set_viewport_size({'width': 393, 'height': 852})
     # map: open, tap stop (allowed at home)
     pg.click('#jMapBtn'); pg.wait_for_timeout(300); ok('map opens', pg.evaluate(J)['map'])
-    pg.evaluate("document.querySelector('.m-stop[data-i=\"15\"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))"); pg.wait_for_timeout(2600); s = pg.evaluate(J)
-    ok('home: tapping a stop on the map goes there', s['idx'] == 15, s)
+    pg.evaluate("document.querySelector('.m-stop[data-i=\"15\"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))"); pg.wait_for_timeout(200); named = pg.inner_text('#mPickName'); pg.click('#mGo'); pg.wait_for_timeout(2600); s = pg.evaluate(J)
+    ok('home: tapping a stop on the map shows its name, Ride there goes there', s['idx'] == 15 and named.startswith('16. '), [s, named])
     # last stop: The end
     pg.evaluate("AgiosJourney.manual(" + str(N - 1) + ")"); pg.wait_for_timeout(2600); s = pg.evaluate(J)
     ok('last stop shows The end, Next is off', s['fin'] and pg.evaluate("document.getElementById('jNext').disabled"), s)
@@ -59,7 +59,7 @@ try:
     pin('9999'); ok('wrong PIN is refused', 'not the PIN' in pg.inner_text('#gpHint') and pg.evaluate("document.getElementById('gpPanel').hidden"))
     pin('1234'); ok('right PIN opens', pg.evaluate("!document.getElementById('gpPanel').hidden"))
     pg.click('#sJump'); pg.wait_for_timeout(300); ok('Jump opens the map', pg.evaluate(J)['map'])
-    pg.evaluate("document.querySelector('.m-stop[data-i=\"4\"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))"); pg.wait_for_timeout(2500); ok('servant jump goes to the tapped stop', pg.evaluate('AgiosJourney.idx') == 4)
+    pg.evaluate("document.querySelector('.m-stop[data-i=\"4\"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))"); pg.wait_for_timeout(200); pg.click('#mGo'); pg.wait_for_timeout(2500); ok('servant jump goes to the tapped stop', pg.evaluate('AgiosJourney.idx') == 4)
     pg.click('#jLock'); pg.wait_for_timeout(200); pin('1234'); pg.click('#sFinish'); pg.wait_for_timeout(300); ok('servant can go to the end screen', pg.evaluate('location.hash') == '#end')
     pg.evaluate("location.hash=''"); pg.wait_for_timeout(300)
     # ---- 3. church mode: mic ok, hearing library cannot load here ----
@@ -69,7 +69,7 @@ try:
     ok('church: starts in the listening look, no arrows', s['waiting'] and not s['nav'] and 'mic' in s['hand'], s)
     pg.click('#jMapBtn'); pg.wait_for_timeout(300)
     pg.evaluate("document.querySelector('.m-stop[data-i=\"6\"]').dispatchEvent(new MouseEvent('click', {bubbles: true}))"); pg.wait_for_timeout(600); s = pg.evaluate(J)
-    ok('church: a child tapping the map does NOT move the journey while it listens', s['waiting'] and s['map'] and s['idx'] != 6, s)
+    ok('church: a child tapping the map does NOT move the journey while it listens', s['waiting'] and s['map'] and s['idx'] != 6 and not pg.evaluate("document.getElementById('jMap').classList.contains('picked')"), s)
     pg.evaluate("AgiosJourney.closeMap()")
     for _ in range(40):
       pg.wait_for_timeout(500); s = pg.evaluate(J)
