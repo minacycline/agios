@@ -24,7 +24,7 @@ try:
     pg.goto('http://localhost:8790/'); pg.wait_for_timeout(2000)
     ok('OFFLINE: the front link still opens the app', pg.url.endswith('/web/') and pg.evaluate("!!document.getElementById('go')"), pg.url)
     pg.click('#goHome'); pg.evaluate("location.hash === '#guide' && document.getElementById('gGo').click()"); pg.wait_for_timeout(1200)
-    ok('OFFLINE: practice journey loads its ' + str(N) + ' stops', pg.evaluate("AgiosJourney.sections.length") == N and 'Ticket' in pg.inner_text('#jName'), pg.inner_text('#jName'))
+    ok('OFFLINE: practice journey loads its ' + str(N) + ' stops', pg.evaluate("AgiosJourney.sections.length") == N and 'Why We Come' in pg.inner_text('#jName'), pg.inner_text('#jName'))
     pg.click('#jNext'); pg.wait_for_timeout(2400); ok('OFFLINE: arrows move', pg.evaluate("AgiosJourney.idx") == 1)
     pg.click('#jMapBtn'); pg.wait_for_timeout(300); ok('OFFLINE: map opens with ' + str(N) + ' stops', pg.evaluate("document.querySelectorAll('.m-stop').length") == N); pg.evaluate("AgiosJourney.closeMap()")
     pg.reload(); pg.wait_for_timeout(1500); ok('OFFLINE: reload keeps the place', pg.evaluate("AgiosJourney.idx") == 1 and pg.evaluate("location.hash") == '#journey')

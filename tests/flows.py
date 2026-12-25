@@ -87,7 +87,7 @@ try:
     pg2.route('**/content/sections.json', blk)
     pg2.goto(U + '&nomic=1#journey'); pg2.wait_for_timeout(700)
     ok('content missing: calm message or kept copy, no crash', ('I need the internet one time' in pg2.inner_text('#jLine') or pg2.evaluate('AgiosJourney.sections.length') == N) and not errs2, errs2)
-    pg2.wait_for_timeout(4800); ok('content comes back by itself', pg2.evaluate("AgiosJourney.sections.length") == N and 'Ticket' in pg2.inner_text('#jName'))
+    pg2.wait_for_timeout(4800); ok('content comes back by itself', pg2.evaluate("AgiosJourney.sections.length") == N and 'Why We Come' in pg2.inner_text('#jName'))
     # ---- guide: change in Settings, reset forgets ----
     pg3 = ctx.new_page(); errs3 = []; pg3.on('pageerror', lambda e: errs3.append(str(e)))
     pg3.goto(U + '&nomic=1'); pg3.wait_for_timeout(400); pg3.click('#goHome'); pg3.wait_for_timeout(300)
