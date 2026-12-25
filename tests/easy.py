@@ -60,6 +60,30 @@ try:
     ok('tall phone: the empty room is used for bigger words, picture not smaller', pg.evaluate("(()=>{const J=document.getElementById('journey');const f=J.querySelector('.fm-frame').getBoundingClientRect();return J.classList.contains('roomy') && parseFloat(getComputedStyle(document.getElementById('jLine')).fontSize) >= 20 && f.width > 330})()"))
     pg.evaluate(f'AgiosJourney.manual({N - 1})'); pg.wait_for_timeout(3300)
     ok('last stop: "The end" takes the place of Next', pg.evaluate("document.getElementById('jNext').hidden && !document.getElementById('jFinish').hidden"))
+    # 0.39: short screens. The map keeps finger sized stops and scrolls instead of shrinking.
+    for vw, vh in ((844, 340), (667, 331), (375, 553)):
+      m = b.new_page(viewport={'width': vw, 'height': vh}, has_touch=True); m.on('pageerror', lambda e: errs.append(str(e))); m.add_init_script(SAY)
+      m.goto('http://localhost:8791/web/index.html'); m.evaluate("localStorage.setItem('agiosGuideSet','1'); localStorage.setItem('agiosAsked','1')"); m.click('#goHome'); m.wait_for_timeout(4500)
+      m.evaluate('AgiosJourney.manual(27)'); m.wait_for_timeout(3300); m.click('#jMapBtn'); m.wait_for_timeout(600)
+      hit = m.evaluate("[...document.querySelectorAll('#mRoad .m-stop')].map(g=>{const r=g.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)]})")
+      low = [min(w for w, h in hit), min(h for w, h in hit)]
+      ok(f'{vw}x{vh}: every map stop is at least 40 px wide and 44 px tall', low[0] >= 40 and low[1] >= 44, low)
+      SEE = "(i=>{const r=document.querySelectorAll('#mRoad .m-stop')[i].getBoundingClientRect(), v=document.getElementById('mRoad').getBoundingClientRect();return r.top+r.height/2>v.top && r.top+r.height/2<v.bottom})"
+      ok(f'{vw}x{vh}: the map opens scrolled to where you are', m.evaluate(SEE + '(27)'))
+      sc = m.evaluate("(()=>{const e=document.getElementById('mRoad');const a=getComputedStyle(e).overflowY;e.scrollTop=0;return [a, e.scrollHeight-e.clientHeight, e.scrollWidth-e.clientWidth]})()")
+      ok(f'{vw}x{vh}: it scrolls up and down, never sideways', sc[0] == 'auto' and sc[1] > 0 and sc[2] <= 0, sc)
+      pt = m.evaluate("(()=>{const r=document.querySelectorAll('#mRoad .m-stop')[2].getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()"); m.mouse.click(pt[0], pt[1]); m.wait_for_timeout(300)
+      ok(f'{vw}x{vh}: the tapped stop, its name and Ride there are all on screen', m.evaluate(SEE + '(2)') and m.inner_text('#mPickName').startswith('3. ') and m.evaluate("(()=>{const g=document.getElementById('mGo').getBoundingClientRect(), c=document.getElementById('mClose').getBoundingClientRect();return g.height>=44 && g.bottom<=innerHeight && c.bottom<=innerHeight && g.top>=document.getElementById('mRoad').getBoundingClientRect().bottom-1})()"))
+      m.click('#mGo'); m.wait_for_timeout(3600); ok(f'{vw}x{vh}: and it rides there', m.evaluate('AgiosJourney.idx') == 2)
+      m.click('#jMapBtn'); m.wait_for_timeout(600); m.evaluate("document.getElementById('mRoad').scrollTop = 0")
+      box = m.evaluate("(()=>{const r=document.getElementById('mRoad').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height*0.75]})()")
+      cdp = m.context.new_cdp_session(m)
+      def touch(t, y=0): cdp.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': [] if t == 'touchEnd' else [{'x': box[0], 'y': y}]})
+      touch('touchStart', box[1])
+      for k in range(1, 13): touch('touchMove', box[1] - k * 10); m.wait_for_timeout(30)
+      touch('touchEnd'); m.wait_for_timeout(600)
+      ok(f'{vw}x{vh}: a finger swipe scrolls the map and does not pick a stop', m.evaluate("document.getElementById('mRoad').scrollTop") > 20 and not m.evaluate("document.getElementById('jMap').classList.contains('picked')"), m.evaluate("document.getElementById('mRoad').scrollTop"))
+      m.close()
     # church: calm, no reading
     ch = b.new_page(viewport={'width': 1180, 'height': 820}); ch.on('pageerror', lambda e: errs.append(str(e))); ch.add_init_script(SAY)
     ch.goto('http://localhost:8791/web/index.html'); ch.evaluate("localStorage.setItem('agiosGuideSet','1'); localStorage.setItem('agiosAsked','1')"); ch.click('#go'); ch.wait_for_timeout(5000)
