@@ -168,6 +168,36 @@
    "where": "Did you know card",
    "text": "OK",
    "approval": "DRAFT"
+  },
+  {
+   "id": "next_button",
+   "where": "Journey: the wide button",
+   "text": "Next",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "stop_count",
+   "where": "Journey: under the stop name",
+   "text": "Stop 3 of 30",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "posture_words",
+   "where": "Journey: Your turn card",
+   "text": "Stand / Sit / Kneel / Bow",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "map_hint",
+   "where": "Map (practice at home)",
+   "text": "Tap a stop to ride there",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "read_button",
+   "where": "Journey: speaker button (practice at home), read aloud as labels",
+   "text": "Read to me. Look up. Your turn. Think about. Say it with me.",
+   "approval": "DRAFT"
   }
  ]
 }
