@@ -31,7 +31,7 @@ Live test link: https://minacycline.github.io/agios/
 
 ## Where things stand (2026-12-02, version 0.19, a test version)
 
-Built: start screen, pick your guide, the journey as a bus ride (5 bus stops, 29 small stops, see BUILD.md 2026-12-09), listening on the device (English, spoken parts), practice at home, a grown-up area behind one PIN (servant controls and Parents' page), a wheelchair option for both guides, a Dim look, end screen, works offline after the first open.
+Built: start screen, pick your guide, the journey as a bus ride (5 bus stops, 30 small stops, see BUILD.md 2026-12-09 and 2026-12-24), listening on the device (English, spoken parts), practice at home, a grown-up area behind one PIN (servant controls and Parents' page), a wheelchair option for both guides, a Dim look, end screen, works offline after the first open.
 
 Not built yet: voice, seasonal changes, saints' stories and Saturday preview, the guides' one-time hello lines, shared control of many devices.
 
