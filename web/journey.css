@@ -4,11 +4,14 @@
   grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: 1fr; gap: 10px; }
 .j-top { text-align: center; }
 .j-name { margin: 0; font-size: clamp(24px, 4.4vmin, 40px); font-weight: 900; color: var(--gold); line-height: 1.1; text-wrap: balance; }
-.j-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: min(5px, .8vw); margin-top: 8px; min-width: 0; }
-.j-dots i { width: min(9px, 1.9vw); height: min(9px, 1.9vw); flex: none; border-radius: 50%; background: var(--path); transition: background .22s ease, transform .22s ease; }
+.j-prog { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; min-width: 0; }
+.j-dots { display: flex; flex: 1 1 0; max-width: 460px; gap: 5px; min-width: 0; }
+.j-dots .seg { display: flex; flex: 1 1 0; height: 10px; border-radius: 5px; overflow: hidden; background: var(--path); }
+.j-dots i { flex: 1 1 0; height: 100%; transition: background .22s ease; }
 .j-dots i.done { background: #8E9BC9; }
-.j-dots i.now { background: var(--gold); transform: scale(1.35); }
-.j-dots i.gap { margin-left: min(9px, 1.6vw); }
+.j-dots i.now { background: var(--gold); }
+.j-count { margin: 0; flex: none; font-size: clamp(14px, 2.2vmin, 19px); font-weight: 900; color: #A9B4DA; white-space: nowrap; }
+.j-count:empty { display: none; }
 .j-top { min-width: 0; }
 /* Which bus stop we are at, small above the stop name */
 .j-station { margin: 0 0 2px; padding: 0 58px; font-size: clamp(14px, 2.2vmin, 19px); font-weight: 900; letter-spacing: .02em; color: #A9B4DA; line-height: 1.2; }
@@ -279,14 +282,14 @@
 
 /* ---------- iPhone fit (Mina, 2026-12-03: "too big for iPhone"). Safari's bars leave much less height than the screen. ---------- */
 @media (orientation: portrait) and (max-height: 760px) {
-  .journey { gap: 6px; } .j-name { font-size: 22px; min-height: 44px; padding: 0 50px; } .j-dots { margin-top: 4px; } .j-dots i { width: 7px; height: 7px; }
+  .journey { gap: 6px; } .j-name { font-size: 22px; min-height: 44px; padding: 0 50px; } .j-prog { margin-top: 4px; } .j-dots .seg { height: 8px; } .j-count { font-size: 13px; }
   .j-mapbtn, .j-lock { width: 44px; height: 44px; padding: 9px; }
   .j-stage { min-height: 110px; }
   .bubble { padding: 10px 14px; } .bubble p { font-size: 18px; } .bubble .who { font-size: 13px; }
   .j-words { gap: 7px; } .j-row { gap: 7px; } .card { padding: 7px 12px; font-size: 17px; border-radius: 16px; } .card b { font-size: 12px; }
   .say .big { font-size: 22px; } .say .sound { font-size: 15px; }
   .n-arrow { width: 54px; height: 54px; padding: 12px; } .n-finish { min-height: 52px; font-size: 20px; }
-  .dyk-btn { min-height: 30px; font-size: 13px; padding: 0 10px; }
+  .dyk-btn { min-height: 40px; font-size: 14px; padding: 0 12px; }
 }
 @media (orientation: portrait) and (max-height: 600px) {
   .j-dots { display: none; } .j-name { font-size: 20px; min-height: 40px; }
@@ -359,3 +362,32 @@ html.tv .j-lock { opacity: 0; }
 .journey.mv.quiet.film .j-scene .fm-frame { animation: scenefade .6s .2s both; }
 @media (prefers-reduced-motion: reduce) { .fm-layer, .journey.mv.film .j-scene .fm-frame { animation: none; } }
 @media (orientation: landscape) { .journey.film { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+
+/* ---------- 0.37 (Mina, 2026-12-24): easier ride and kid friendly ---------- */
+/* One wide Next button with the word on it. Gold at home; calm navy in church (the iPad is on the TV). */
+.j-nav { grid-template-columns: auto minmax(0, 1fr) auto; }
+.n-next { min-height: 66px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 33px; background: var(--gold); color: var(--ink); font: 900 26px var(--font); box-shadow: 0 5px 0 var(--gold-deep); touch-action: manipulation; }
+.n-next svg { width: 30px; height: 30px; flex: none; } .n-next:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--gold-deep); }
+.n-next[hidden] { display: none; } .n-next:disabled { opacity: .3; }
+.journey:not(.home) .n-next { background: var(--navy-2); color: var(--white); border: 3px solid var(--path); box-shadow: none; }
+.journey:not(.hand) .n-next, .journey:not(.hand) .n-read { visibility: hidden; }
+.n-finish { justify-self: stretch; }
+.n-read { color: var(--gold); } .n-read.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.n-read[hidden] { display: none; }
+/* Stand, sit, kneel, bow */
+.turn b { min-height: 20px; } #jTurn { display: block; }
+.pose-chip { float: right; display: inline-flex; align-items: center; gap: 3px; height: 24px; margin: -4px -7px 0 6px; padding: 0 9px 0 4px; border-radius: 15px; background: rgba(255, 255, 255, .6); color: var(--ink); font-size: 14px; font-weight: 900; line-height: 1; }
+.pose-chip svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.200; stroke-linecap: round; stroke-linejoin: round; } .pose-chip svg circle { fill: currentColor; stroke: none; }
+.pose-chip[hidden] { display: none; }
+.turn::after { content: ""; display: block; clear: both; }
+/* The map: say that a stop can be tapped */
+.m-foot { display: grid; justify-items: center; gap: 6px; }
+.m-hint { display: none; margin: 0; font-size: clamp(15px, 2.4vmin, 20px); font-weight: 900; color: #A9B4DA; }
+.j-map.open.jump .m-hint { display: block; }
+.m-hit { fill: transparent; }
+/* Tall phones: bigger words where there was empty room above the picture */
+@media (orientation: portrait) { .journey.roomy .bubble p { font-size: 21px; } .journey.roomy .card { font-size: 19px; } .journey.roomy .bubble .who { font-size: 14px; } }
+@media (orientation: landscape) and (max-height: 480px) { .n-next { min-height: 50px; font-size: 20px; } .n-next svg { width: 24px; height: 24px; } .j-count { font-size: 13px; } .pose-chip { font-size: 12px; } .pose-chip svg { width: 18px; height: 18px; } }
+@media (orientation: portrait) and (max-height: 760px) { .n-next { min-height: 54px; font-size: 22px; } .pose-chip { font-size: 12px; margin-top: -2px; } .pose-chip svg { width: 20px; height: 20px; } }
+@media (orientation: portrait) and (max-height: 600px) { .n-next { min-height: 48px; font-size: 20px; } .j-prog { margin-top: 2px; } }
+@media (orientation: landscape) and (max-height: 420px) { .n-next { min-height: 44px; font-size: 18px; } .j-prog { margin-top: 2px; } }

@@ -23,8 +23,11 @@
   // The bus stops (stations). A stop with no station number rides with the one before it.
   const stationOf = i => { const s = sections[i]; return s && s.station ? stations.find(x => x.n === s.station) || null : null; };
   const firstOfStation = i => i === 0 || (sections[i] && sections[i - 1] && sections[i].station !== sections[i - 1].station);
-  function dotsHTML() { return sections.map((s, i) => '<i' + (i && firstOfStation(i) ? ' class="gap"' : '') + '></i>').join(''); }
-  function paintDots(fn) { [...$('jDots').children].forEach((d, i) => { d.className = (fn ? fn(i) : '') + (i && firstOfStation(i) ? ' gap' : ''); }); }
+  // One bar per bus stop, cut into its small stops, with "Stop 3 of 30" beside it (Mina, 2026-12-24: easier to see where we are).
+  function dotsHTML() { let h = '', n = 0; const close = () => { if (n) h = h.replace('@N', n) + '</span>'; n = 0; };
+    sections.forEach((s, i) => { if (firstOfStation(i)) { close(); h += '<span class="seg" style="flex-grow:@N">'; } h += '<i></i>'; n++; }); close(); return h; }
+  const dotEls = () => [...$('jDots').querySelectorAll('i')];
+  function paintDots(fn) { dotEls().forEach((d, i) => { d.className = fn ? fn(i) : ''; }); }
   function applyDir(L) { const d = L.dir === 'rtl' ? 'rtl' : 'ltr'; document.querySelector('#journey .j-words').dir = d; $('jName').dir = d; $('journey').lang = L.code; }
   // from: 'device' (a grown-up chose it here; it wins and is remembered) or 'church' (the servant chose it for everyone)
   async function setLang(code, from) {
@@ -68,7 +71,7 @@
       $('jWho').textContent = who.length === 2 ? 'Kiro and Demi' : who[0] === 'kiro' ? 'Kiro' : 'Demi';
       tryText();
       $('jRow').hidden = true; $('jSayBox').hidden = true; $('jDyk').hidden = true; $('jDykCard').hidden = true;
-      paintDots(); $('jStation').textContent = '';
+      paintDots(); $('jStation').textContent = ''; $('jCount').textContent = ''; stopReading();
       $('jPrevStop').hidden = $('jNextStop').hidden = true; if (window.AgiosFilm) AgiosFilm.stop(); $('jScene').innerHTML = ''; J.classList.remove('quiet', 'film');
       J.setAttribute('aria-label', 'Listening for the Liturgy'); nav();
       return;
@@ -95,6 +98,10 @@
     if (say) { $('jSay').textContent = say.text; $('jSound').textContent = say.sound ? 'Say: ' + say.sound + (say.meaning ? '  (' + say.meaning + ')' : '') : ''; $('jSound').hidden = !say.sound; }
     paintDots(i => i < idx ? 'done' : i === idx ? 'now' : '');
     const st = stationOf(idx); $('jStation').textContent = st ? 'Bus Stop ' + st.n + ': ' + st.name : '';
+    $('jCount').textContent = 'Stop ' + (idx + 1) + ' of ' + sections.length;
+    // Stand, sit, kneel or bow: a small picture so a child knows what to do without reading.
+    const po = POSTURE[s.posture]; $('jPosture').hidden = !po; if (po) $('jPosture').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + po[1] + '</svg>' + po[0];
+    stopReading(); roomy();
     $('jPrevStop').hidden = idx === 0; $('jNextStop').hidden = idx === sections.length - 1;
     nav();
     $('journey').setAttribute('aria-label', (st ? 'Bus stop ' + st.n + ', ' + st.name + '. ' : '') + 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + s.path_stop);
@@ -122,10 +129,41 @@
 
   // The arrows are for the child only when this device is NOT listening (practice at home, or the hearing could not start).
   // While it listens, the child cannot move the journey by hand; the grown-up area (PIN) can.
+  // ---------- Read to me (practice at home): the phone's own free voice reads the stop. Nothing is recorded or sent. ----------
+  const CAN_READ = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  let reading = false;
+  function readText() {
+    const s = sections[idx]; if (!s) return [];
+    const out = [$('jLine').textContent, 'Look up. ' + s.look_up, (s.think_about ? 'Think about. ' + s.think_about : s.your_turn ? 'Your turn. ' + s.your_turn : '')];
+    if (s.say_it_with_me) out.push('Say it with me. ' + s.say_it_with_me.text);
+    return out.filter(Boolean);
+  }
+  function stopReading() { if (!reading) return; reading = false; try { speechSynthesis.cancel(); } catch (e) {} const b = $('jRead'); if (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); } }
+  function readToMe() {
+    if (!CAN_READ || church() || waiting) return;
+    if (reading) return stopReading();
+    const parts = readText(); if (!parts.length) return;
+    try { speechSynthesis.cancel(); } catch (e) {}
+    const vs = speechSynthesis.getVoices() || [], v = vs.find(x => /^en[-_]US/i.test(x.lang) && x.localService) || vs.find(x => /^en[-_]US/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang));
+    reading = true; $('jRead').classList.add('on'); $('jRead').setAttribute('aria-pressed', 'true');
+    parts.forEach((t, k) => { const u = new SpeechSynthesisUtterance(t); u.lang = v ? v.lang : 'en-US'; if (v) u.voice = v; u.rate = 0.9; u.pitch = 1.1;
+      if (k === parts.length - 1) { u.onend = u.onerror = () => { if (reading) { reading = false; $('jRead').classList.remove('on'); $('jRead').setAttribute('aria-pressed', 'false'); } }; }
+      speechSynthesis.speak(u); });
+    logLine('READ TO ME ' + s_id());
+  }
+  const s_id = () => sections[idx] ? sections[idx].id : '';
+  // Tall phones leave empty room above the picture: use it for bigger words. Taken back at once if the picture would shrink.
+  function roomy() {
+    const J = $('journey'), st = J.querySelector('.j-stage'); J.classList.remove('roomy');
+    const fr = J.querySelector('.fm-frame'); if (!fr || !st || innerWidth > innerHeight) return;
+    const need = fr.offsetHeight; if (st.clientHeight - need < 64) return;
+    J.classList.add('roomy'); if (st.clientHeight - 10 < need || J.querySelector('.fm-frame').offsetHeight < need - 1) J.classList.remove('roomy');
+  }
   function nav() {
     const J = $('journey'), last = sections.length - 1, hand = !busyListening() && !waiting;
     J.classList.toggle('hand', hand);
-    $('jBack').disabled = idx === 0; $('jNext').disabled = idx === last;
+    $('jBack').disabled = idx === 0; $('jNext').disabled = idx === last; $('jNext').hidden = !waiting && idx === last;
+    $('jRead').hidden = church() || !CAN_READ || waiting;   // Read to me: practice at home only, never in church
     $('jFinish').hidden = waiting || idx !== last;
     $('jNav').hidden = !hand && $('jFinish').hidden;
     if ($('sWhere')) $('sWhere').textContent = waiting ? (trying.phase === 'servant' ? 'Waiting for the servant' : 'Listening, place not found yet') : sections[idx] ? 'Stop ' + (idx + 1) + ' of ' + sections.length + ': ' + sections[idx].path_stop : '';
@@ -144,7 +182,14 @@
   let geo = null, mapTok = 0, mapL = 0;
   const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // One small line picture per stop, so a child can find a stop without reading. Objects only: no people, no holy figures.
+  const POSTURE = {
+    stand: ['Stand', '<circle cx="12" cy="4.500" r="2.500"/><path d="M12 7.500v8M8 10.500h8M12 15.500l-3 6M12 15.500l3 6"/>'],
+    sit:   ['Sit',   '<circle cx="10" cy="4.500" r="2.500"/><path d="M10 7.500v7h6v6.500M10 10.500l4 1.500M5.500 9v12.500M5.500 16.500H10"/>'],
+    kneel: ['Kneel', '<circle cx="11" cy="4.500" r="2.500"/><path d="M11 7.500v7.500M11 15v5.500h7M11 10l4-2.500"/>'],
+    bow:   ['Bow',   '<circle cx="16.500" cy="7" r="2.500"/><path d="M14.500 9.500l-3.500 6M11 15.500v6M13 12l3.500 2.500"/>']
+  };
   const ICON = {
+    why: '<path d="M12 20s-7.500-4.600-7.500-10.200a4.100 4.100 0 0 1 7.500-2.300 4.100 4.100 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/>',
     ready: '<path d="M3.500 7h17v3.200a1.800 1.800 0 0 0 0 3.600V17h-17v-3.200a1.800 1.800 0 0 0 0-3.600z"/><path d="M14.500 7.500v1.500M14.500 11.250v1.500M14.500 15v1.500"/>',
     vespers: '<path d="M15.500 4.500a7.500 7.500 0 1 0 4.500 12.500 6.300 6.300 0 0 1-4.500-12.500z"/>',
     matins: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.200M12 18.800V21M3 12h2.200M18.800 12H21M5.600 5.600l1.600 1.600M16.800 16.800l1.600 1.600M5.600 18.400l1.600-1.600M16.800 7.200l1.600-1.600"/>',
@@ -216,13 +261,13 @@
     if (!groups.length || groups.reduce((a, g) => a + g.length, 0) !== n) groups = [sections.map((s, i) => i)];   // no stations: one row
     const W = land ? 780 : 400, mx = land ? 60 : 40, gap = land ? 64 : 50, rh = land ? 96 : 122, my = land ? 82 : 92, r0 = land ? 14 : 11.5;
     const H = my + rh * (groups.length - 1) + 44;
-    const pts = [], signs = [], all = [], stopAt = [];
+    const pts = [], signs = [], all = [], stopAt = [], hitW = [];   // hitW: how wide a finger target each stop gets (as wide as the road allows)
     groups.forEach((g, r) => {
       const fwd = r % 2 === 0, y = my + rh * r, sx = fwd ? mx : W - mx, x0 = fwd ? mx + gap : W - mx - gap, x1 = fwd ? W - mx : mx;
       if (r === 0) all.push([sx + (fwd ? -34 : 34), y]);
       signs.push({ x: sx, y, fwd, st: stations.find(x => x.n === sections[g[0]].station) || null, first: g[0], last: g[g.length - 1] });
       all.push([sx, y]);
-      g.forEach((i, k) => { pts[i] = [g.length === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * k / (g.length - 1), y]; stopAt[i] = all.length; all.push(pts[i]); });
+      g.forEach((i, k) => { pts[i] = [g.length === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * k / (g.length - 1), y]; hitW[i] = g.length === 1 ? 60 : Math.min(60, Math.abs(x1 - x0) / (g.length - 1)); stopAt[i] = all.length; all.push(pts[i]); });
     });
     const len = [0];
     for (let i = 1; i < all.length; i++) len.push(len[i - 1] + Math.hypot(all[i][0] - all[i - 1][0], all[i][1] - all[i - 1][1]));
@@ -244,7 +289,7 @@
     });
     sections.forEach((s, i) => {
       h += '<g class="m-stop" data-i="' + i + '" transform="translate(' + pts[i][0].toFixed(1) + ' ' + pts[i][1] + ')" role="button" aria-label="Stop ' + (i + 1) + ': ' + s.path_stop + '">' +
-        '<circle r="' + (r0 + 5) + '" class="m-hit"/><circle r="' + r0 + '" class="m-dot"/>' +
+        '<rect x="' + (-hitW[i] / 2).toFixed(1) + '" y="-30" width="' + hitW[i].toFixed(1) + '" height="60" class="m-hit"/><circle r="' + r0 + '" class="m-dot"/>' +
         (ICON[s.id] ? '<g class="m-ico" transform="translate(' + (-r0 * 0.75).toFixed(2) + ' ' + (-r0 * 0.75).toFixed(2) + ') scale(' + (r0 * 0.0625).toFixed(3) + ')">' + ICON[s.id] + '</g>' : '') + '</g>';
     });
     h += '<g id="mMark"><circle r="26" class="m-ring"/><g id="mWho"></g></g></svg>';
@@ -323,12 +368,14 @@
     if (!sections.length) return;
     i = Math.max(0, Math.min(sections.length - 1, i)); if (i === idx && !waiting) return;
     const from = waiting ? -1 : idx, J = $('journey'), far = from < 0 || Math.abs(i - from) > 1;
-    [...$('jDots').children].forEach((d, k) => { d.style.transitionDelay = '0ms'; });
+    dotEls().forEach(d => { d.style.transitionDelay = '0ms'; });
     idx = i; waiting = false; render(false);
     const enter = () => { J.classList.remove(...MOVE); void J.offsetWidth;
       J.classList.add('mv', 'zoomin', i < from ? 'back' : 'fwd'); if (far) J.classList.add('far'); if (heard) J.classList.add('heard'); };
     J.classList.remove(...MOVE);
-    if (REDUCED) { closeMap(); enter(); } else travel(from, i, enter);
+    // The whole map plays only when the bus reaches a new bus stop or jumps far. One step inside the same bus stop opens at once (Mina, 2026-12-24: faster Next).
+    const sameBus = from >= 0 && Math.abs(i - from) === 1 && sections[i].station === sections[from].station;
+    if (REDUCED || sameBus) { closeMap(); enter(); } else travel(from, i, enter);
     if (heard && navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }   // one soft tap on a section change (phones that allow it; iPhones do not)
     if (why) note(why);
   }
@@ -515,6 +562,8 @@
     const step = d => manual(waiting ? 0 : idx + d);
     $('jBack').addEventListener('click', () => { if (!busyListening()) step(-1); });
     $('jNext').addEventListener('click', () => { if (!busyListening()) step(1); });
+    $('jRead').addEventListener('click', readToMe); addEventListener('hashchange', stopReading); addEventListener('pagehide', stopReading);
+    addEventListener('resize', () => { if (onJourney() && !waiting) roomy(); });
     $('jFinish').addEventListener('click', () => { location.hash = 'end'; });
     // grown-up area (behind the PIN)
     $('sBack').addEventListener('click', () => step(-1)); $('sNext').addEventListener('click', () => step(1));

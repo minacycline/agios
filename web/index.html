@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agios">
 <meta name="theme-color" content="#1B2340">
-<meta name="build" content="agios-web-0.36">
+<meta name="build" content="agios-web-0.37">
 <title>Agios</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/nunito.css">
@@ -146,7 +146,7 @@ button { font-family: inherit; }
     <p class="j-station" id="jStation"></p>
     <h2 class="j-name" id="jName"></h2>
     <div class="j-hear" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="j-dots" id="jDots" aria-hidden="true"></div>
+    <div class="j-prog"><div class="j-dots" id="jDots" aria-hidden="true"></div><p class="j-count" id="jCount"></p></div>
     <button type="button" class="j-lock" id="jLock" aria-label="For grown-ups"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
     <button type="button" class="j-mapbtn" id="jMapBtn" aria-label="See the whole journey map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="4" cy="6" r="2.4" fill="currentColor"/><circle cx="20" cy="18" r="2.4" fill="currentColor"/></svg></button>
   </header>
@@ -176,7 +176,7 @@ button { font-family: inherit; }
     <p class="j-try" id="jTry" hidden></p>
     <div class="j-row" id="jRow">
       <div class="card look"><b>Look up!</b><span id="jLook"></span></div>
-      <div class="card turn"><b id="jTurnLabel">Your turn</b><span id="jTurn"></span></div>
+      <div class="card turn"><span class="pose-chip" id="jPosture" hidden></span><b id="jTurnLabel">Your turn</b><span id="jTurn"></span></div>
     </div>
     <div class="card say" id="jSayBox"><b>Say it with me</b><span class="big" id="jSay"></span><span class="sound" id="jSound"></span></div>
   </div>
@@ -186,12 +186,13 @@ button { font-family: inherit; }
   <div class="j-map" id="jMap" hidden>
     <h3 class="m-title" id="mTitle"></h3>
     <div class="m-road" id="mRoad"></div>
-    <button type="button" class="m-close" id="mClose">Back to the stop</button>
+    <div class="m-foot"><p class="m-hint">Tap a stop to ride there</p><button type="button" class="m-close" id="mClose">Back to the stop</button></div>
   </div>
   <footer class="j-nav" id="jNav">
     <button type="button" class="n-arrow" id="jBack" aria-label="Back one stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" class="n-finish" id="jFinish" hidden>The end</button>
-    <button type="button" class="n-arrow" id="jNext" aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="n-next" id="jNext" aria-label="Next stop"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="n-arrow n-read" id="jRead" aria-label="Read to me" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
   </footer>
 </section>
 
