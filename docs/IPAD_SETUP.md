@@ -6,7 +6,7 @@ One page. Version 0.32 (test version). In church, one iPad is shown on the TV an
 1. Open Safari and go to https://minacycline.github.io/agios/
 2. Tap the Share button, then "Add to Home Screen", then "Add".
 3. Open Agios from the new icon. Tap "Hineni! Here I am", pick a guide, tap "Let's go!".
-4. The journey opens on the first stop with Back and Next arrows. The servant taps Next as the Liturgy moves on.
+4. The journey opens on the first stop ("Why We Come") with a small Back arrow and one wide Next button. The servant taps Next as the Liturgy moves on. Inside one bus stop the next stop opens at once; the map ride plays only when the bus reaches a new bus stop.
 
 ## 2. Show it on the TV (Apple TV)
 1. iPad and Apple TV on the same Wi-Fi.
