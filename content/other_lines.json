@@ -190,13 +190,19 @@
   {
    "id": "map_hint",
    "where": "Map (practice at home)",
-   "text": "Tap a stop to ride there",
+   "text": "Tap a stop to see its name",
    "approval": "DRAFT"
   },
   {
    "id": "read_button",
    "where": "Journey: speaker button (practice at home), read aloud as labels",
    "text": "Read to me. Look up. Your turn. Think about. Say it with me.",
+   "approval": "DRAFT"
+  },
+  {
+   "id": "map_go",
+   "where": "Map: after a stop is tapped",
+   "text": "Ride there",
    "approval": "DRAFT"
   }
  ]

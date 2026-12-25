@@ -62,5 +62,6 @@
 "","next_button","Journey: the wide button","Next","","","","","","","","","","","","DRAFT",""
 "","stop_count","Journey: under the stop name","Stop 3 of 30","","","","","","","","","","","","DRAFT",""
 "","posture_words","Journey: Your turn card","Stand / Sit / Kneel / Bow","","","","","","","","","","","","DRAFT",""
-"","map_hint","Map (practice at home)","Tap a stop to ride there","","","","","","","","","","","","DRAFT",""
+"","map_hint","Map (practice at home)","Tap a stop to see its name","","","","","","","","","","","","DRAFT",""
 "","read_button","Journey: speaker button (practice at home), read aloud as labels","Read to me. Look up. Your turn. Think about. Say it with me.","","","","","","","","","","","","DRAFT",""
+"","map_go","Map: after a stop is tapped","Ride there","","","","","","","","","","","","DRAFT",""
