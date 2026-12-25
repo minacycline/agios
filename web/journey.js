@@ -259,8 +259,8 @@
     const land = innerWidth > innerHeight, n = sections.length;
     let groups = stations.map(st => sections.map((s, i) => i).filter(i => sections[i].station === st.n)).filter(g => g.length);
     if (!groups.length || groups.reduce((a, g) => a + g.length, 0) !== n) groups = [sections.map((s, i) => i)];   // no stations: one row
-    // Upright phone: a bus stop with more than 7 small stops takes two rows of the road, so every stop is wide enough for a finger (Mina, 2026-12-24).
-    const rows = []; groups.forEach(g => { const parts = !land && g.length > 7 ? [g.slice(0, Math.ceil(g.length / 2)), g.slice(Math.ceil(g.length / 2))] : [g];
+    // Upright phone: a bus stop with more than 6 small stops takes two rows of the road, so every stop is wide enough for a finger (Mina, 2026-12-24).
+    const rows = []; groups.forEach(g => { const parts = !land && g.length > 6 ? [g.slice(0, Math.ceil(g.length / 2)), g.slice(Math.ceil(g.length / 2))] : [g];
       parts.forEach((p, k) => rows.push({ g: p, head: k === 0, all: g, n: parts.length })); });
     const W = land ? 780 : 400, mx = land ? 60 : 40, gap = land ? 64 : 50, rh = land ? 96 : rows.length > 5 ? 104 : 122, my = land ? 82 : 92, r0 = land ? 14 : 11.5;
     const H = my + rh * (rows.length - 1) + 44;
@@ -303,11 +303,25 @@
   // The marker is the bus: the guide looks out of the front window.
   // Tapping a stop on the map shows its name first; "Ride there" (or a second tap on the same stop) goes.
   let pick = -1;
+  // Short screens: never draw the map so small that a finger misses a stop; it scrolls up and down instead (Mina, 2026-12-25).
+  const MAP_MIN = 0.78;   // screen pixels per map unit: a stop is then at least 40 px wide and 46 px tall
+  function mapSize() {
+    const R = $('mRoad'), v = geo.svg; v.style.height = ''; R.classList.remove('scroll');
+    const fit = Math.min(R.clientWidth / geo.W, R.clientHeight / geo.H), k = Math.min(MAP_MIN, R.clientWidth / geo.W);
+    if (fit < k) { v.style.height = Math.ceil(geo.H * k) + 'px'; R.classList.add('scroll'); }
+  }
+  function mapShow(i, middle) {   // bring stop i into the part of the map that is on screen
+    const R = $('mRoad'), g = R.querySelectorAll('.m-stop')[i]; if (!g || !R.classList.contains('scroll')) { R.scrollTop = 0; return; }
+    const r = g.getBoundingClientRect(), v = R.getBoundingClientRect(), pad = 44;
+    if (middle) R.scrollTop += r.top + r.height / 2 - (v.top + v.height / 2);
+    else if (r.top < v.top + pad) R.scrollTop -= v.top + pad - r.top; else if (r.bottom > v.bottom - pad) R.scrollTop += r.bottom - (v.bottom - pad);
+  }
   function mapPick(i) {
     const M = $('jMap'); if (!M.classList.contains('jump') || !sections[i]) return;
     if (pick === i) return mapGo();
     pick = i; $('mRoad').querySelectorAll('.m-stop').forEach((g, k) => g.classList.toggle('pick', k === i));
     $('mPickName').textContent = (i + 1) + '. ' + sections[i].path_stop; M.classList.add('picked');
+    const top = $('mRoad').scrollTop; mapSize(); $('mRoad').scrollTop = top; mapShow(i);   // the name takes room below, so the map gets shorter
   }
   function mapGo() { const i = pick; pick = -1; if (i < 0 || !$('jMap').classList.contains('jump')) return; closeMap(); manual(i); }
   function mapWho(i) {
@@ -333,6 +347,7 @@
     M.className = 'j-map open' + (allowJump || !busyListening() ? ' jump' : ''); M.hidden = false;
     $('mTitle').textContent = 'Our bus ride'; mapWho(waiting ? -1 : idx); cam(0, 0, geo.W, geo.H); M.style.opacity = '';
     mapPaint(waiting ? 0 : geo.at(idx), waiting ? -1 : idx);
+    mapSize(); mapShow(waiting ? 0 : idx, true);
   }
   function closeMap() { mapTok++; const M = $('jMap'); M.hidden = true; M.className = 'j-map'; M.style.opacity = ''; }
   function cam(x, y, w, h) { if (geo && geo.svg) geo.svg.setAttribute('viewBox', x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1)); }
@@ -344,7 +359,7 @@
     if (!geo || geo.land !== (innerWidth > innerHeight)) buildMap();
     const L0 = wasShown ? mapL : geo.at(from), L1 = geo.at(to), steps = Math.abs(to - from);
     const calm = church(), dur = Math.max(650, Math.min(1500, 430 + steps * 110)) * (calm ? 1.15 : 1), hold = intro ? 700 : 250, zoom = calm ? 1000 : 850;
-    M.className = 'j-map auto'; M.style.opacity = ''; M.hidden = false; cam(0, 0, geo.W, geo.H);
+    M.className = 'j-map auto'; M.style.opacity = ''; M.hidden = false; cam(0, 0, geo.W, geo.H); geo.svg.style.height = ''; $('mRoad').classList.remove('scroll'); $('mRoad').scrollTop = 0;
     $('mTitle').textContent = intro ? 'Our bus ride' : sections[to].path_stop; mapWho(to); mapPaint(L0, -1);
     const t0 = performance.now() + hold;
     (function walk(now) {

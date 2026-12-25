@@ -1,6 +1,6 @@
 /* Offline: keep every app file on the device after the first open.
    Online: take the newest files, so updates show up right away. If the internet is slow or gone, use the kept copy. */
-const CACHE = 'agios-web-0.38';
+const CACHE = 'agios-web-0.39';
 const LIB = 'agios-lib-1';   // the hearing library (from jsDelivr). Its files never change for one version, so keep them for good.
 const FILES = ['./', 'index.html', 'characters.js', 'manifest.webmanifest', 'fonts/nunito.css', 'journey.css', 'journey.js', 'film.js', 'film/offering.svg', 'film/incense.svg', 'film/fraction.svg', 'film/reading.svg', 'film/cymbals.svg', 'film/amen.svg', 'film/gospel.svg', 'film/sermon.svg', 'film/back.svg', 'film/haikal.svg', 'film/altar.svg', 'film/vessels.svg', 'film/paten.svg', 'film/water.svg', 'film/sprinkle.svg', 'guide.js', 'grown.js', 'screens.css', 'listen.js', 'listen-worker.js', 'listen-tap.js', 'config.js', 'relay.js', 'remote.js', 'qr.js', '../listener/tracker.js', '../listener/cues.json', '../listener/demo_transcript.json', '../content/sections.json', '../content/languages.json'];
 
